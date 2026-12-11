@@ -1,13 +1,13 @@
 ---
 id: ISSUE-0003
 title: 好感度（Love）链路整条未实现：送礼物无反应、等级永远 1、休息室动作与剧情不解锁
-status: open
+status: in-progress
 severity: major
 area: love
 created: 2026-12-11
 updated: 2026-12-11
 evidence: evidence/2026-12-11-1952
-branch:
+branch: ai/issue-0003-love-gift
 ---
 
 ## 现象
@@ -208,9 +208,18 @@ HandleLoveSendGift(request, conn):
 
 ---
 
-## Resolution（编码员填）
+## Resolution（编码员交接，待 Windows 实测）
 
-- 根因：
-- 改动文件：
-- 我能证明的：
-- 需要实测验证的：
+- 已实现范围：仅普通送礼 `CS_LoveSendGift`。由 `LoveGiftData` 取加成、`LoveLevelData` 取升阶门槛；先检查账号拥有该人形、礼物 ID、数量及库存，再在同一 PostgreSQL 事务中扣库存并写入现有 `Guns.LoveLevel/LoveExp`。无需新迁移；重登沿用已有 `SC_Guns` 快照。
+- 成功后同一批按 `SC_LoveSendGift → SC_LoveLevelUpdate（仅升级时）→ SC_UpdateItem` 顺序发送。物品更新发剩余数量。等级上限取配置表最高等级；到达上限时经验置 0，已满级的请求整体拒绝，不扣库存。跨到满级的同一批礼物全部消耗，超出部分不保留。专属加成、剧情礼物、奖励领取、休息室假快照仍未改。
+- 代码：`NTRSimulator.GameServer/Handlers/LoveHandler.cs`、`NTRSimulator.GameServer/Services/LoveProgression.cs`。回包字段语义及第四字段使用 Unix 秒来自目前协议与交接推断，**未用客户端抓包交叉确认**。
+- 云端验证：`dotnet run --project scripts/tests/LoveProgressionCheck -c Release` 的 11 项通过。使用仓库固定版本的消息定义生成 C#，配合最小临时 handler 基类做针对性编译（0 错误），检查了 handler 映射和 EF Core 的账号过滤 SQL 翻译，没有连接数据库。
+- 完整构建：云端 Linux 在项目的 `Raphael.Tcp.Tools 2.0.1` 协议生成步骤停止（该包仅带 Windows x64 的可执行文件）。**没有在此分支跑通整仓构建**，不改项目依赖或生成工具；由 Windows 端完成正式编译和 TCP/PostgreSQL/UI 联调。
+
+### Windows 采集员验收
+
+1. 拉 `ai/issue-0003-love-gift`。按现有流程执行 `dotnet build NTRSimulator.sln -c Release`，然后用本地测试数据库和新构建的服务端启动；不需要迁移新表。测试角色先确认 1 级、0 经验，礼物数量已记下。
+2. 点「好感度 → 赠送」并确认单个礼物 300005。期待 `MsgCsLoveSendGift` 入站、`MsgScLoveSendGift` 和 `MsgScUpdateItem` 出站；经验 100，库存少 1。若仍然没有入站，记录 UI 截止在哪一步，不把它当服务端已收到。
+3. 再赠 7 个 300005 和 1 个 300003：总经验恰好 840，期待 2 级、0 级内经验。检查 `MsgScLoveSendGift → MsgScLoveLevelUpdate → MsgScUpdateItem` 的顺序；记录客户端是否展示升级。退出再登录，核对 `SC_Guns` 与数据库仍为 2 级、0 经验，库存也未回滚。
+4. 用测试存档验证两种拒绝：库存不足（不变化，`SC_ReportError`），以及等级已满后再送（不扣礼物且不报 handler 异常）。如客户端不发这类请求，标为「未验证」，不用造流量。休息室若没增加动作，单独记录，不阻塞这次普通送礼验证。
+5. 交接只放必要且脱敏的 RPC 名称、字段值和构建结论。**这个 fork 是公开的**，不要提交完整客户端/服务端日志、数据库导出、邮箱、令牌或连接信息。确认通过前，不合并 `main`，不关 ISSUE-0003。
