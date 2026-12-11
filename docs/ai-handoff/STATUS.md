@@ -66,7 +66,7 @@
 | ISSUE-0003 | 普通送礼和经验写库；其他好感度功能未做 | in-progress | Windows 采集员验收，不直接合并 |
 | ISSUE-0004 | 休息室动作锁定；三条「成就态驱动」探针（计数器 / 编队 map / Achievement Rewards）全部证伪 | blocked：需先补齐成就体系 | 编码员（先做 ISSUE-0006） |
 | ISSUE-0005 | 主界面「指挥官等级 0」+ 体力 0/240（`User.Exp` 缺失、`ResourceEx[0]=0`） | fix-verified-server-side（登录包 level=60/exp=41712/240/240，等客户端重登截图） | 采集员验证 |
-| ISSUE-0006 | 战勋记录页全 0；退出后界面点不动（`CS_StageRecord` type=61 无回包 → UI 卡在等待态） | fix-applied-pending-verify（已加 default 兜底回包；数据仍为空） | 采集员 + 编码员补数据 |
+| ISSUE-0006 | 战勋记录页全 0；退出后界面点不动（`CS_StageRecord` type=61 无回包 → UI 卡在等待态） | 卡死已修（default 兜底，`d8cbcbf` 已上线）；**全 0 待编码员补数据**，Kickoff 提示词已写在 issue 里 | 编码员 |
 
 ## 下一批候选（用户未定优先级）
 
