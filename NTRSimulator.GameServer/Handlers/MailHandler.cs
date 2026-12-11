@@ -1,86 +1,118 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.Json;
+using Google.Protobuf;
 using NTRSimulator.Common.Networking;
 using NTRSimulator.Common.Proto;
+using NTRSimulator.Common.Table;
+using NTRSimulator.Database.Core;
+using NTRSimulator.Database.Entities;
+using NTRSimulator.Database.Services;
 using Serilog;
 
 namespace NTRSimulator.GameServer.Handlers
 {
-    public sealed class MailHandler : MailHandlerBase
+    /// <summary>
+    /// Mailbox. Titles and bodies come from the client's own mail templates
+    /// (MailTempData + LangPackageTableCnData, exported to mail_templates.json), so the
+    /// detail pane is no longer blank.
+    /// </summary>
+    public sealed class MailHandler(
+        IAccountService accountService,
+        ITableService tableService,
+        NTRSimulatorDbContext db) : MailHandlerBase
     {
-        // 单一数据源：列表、详情、领取、删除都基于这一份，避免各处硬编码各自为政
-        private static readonly List<Mail> AllMails = BuildMails();
+        /// <summary>How many templates to surface as mails; the mailbox holds 350.</summary>
+        private const int MaxMails = 80;
 
-        private static Mail Make(
-            uint id,
-            MailType type,
-            uint tempId,
-            string title,
-            bool read,
-            bool attached,
-            long receiveTime,
-            long expireTime,
-            uint boxGroup)
+        private static readonly object Sync = new();
+        private static List<Mail>? _mails;
+
+        private static Mail NewMail(MailTemplate template)
         {
-            return new Mail
+            var mail = new Mail
             {
-                Id = id,
-                Type = type,
-                MailTempId = tempId,
-                Title = title,
-                Content = "",
-                HintText = "",
-                Read = read,
-                Attached = attached,
-                ReceiveTime = receiveTime,
-                ExpireTime = expireTime,
+                Id = template.TempId,
+                Type = (MailType)2,
+                MailTempId = template.TempId,
+                Title = template.Title,
+                Content = template.Content,
+                HintText = string.Empty,
+                Read = false,
+                Attached = template.ItemId == 0,
+                ReceiveTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+                ExpireTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + template.ExpireSeconds,
                 DeleteTime = 0L,
                 Sender = 0,
                 JOPJNGBLLDB = (DGNEONELCLC)0,
-                HEJAAMLHNHH = boxGroup,
-                BAFMGKOFPDJ = type == (MailType)1 ? 0u : tempId,
+                HEJAAMLHNHH = 1,
+                BAFMGKOFPDJ = template.TempId,
                 HCOFMFNBFJC = 0,
-                FCHMDDAOMGI = "",
+                FCHMDDAOMGI = string.Empty,
             };
+
+            if (template.ItemId != 0)
+                mail.AttachmentItems[template.ItemId] = (uint)template.ItemCount;
+
+            return mail;
         }
 
-        private static List<Mail> BuildMails()
+        private static List<Mail> AllMails()
         {
-            return new List<Mail>
+            if (_mails is not null)
+                return _mails;
+
+            lock (Sync)
             {
-                Make(10264, (MailType)1, 3005, "", false, false, 1779500060L, 1782092060L, 1),
-                Make(10267, (MailType)2, 1623, "5月19日停机维护补偿", false, false, 1779152400L, 1779724799L, 2),
-                Make(10043, (MailType)2, 331, "甜蜜的小礼物", true, true, 1722913200L, 2038446000L, 1),
-                Make(10250, (MailType)2, 1413, "【年终奖兑换成功】您的衣装自选凭证已送达", true, true, 1769140800L, 1798732799L, 1),
-                Make(10233, (MailType)2, 1161, "全新功能【定向演化】现已开放", true, true, 1759190400L, 1790726400L, 3),
-                Make(10265, (MailType)2, 1611, "好心的指挥官，帮帮忙吧", false, false, 1777582800L, 1780261200L, 3),
-                Make(10266, (MailType)2, 1624, "从日出到烛光晚餐，指挥官都要陪我哦", false, false, 1779224400L, 1781902800L, 3),
-                Make(10137, (MailType)2, 833, "指挥官性别修改功能现已开放", true, true, 1746484310L, 2064153600L, 1),
-                Make(10232, (MailType)2, 1160, "【配件拆解】功能迭代补偿", true, true, 1759190400L, 1790726400L, 2),
-            };
+                if (_mails is not null)
+                    return _mails;
+
+                List<MailTemplate> templates = MailTemplate.Load();
+
+                // Newest templates first; only the newest slice fits the mailbox.
+                _mails = templates
+                    .OrderByDescending(t => t.TempId)
+                    .Take(MaxMails)
+                    .Select(NewMail)
+                    .ToList();
+
+                // Stagger receive times so the list is not all "now".
+                long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                for (int i = 0; i < _mails.Count; i++)
+                    _mails[i].ReceiveTime = now - i * 3600L;
+
+                Log.Information("Mailbox initialised with {Count} mails from templates", _mails.Count);
+                return _mails;
+            }
         }
 
-        private static Mail? Find(uint id)
+        private static Mail? Find(uint id) => AllMails().FirstOrDefault(m => m.Id == id);
+
+        /// <summary>Copy of the mail with the {0} placeholder filled in.</summary>
+        private static Mail Render(Mail mail, string playerName)
         {
-            return AllMails.FirstOrDefault(mail => mail.Id == id);
+            Mail copy = mail.Clone();
+            if (copy.Content.Contains("{0}"))
+                copy.Content = copy.Content.Replace("{0}", playerName);
+            return copy;
+        }
+
+        private static string PlayerName(Connection connection)
+        {
+            string email = connection.Account?.Email ?? string.Empty;
+            int at = email.IndexOf('@');
+            return at > 0 ? email[..at] : "指挥官";
         }
 
         public override void HandleMails(CS_Mails request, Connection connection)
         {
             SC_Mails response = new SC_Mails { Active = true };
+            string name = PlayerName(connection);
 
-            foreach (Mail mail in AllMails)
-            {
-                if (mail.Type == (MailType)1)
-                {
-                    response.TotalMails.Add(mail.Clone());
-                }
-                else
-                {
-                    response.DMLHKOACPIC.Add(mail.Clone());
-                }
-            }
+            foreach (Mail mail in AllMails())
+                response.DMLHKOACPIC.Add(Render(mail, name));
 
             connection.Send(response);
         }
@@ -98,15 +130,11 @@ namespace NTRSimulator.GameServer.Handlers
 
             connection.Send(new SC_MailDetail
             {
-                Mail = mail.Clone(),
+                Mail = Render(mail, PlayerName(connection)),
                 Type = request.Type,
             });
 
-            // 通知列表页刷新已读状态
-            connection.Send(new SC_MailUpdate
-            {
-                MailId = mail.Id,
-            });
+            connection.Send(new SC_MailUpdate { MailId = mail.Id });
         }
 
         public override void HandleMailGetAttachment(CS_MailGetAttachment request, Connection connection)
@@ -118,7 +146,7 @@ namespace NTRSimulator.GameServer.Handlers
                 return;
             }
 
-            mail.Attached = true;
+            List<SC_UpdateItem> updates = Grant(connection, mail);
 
             connection.Send(new SC_MailGetAttachment
             {
@@ -126,24 +154,74 @@ namespace NTRSimulator.GameServer.Handlers
                 Type = request.Type,
                 Attached = true,
             });
+            connection.Send(new SC_MailUpdate { MailId = mail.Id });
+
+            SendItemUpdates(connection, updates);
         }
 
         public override void HandleMailGetAttachments(CS_MailGetAttachments request, Connection connection)
         {
             SC_MailGetAttachments response = new SC_MailGetAttachments();
+            List<SC_UpdateItem> updates = new();
 
-            foreach (Mail mail in AllMails)
+            foreach (Mail mail in AllMails())
             {
-                if (mail.Attached)
-                {
+                if (mail.Attached || mail.AttachmentItems.Count == 0)
                     continue;
-                }
 
-                mail.Attached = true;
+                updates.AddRange(Grant(connection, mail));
                 response.IdList.Add(mail.Id);
             }
 
             connection.Send(response);
+            SendItemUpdates(connection, updates);
+        }
+
+        private static void SendItemUpdates(Connection connection, List<SC_UpdateItem> updates)
+        {
+            if (updates.Count == 0)
+                return;
+
+            connection.SendAutoEncrypted<IMessage>(updates.Cast<IMessage>().ToArray());
+        }
+
+        /// <summary>Marks the mail claimed and adds its items to the inventory.</summary>
+        private List<SC_UpdateItem> Grant(Connection connection, Mail mail)
+        {
+            List<SC_UpdateItem> updates = new();
+
+            if (mail.Attached || connection.Account is null)
+                return updates;
+
+            AccountEntity? account = accountService.GetByUid(connection.Account.Uid);
+            if (account is null)
+                return updates;
+
+            foreach ((uint itemId, uint count) in mail.AttachmentItems)
+            {
+                ItemEntity? item = account.Items.FirstOrDefault(i => i.ItemId == itemId);
+
+                if (item is null)
+                {
+                    int type = tableService.GetTable<ItemData>()
+                        .FirstOrDefault(d => d.Id == itemId)?.Type ?? 0;
+
+                    item = new ItemEntity { ItemId = itemId, Type = type, Count = 0 };
+                    account.Items.Add(item);
+                }
+
+                item.Count += (int)count;
+                updates.Add(new SC_UpdateItem { ItemId = itemId, ItemNum = item.Count });
+            }
+
+            mail.Attached = true;
+            mail.Read = true;
+            db.SaveChanges();
+
+            Log.Information("Mail {MailId}: granted {Count} attachment stacks to account {Uid}",
+                mail.Id, mail.AttachmentItems.Count, account.Uid);
+
+            return updates;
         }
 
         public override void HandleMailDel(CS_MailDel request, Connection connection)
@@ -154,15 +232,75 @@ namespace NTRSimulator.GameServer.Handlers
             {
                 Mail? mail = Find(id);
                 if (mail is null)
-                {
                     continue;
-                }
 
-                AllMails.Remove(mail);
+                AllMails().Remove(mail);
                 response.IdList.Add(id);
             }
 
             connection.Send(response);
+        }
+    }
+
+    internal sealed class MailTemplate
+    {
+        public uint TempId { get; set; }
+
+        public string Title { get; set; } = string.Empty;
+
+        public string Content { get; set; } = string.Empty;
+
+        public string Sender { get; set; } = string.Empty;
+
+        public long ExpireSeconds { get; set; } = 2592000;
+
+        public uint ItemId { get; set; }
+
+        public int ItemCount { get; set; }
+
+        public static List<MailTemplate> Load()
+        {
+            foreach (string path in CandidatePaths())
+            {
+                try
+                {
+                    if (!File.Exists(path))
+                        continue;
+
+                    List<MailTemplate>? list = JsonSerializer.Deserialize<List<MailTemplate>>(
+                        File.ReadAllText(path),
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                    if (list is { Count: > 0 })
+                    {
+                        Log.Information("Loaded {Count} mail templates from {Path}", list.Count, path);
+                        return list;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning(ex, "Failed to load mail templates from {Path}", path);
+                }
+            }
+
+            Log.Warning("mail_templates.json not found; using a single placeholder mail");
+            return new List<MailTemplate>
+            {
+                new()
+                {
+                    TempId = 1,
+                    Title = "欢迎回来，指挥官",
+                    Content = "邮件模板未生成，请确认 mail_templates.json 与程序在同一目录。",
+                },
+            };
+        }
+
+        private static IEnumerable<string> CandidatePaths()
+        {
+            yield return Path.Combine(AppContext.BaseDirectory, "mail_templates.json");
+            yield return Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "NTRSimulator", "mail_templates.json");
         }
     }
 }

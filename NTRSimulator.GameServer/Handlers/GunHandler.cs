@@ -727,7 +727,12 @@ namespace NTRSimulator.GameServer.Handlers
         private static ulong TalentInstanceUid(uint gunId, uint keyId)
             => 0x1900000000000000UL | ((ulong)gunId << 24) | (keyId & 0xFFFFFFUL);
 
-        /// <summary>Fills the 6 spiral slots (and their levels) if the gun has none yet.</summary>
+        /// <summary>Fills the 3 private slots (and their node levels) if the gun has none yet.</summary>
+        /// <remarks>
+        /// Public slots are deliberately left empty: the client only offers its "领取"
+        /// button while <c>IsGetPublicTalentSkillItem</c> is false, and claiming is what
+        /// sends CS_GetGunPublicSkillItem. Pre-filling them made the button dead.
+        /// </remarks>
         private bool EnsureTalentSlots(GunEntity gun)
         {
             if (gun.PublicTalentSkillItems.Any(id => id != 0) ||
@@ -740,24 +745,16 @@ namespace NTRSimulator.GameServer.Handlers
             if (keys.Count < 3)
                 return false;
 
-            List<uint> privateKeys = keys.Take(3).ToList();
-            List<uint> publicKeys = keys.Skip(3).Take(3).ToList();
-
-            gun.PrivateTalentSkillItems = privateKeys.ToArray();
-            gun.PublicTalentSkillItems = publicKeys.Count == 3
-                ? publicKeys.ToArray()
-                : [.. publicKeys, .. Enumerable.Repeat(0u, 3 - publicKeys.Count)];
-
-            gun.PublicTalentSkillItemsUid = gun.PublicTalentSkillItems
-                .Select(id => id == 0 ? 0UL : TalentInstanceUid(gun.GunId, id))
-                .ToArray();
+            gun.PrivateTalentSkillItems = keys.Take(3).ToArray();
+            gun.PublicTalentSkillItems = [0, 0, 0];
+            gun.PublicTalentSkillItemsUid = [0, 0, 0];
 
             // Every node starts at level 1 (activated). The value is the node level.
             foreach (uint keyId in keys)
                 gun.TalentTree[TalentGroupKey(gun.GunId, keyId)] = 1;
 
             gun.IsAllTalentUnlock = true;
-            gun.IsGetPublicTalentSkillItem = true;
+            gun.IsGetPublicTalentSkillItem = false;
 
             Log.Information("Seeded {Count} spiral nodes for gun {GunId}", keys.Count, gun.GunId);
             return true;
@@ -775,7 +772,7 @@ namespace NTRSimulator.GameServer.Handlers
             if (account is null) return;
 
             GunEntity? gun = account.Guns.FirstOrDefault(g => g.GunId == request.GunId);
-            uint granted;
+            uint granted = 0;
 
             if (gun is null)
             {
@@ -786,24 +783,30 @@ namespace NTRSimulator.GameServer.Handlers
             {
                 EnsureTalentSlots(gun);
 
-                granted = gun.PublicTalentSkillItems.FirstOrDefault(id => id != 0);
-                if (granted == 0)
+                // One claim fills one empty public slot, so repeated clicks walk the
+                // three keys instead of returning the same one forever.
+                List<uint> publicKeys = TalentKeysOf(gun.GunId).Skip(3).Take(3).ToList();
+                int slot = Array.IndexOf(gun.PublicTalentSkillItems, 0u);
+
+                if (slot >= 0 && slot < publicKeys.Count)
                 {
-                    // No public slot filled yet - hand out the first public talent key.
-                    granted = TalentKeysOf(gun.GunId).Skip(3).FirstOrDefault();
-                    if (granted != 0)
-                    {
-                        int slot = Array.IndexOf(gun.PublicTalentSkillItems, 0u);
-                        if (slot < 0) slot = 0;
-                        gun.PublicTalentSkillItems[slot] = granted;
-                        gun.PublicTalentSkillItemsUid[slot] = TalentInstanceUid(gun.GunId, granted);
-                    }
+                    granted = publicKeys[slot];
+                    gun.PublicTalentSkillItems[slot] = granted;
+                    gun.PublicTalentSkillItemsUid[slot] = TalentInstanceUid(gun.GunId, granted);
+                }
+                else
+                {
+                    granted = gun.PublicTalentSkillItems.FirstOrDefault();
                 }
 
-                gun.IsGetPublicTalentSkillItem = true;
+                gun.IsGetPublicTalentSkillItem =
+                    gun.PublicTalentSkillItems.Length == 0 ||
+                    gun.PublicTalentSkillItems.All(id => id != 0);
+
                 db.SaveChanges();
 
-                Log.Information("GetGunPublicSkillItem: gun {GunId} -> public talent {TalentKey}", gun.GunId, granted);
+                Log.Information("GetGunPublicSkillItem: gun {GunId} slot {Slot} -> public talent {TalentKey}",
+                    gun.GunId, slot, granted);
             }
 
             connection.Send(new SC_GetGunPublicSkillItem
