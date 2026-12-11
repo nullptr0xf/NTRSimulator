@@ -9523,6 +9523,18 @@ namespace NTRSimulator.GameServer.Handlers
                         });
                         break;
                     }
+                default:
+                    {
+                        // 兜底：任何未实现的战勋记录类型（如 61）都必须回一个空包。
+                        // 客户端是按 sequenced 请求等回包的，不回包会让界面一直转圈、退出去也点不动。
+                        Console.WriteLine($"[StageRecord] unhandled type={request.Type} -> empty reply");
+                        connection.Send(0, new SC_StageRecord()
+                        {
+                            Record = null,
+                            Records = { },
+                        });
+                        break;
+                    }
             }
         }
     }

@@ -3033,9 +3033,12 @@ namespace NTRSimulator.GameServer.Handlers
 
             foreach (GunEntity gun in playerGuns)
             {
-                uint dormId = gunData.Where(g => g.Id == gun.GunId).FirstOrDefault().POBHEFFJGOP[0];
+                GunData? row = gunData.FirstOrDefault(g => g.Id == gun.GunId);
+                if (row == null || row.POBHEFFJGOP.Count == 0) continue;
+                uint dormId = row.POBHEFFJGOP[0];
 
-                countSection6.Counters[0].Rewards.Add(dormId, false);
+                // 探针结论（ISSUE-0004）：置 true 实测无效，且成就/战勋页显示全 0；已回退为 false。
+                countSection6.Counters[0].Rewards[dormId] = false;
             }
 
             connection.SendUnsequenced(countSection6);

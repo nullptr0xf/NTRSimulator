@@ -104,6 +104,28 @@ AchievementDetailData       410741 → (class=1, num=20)
 下一步只试「在 `SC_PlayerCounterSync` 之后、同一次登录内，把 Achievement 段对应动作基址置 `true`」这一条，
 其余（`AchievementNum/AchievementLevel`、编队 map）已判定无效或有害。
 
+## 2026-12-12 00:36 第三个探针：Achievement 段 Rewards=true（无效）
+
+把 `SC_CountSection` 的 Achievement 段 `Rewards[GunData.POBHEFFJGOP[0]]` 由 `false` 改 `true`
+（1074 → 键 `44074`，70 个角色全部置 true），重登实测：
+
+| 观察 | 结果 |
+|---|---|
+| 休息室 4 个动作 | **仍然锁**（未变化） |
+| 战勋记录页 | 7 个分组全 0 进度 |
+| 退出战勋页回主页 | **界面点不动**（真因见 ISSUE-0006：`CS_StageRecord(type=61)` 漏回包） |
+
+已回退 `Rewards` 为 `false`。至此三条「成就态驱动解锁」的路全部走死：
+
+1. 计数器推送进度（410741/410742 = 60）—— 无效
+2. `SC_GetDormFormationInfo` 全量填 true —— 无效且卡客户端
+3. `SC_CountSection` Achievement 段 Rewards=true —— 无效
+
+**结论：休息室解锁依赖的成就体系本身没有数据源**（战勋/成就只有硬编码骨架）。
+在不补齐成就系统的前提下，唯一可行方向是绕开成就判据——
+即服务端在 `SC_DormInfo` / `SC_EnterDorm` / 动作列表里直接给「已解锁」，但这需要先抓到
+正常解锁态的真实回包作为样本，否则只能靠猜字段。建议先把成就体系按 ISSUE-0006 的方向补齐。
+
 ## 本轮的关键突破：成就进度走「计数器」，而我们从来没推过
 
 客户端在登录时发的请求是**空的**：
