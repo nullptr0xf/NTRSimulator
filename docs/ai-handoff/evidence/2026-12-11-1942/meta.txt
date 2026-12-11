@@ -1,0 +1,13 @@
+collected : 2026-12-11 19:42:49 +08:00
+tag       : spiral-talent-locked
+host      : IKUN-PC / Windows_NT
+git       : main @ 49d4f33 (dirty)
+last      : 49d4f33 2026-12-11 feat(mail): drive mailbox from client mail templates; talent: leave public slots unclaimed
+dll       : NTRSimulator.GameServer.dll  2026-12-11 19:34  323 KB
+dll       : NTRSimulator.Common.dll  2026-12-11 19:32  152 KB
+dll       : NTRSimulator.SDKServer.dll  2026-12-11 19:32  68 KB
+listening :
+  TCP    127.0.0.1:443          0.0.0.0:0              LISTENING       23572
+  TCP    127.0.0.1:7001         0.0.0.0:0              LISTENING       23572
+  TCP    127.0.0.1:55432        0.0.0.0:0              LISTENING       11312
+postgres  : 127.0.0.1:55432 - accepting connections

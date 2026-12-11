@@ -1,0 +1,597 @@
+{"ts": "19:36:10", "dir": "in", "seq": 0, "raw": 10001, "msg": "MsgCsLogin", "evt": "rpc", "body": "{ \"openId\": \"035a2e0912b14f3b8a7a12c6\", \"token\": \"<blob>.XFaeo2v7HZV8Ikb4sD74W6o6kfpUsi9rrBAM7qaHLng=\", \"stcVersion\": \"1214807\", \"platform\": 3, \"ossParam\": { \"ip\": \"127.0.0.1\", \"os\": \"Windows 11  (10.0.26300) 64bit\", \"deviceId\": \"c2566e58023bb72f0bff963ca5b3b3f936de5327\", \"adId\": ...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10129, "msg": "MsgScRecordStatisticUpdate", "evt": "out", "body": "{ \"CHEOLEADCCB\": 1, \"MDAIIFCGJMO\": 1 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 12531, "msg": "MsgScActivityBackDailyRefresh", "evt": "out", "body": "{ \"info\": { \"IAPDLJKLLNM\": 1, \"openTime\": \"1779500060\", \"HNAKPBEGGFK\": 3, \"HPABIPEOBKN\": \"1779518860\", \"version\": 2, \"ANGHCINLCJO\": { } } }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10002, "msg": "MsgScLogin", "evt": "out", "body": "{ \"user\": { \"uid\": \"1\", \"name\": \"ntrsimulator\", \"level\": 60, \"sex\": \"FEMALE\", \"birthday\": 101, \"portrait\": 21089, \"motto\": \"aaa\", \"status\": { \"loginTime\": \"1780801750\", \"logoutTime\": \"1780801908\", \"syncTime\": \"1780802125\" }, \"guildId\": \"123123\", \"guildName\": \"ntrsim...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11201, "msg": "MsgScResource", "evt": "out", "body": "{ \"res\": { \"resourceEx\": [ 0, 123456789, 30919838, 0, 500, 1500, 240, 3, 167, 3, 123456789, 0, 123456789, 35520, 0, 0, 4725, 0, 0, 0, 0, 0, 1800, 0, 0, 12208280, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 123456789, 0, 4758, 0, 161605, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1779518860\" }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40011 } ], \"num\": 8 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1581 } ], \"num\": 8 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10102, "msg": "MsgScRecord", "evt": "out", "body": "{ \"exp\": [ true, true, true, true, true ], \"guarantee\": { \"1001\": 79, \"1101\": 79, \"2001\": 70, \"3001\": 80, \"4001\": 50, \"4101\": 50, \"5001\": 70, \"6001\": 80, \"7001\": 80, \"8001\": 70, \"9001\": 80, \"10001\": 70, \"11001\": 80, \"12001\": 70, \"13001\": 80, \"14001\": 70, \"15001\": 80, \"160...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20029, "msg": "MsgScDarkZoneStep1RoomBasicInfo", "evt": "out", "body": "{ \"room\": { }, \"recnnFuncType\": \"Enable\" }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 23017, "msg": "MsgScHotfixNoticeSync", "evt": "out", "body": "{ \"MGDPMAGKADP\": { \"1\": { \"id\": 1, \"beginTime\": \"1774266600\", \"FGBHHHIHBPO\": 10 }, \"2\": { \"id\": 2, \"beginTime\": \"1774266900\", \"FGBHHHIHBPO\": 5 }, \"3\": { \"id\": 3, \"beginTime\": \"1774267140\", \"FGBHHHIHBPO\": 1 } } }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20071, "msg": "MsgScGetGamePlayStatus", "evt": "out", "body": "{ \"CMOBODHPHOC\": { \"nrtPvpBrief\": { \"MMHJJHLFCPA\": { \"levelType\": 1, \"seasonId\": 30034, \"lastSeasonId\": 20137 } } } }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1321 } ] }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20071, "msg": "MsgScGetGamePlayStatus", "evt": "out", "body": "{ \"CMOBODHPHOC\": { \"socialBrief\": { } } }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11728, "msg": "MsgScMomentFetch", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10151, "msg": "MsgCsGetPrefaceRecord", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10152, "msg": "MsgScGetPrefaceRecord", "evt": "out", "body": "{ \"preface\": true }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 12 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ \"records\": { \"10101\": { \"stageId\": 10101, \"firstPassTime\": \"1703900194\", \"HKEGGELDDEP\": \"1\", \"MCDNPPCAFOK\": true }, \"10102\": { \"stageId\": 10102, \"firstPassTime\": \"1703900349\", \"HKEGGELDDEP\": \"1\", \"MCDNPPCAFOK\": true }, \"10103\": { \"stageId\": 10103, \"firstPassTime\": \"170390...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 11 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ \"records\": { \"10104\": { \"stageId\": 10104, \"firstPassTime\": \"1703900906\", \"completeChallenges\": 7, \"HKEGGELDDEP\": \"1\", \"MCDNPPCAFOK\": true }, \"10105\": { \"stageId\": 10105, \"firstPassTime\": \"1703901048\", \"completeChallenges\": 7, \"HKEGGELDDEP\": \"1\", \"MCDNPPCAFOK\": true }, \"1010...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10417, "msg": "MsgCsClientDataGet", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10418, "msg": "MsgScClientDataGet", "evt": "out", "body": "{ \"data\": \"<blob>\" }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10910, "msg": "MsgCsTimers", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10912, "msg": "MsgScTimers", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10900, "msg": "MsgCsAdjutantInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10902, "msg": "MsgScAdjutantInfo", "evt": "out", "body": "{ \"adjutant\": { \"assistants\": [ 10202, 0, 0, 0 ], \"background\": { \"inside\": 1001, \"outside\": 2001 } } }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11060, "msg": "MsgCsGunWeaponMods", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11061, "msg": "MsgScGunWeaponMods", "evt": "out", "body": "{ \"mods\": [ { \"id\": 1, \"stcId\": 30133343 }, { \"id\": 2, \"stcId\": 120122132 }, { \"id\": 3, \"stcId\": 10112353 }, { \"id\": 4, \"stcId\": 10112354 }, { \"id\": 5, \"stcId\": 10114343 }, { \"id\": 6, \"stcId\": 10126343 }, { \"id\": 7, \"stcId\": 20111121 }, { \"id\": 8, \"stcId\": 20128121 }, { \"id\"...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11020, "msg": "MsgCsGunWeapons", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11021, "msg": "MsgScGunWeapons", "evt": "out", "body": "{ \"weapons\": [ { \"id\": 1, \"stcId\": 11023, \"level\": 1, \"gunId\": 1017, \"breakTimes\": 1 }, { \"id\": 2, \"stcId\": 11009, \"level\": 1, \"gunId\": 1008, \"breakTimes\": 1 }, { \"id\": 3, \"stcId\": 10133, \"level\": 1, \"gunId\": 1013, \"breakTimes\": 1 }, { \"id\": 4, \"stcId\": 11016, \"level\": 1, ...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11137, "msg": "MsgCsPublicTalentSkillItems", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11138, "msg": "MsgScPublicTalentSkillItems", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11195, "msg": "MsgCsGetDelTalentSkillItems", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11196, "msg": "MsgScGetDelTalentSkillItems", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11100, "msg": "MsgCsGuns", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11101, "msg": "MsgScGuns", "evt": "out", "body": "{ \"guns\": [ { \"id\": 1017, \"timestamp\": \"1796982584\", \"level\": 60, \"energy\": 120, \"costume\": 1101700, \"grade\": 6, \"gunClass\": 5, \"exp\": 120, \"privateTalentSkillItems\": [ 201701, 201702, 201703 ], \"publicTalentSkillItems\": [ 0, 0, 0 ], \"publicTalentSkillItemsUid\": [ \"0\", \"0\", \"0\" ...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 20065, "msg": "MsgCsPlayerCounterSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20038, "msg": "MsgScPlayerCounterSync", "evt": "out", "body": "{ \"counters\": [ { \"id\": \"36\", \"watchers\": [ { \"systemId\": \"CounterSystemAchievement\", \"uniqueId\": 72001, \"focused\": true, \"GBBABCAJHBL\": 72001 } ], \"counter\": { \"id\": \"36\", \"DNGBLDDNGIN\": \"4\", \"BBFIKDDGMFN\": [ 5, 8100 ] } }, { \"id\": \"44\", \"watchers\": [ { \"systemId\": \"Coun...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1571 }, { \"systemId\": 1, \"uniqueId\": 48026 }, { \"systemId\": 63, \"uniqueId\": 1341 }, { \"systemId\": 30, \"uniqueId\": 22009 } ], \"num\": 4 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1261 } ], \"num\": 2 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1581 }, { \"systemId\": 63, \"uniqueId\": 40011 } ], \"num\": 8 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 1, \"uniqueId\": 4000010 }, { \"systemId\": 1, \"uniqueId\": 11012 }, { \"systemId\": 1, \"uniqueId\": 73012 }, { \"systemId\": 1, \"uniqueId\": 4000004 }, { \"systemId\": 1, \"uniqueId\": 1011 }, { \"systemId\": 1, \"uniqueId\": 73008 }, { \"systemId\": 1, \"uniqueId\": 29202...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 1, \"uniqueId\": 402405 }, { \"systemId\": 1, \"uniqueId\": 402402 }, { \"systemId\": 1, \"uniqueId\": 402410 }, { \"systemId\": 1, \"uniqueId\": 402404 }, { \"systemId\": 49, \"uniqueId\": 102411 }, { \"systemId\": 1, \"uniqueId\": 20002 }, { \"systemId\": 1, \"uniqueId\": 40...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 31, \"uniqueId\": 1070 }, { \"systemId\": 31, \"uniqueId\": 1063 }, { \"systemId\": 31, \"uniqueId\": 1061 }, { \"systemId\": 31, \"uniqueId\": 1078 }, { \"systemId\": 31, \"uniqueId\": 1067 }, { \"systemId\": 31, \"uniqueId\": 1071 }, { \"systemId\": 31, \"uniqueId\": 1079 },...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 1, \"uniqueId\": 401707 }, { \"systemId\": 1, \"uniqueId\": 401701 }, { \"systemId\": 1, \"uniqueId\": 401703 }, { \"systemId\": 64, \"uniqueId\": 18 }, { \"systemId\": 1, \"uniqueId\": 400110 }, { \"systemId\": 1, \"uniqueId\": 400103 }, { \"systemId\": 1, \"uniqueId\": 40171...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1311 } ], \"num\": 5 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1361 }, { \"systemId\": 63, \"uniqueId\": 40145 } ], \"num\": 6 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 1, \"uniqueId\": 14002 }, { \"systemId\": 1, \"uniqueId\": 14007 }, { \"systemId\": 1, \"uniqueId\": 14001 }, { \"systemId\": 1, \"uniqueId\": 14003 }, { \"systemId\": 1, \"uniqueId\": 14006 }, { \"systemId\": 1, \"uniqueId\": 14004 } ], \"num\": 724 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 } ], \"num\": 10 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 1, \"uniqueId\": 16101 }, { \"systemId\": 63, \"uniqueId\": 40059 }, { \"systemId\": 1, \"uniqueId\": 26001 }, { \"systemId\": 63, \"uniqueId\": 40063 }, { \"systemId\": 23, \"uniqueId\": 10997 }, { \"systemId\": 2, \"uniqueId\": 2 }, { \"systemId\": 1, \"uniqueId\": 4030005 }...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10833, "msg": "MsgScCountSection", "evt": "out", "body": "{ \"counters\": [ { \"type\": \"Guide\", \"rewards\": { \"4010031\": false, \"70000\": false, \"15100\": false, \"26001\": false, \"4010034\": false, \"29202\": false, \"2020006\": false, \"39001\": false, \"4010025\": false, \"1039\": false, \"46024\": false, \"12003\": false, \"29001\": false, \"4000017\": f...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10833, "msg": "MsgScCountSection", "evt": "out", "body": "{ \"counters\": [ { }, { \"type\": \"PvpDailyPoints\" }, { \"type\": \"PvpGuide\" }, { \"type\": \"BattlepassDaily\" }, { \"type\": \"BattlepassShare\" }, { \"type\": \"BattlepassWeekly\" }, { \"type\": \"DarkZoneCycle\" }, { \"type\": \"DarkZonePermanent\" }, { \"type\": \"WeeklyChallenge\" }, { \"type\": \"A...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10833, "msg": "MsgScCountSection", "evt": "out", "body": "{ \"counters\": [ { \"type\": \"Back\" }, { \"type\": \"Treasure\" }, { \"type\": \"SimCafeWarmUp\" }, { \"type\": \"Bingo\" }, { \"type\": \"ActivityBingo\" }, { \"type\": \"ActivityCollection\" }, { \"type\": \"GeopoliticalWarmUp\" }, { \"type\": \"ControlFight\" }, { \"type\": \"ActivityDispatch\" }, { \"ty...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10833, "msg": "MsgScCountSection", "evt": "out", "body": "{ \"counters\": [ { \"type\": \"RichMan\", \"rewards\": { \"2005\": false, \"3002\": false, \"3009\": false, \"3010\": false, \"7001\": false, \"4006\": false, \"4005\": false, \"5006\": false, \"3001\": false, \"2004\": false, \"7005\": false, \"2010\": false, \"5001\": false, \"3004\": false, \"2009\": false...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10833, "msg": "MsgScCountSection", "evt": "out", "body": "{ \"counters\": [ { \"type\": \"BattlepassWeeklyTimeLimit\" }, { \"type\": \"BattlepassSeasonTimeLimit\" }, { \"type\": \"LobbyPartyNotes\" }, { \"type\": \"LotteryV2\" }, { \"type\": \"AchievementPs\" }, { \"type\": \"ButtGame\" }, { \"type\": \"OneTime\" }, { \"type\": \"TransformGunUnlock\" }, { \"type\": ...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10833, "msg": "MsgScCountSection", "evt": "out", "body": "{ \"counters\": [ { \"type\": \"Achievement\", \"rewards\": { \"44001\": false, \"44029\": false, \"44040\": false, \"44041\": false, \"44042\": false, \"44043\": false, \"44044\": false, \"44045\": false, \"44047\": false, \"44048\": false, \"44049\": false, \"44060\": false, \"44061\": false, \"44062\": fals...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10800, "msg": "MsgCsQuestCount", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10801, "msg": "MsgScQuestCount", "evt": "out", "body": "{ \"quest\": { \"dailyRewardsGroup\": 1, \"alreadyReadQuests\": [ 7, 5, 10, 12, 11, 6 ], \"KEOFPBKDLEK\": \"1732339616\" }, \"types\": [ { \"commonType\": \"PvpDailyPoints\", \"counterType\": \"CounterSystemPvp\" }, { \"commonType\": \"BattlepassDaily\", \"counterType\": \"CounterSystemBattlepass\" }, { \"comm...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10410, "msg": "MsgCsSystemUnlocks", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10411, "msg": "MsgScSystemUnlocks", "evt": "out", "body": "{ \"systemLock\": { \"unlocks\": { \"10997\": true, \"10998\": true, \"10999\": true, \"11000\": true, \"11001\": true, \"11002\": true, \"11003\": true, \"11004\": true, \"11005\": true, \"11006\": true, \"11007\": true, \"11008\": true, \"11009\": true, \"11010\": true, \"11012\": true, \"11013\": true, \"11...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10330, "msg": "MsgCsChapters", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10331, "msg": "MsgScChapters", "evt": "out", "body": "{ \"chapters\": { \"1\": { \"id\": 1, \"stories\": [ 101, 102, 103, 104, 105, 183, 106, 184, 141, 107, 142, 108, 109, 143, 110 ], \"finished\": true, \"main\": 10, \"MADLPEJIODH\": { \"1\": 10, \"2\": 2, \"11\": 3 } }, \"3001\": { \"id\": 3001 }, \"3002\": { \"id\": 3002 }, \"3003\": { \"id\": 3003 }, \"3004\"...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10898, "msg": "MsgCsGetBgm", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10899, "msg": "MsgScGetBgm", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 29140, "msg": "MsgCsGetLobbyBgm", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 29141, "msg": "MsgScGetLobbyBgm", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10907, "msg": "MsgCsBackgroundInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10908, "msg": "MsgScBackgroundInfo", "evt": "out", "body": "{ \"background\": 3056 }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11876, "msg": "MsgCsSimCombatTutorialInfoV2", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11877, "msg": "MsgScSimCombatTutorialInfoV2", "evt": "out", "body": "{ \"tutorial\": { } }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10450, "msg": "MsgCsPlan", "evt": "rpc", "body": "{ \"type\": 1 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10451, "msg": "MsgScPlan", "evt": "out", "body": "{ \"type\": 1, \"id\": 10004, \"plans\": [ { \"id\": 10004, \"type\": 1, \"openTime\": \"1727038800\", \"closeTime\": \"4070897999\", \"args\": [ 4 ] } ] }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11800, "msg": "MsgCsSimCombatInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11801, "msg": "MsgScSimCombatInfo", "evt": "out", "body": "{ \"info\": { } }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10450, "msg": "MsgCsPlan", "evt": "rpc", "body": "{ \"type\": 2 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10451, "msg": "MsgScPlan", "evt": "out", "body": "{ \"type\": 2, \"id\": 20138, \"plans\": [ { \"id\": 20138, \"type\": 2, \"openTime\": \"1779051600\", \"closeTime\": \"1779652800\", \"args\": [ 30034 ] } ] }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10450, "msg": "MsgCsPlan", "evt": "rpc", "body": "{ \"type\": 12 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10451, "msg": "MsgScPlan", "evt": "out", "body": "{ \"type\": 12 }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11400, "msg": "MsgCsTutorialInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11401, "msg": "MsgScTutorialInfo", "evt": "out", "body": "{ \"tutorialInfo\": { \"sends\": { \"150301\": true, \"150402\": true, \"170104\": true, \"190104\": true, \"500202\": true }, \"finished\": { \"102\": true, \"201\": true, \"202\": true, \"203\": true, \"301\": true, \"302\": true, \"303\": true, \"501\": true, \"502\": true, \"503\": true, \"504\": true, \"5...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11210, "msg": "MsgCsItems", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11211, "msg": "MsgScItems", "evt": "out", "body": "{ \"items\": { \"89301\": 9999, \"89302\": 9999, \"89303\": 9999, \"89304\": 9999, \"89305\": 9999, \"89306\": 9999, \"89307\": 9999, \"89308\": 9999, \"89309\": 9999, \"202801\": 9999, \"202802\": 9999, \"202803\": 9999, \"202804\": 9999, \"202805\": 9999, \"202806\": 9999, \"3022302\": 9999, \"1620010\": 999...<cut>"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11211, "msg": "MsgScItems", "evt": "out", "body": "{ \"items\": { \"1326045\": 9999, \"1326046\": 9999, \"1326047\": 9999, \"1326048\": 9999, \"1326049\": 9999, \"2103301\": 9999, \"2103302\": 9999, \"2103303\": 9999, \"2103304\": 9999, \"2103305\": 9999, \"2103306\": 9999, \"2103307\": 9999, \"2103308\": 9999, \"2103309\": 9999, \"4132374\": 9999, \"6311214\"...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 29412, "msg": "MsgCsLobbyHandmadeGiftInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 29413, "msg": "MsgScLobbyHandmadeGiftInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 29460, "msg": "MsgCsGetLobbyHandmadeCommonGift", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 29461, "msg": "MsgScGetLobbyHandmadeCommonGift", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10358, "msg": "MsgCsDifficultInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10359, "msg": "MsgScDifficultInfo", "evt": "out", "body": "{ \"difficult\": { } }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 32 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 14 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ \"records\": { \"30101\": { \"stageId\": 30101 }, \"30102\": { \"stageId\": 30102 }, \"30103\": { \"stageId\": 30103 }, \"30104\": { \"stageId\": 30104 }, \"30105\": { \"stageId\": 30105 }, \"30301\": { \"stageId\": 30301 }, \"30302\": { \"stageId\": 30302 }, \"30303\": { \"stageId\": 30303 }, \"30304\": { ...<cut>"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 59 }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ \"records\": { \"31987\": { \"stageId\": 31987 } } }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11890, "msg": "MsgCsSimCombatMythicInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11891, "msg": "MsgScSimCombatMythicInfo", "evt": "out", "body": "{ \"info\": { } }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 25002, "msg": "MsgCsSimCombatMythicHardInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 25003, "msg": "MsgScSimCombatMythicHardInfo", "evt": "out", "body": "{ \"current\": [ { \"EPCCANNLACO\": 26, \"planId\": 180026 } ] }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11183, "msg": "MsgCsGetAutoDismantleRulesInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11184, "msg": "MsgScGetAutoDismantleRulesInfo", "evt": "out", "body": "{ \"CEOJCLOOAOA\": { } }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 11895, "msg": "MsgCsSimCombatResourceInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 11896, "msg": "MsgScSimCombatResourceInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10925, "msg": "MsgCsGetAvgInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:11", "dir": "out", "seq": 0, "raw": 10926, "msg": "MsgScGetAvgInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:11", "dir": "in", "seq": 0, "raw": 10130, "msg": "MsgCsIndex", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 10131, "msg": "MsgScIndex", "evt": "out", "body": "{ \"indices\": { \"10\": { \"type\": 10, \"details\": { \"1001\": false, \"1008\": false, \"1009\": false, \"1013\": false, \"1015\": false, \"1017\": false, \"1021\": false, \"1022\": false, \"1023\": false, \"1024\": false, \"1025\": false, \"1026\": false, \"1027\": false, \"1029\": false, \"1032\": false, ...<cut>"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 11408, "msg": "MsgCsPptInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 11409, "msg": "MsgScPptInfo", "evt": "out", "body": "{ \"BPKHDANAJGF\": { \"IGIIGDJOPFH\": { \"1032\": false, \"2601\": false, \"41109\": false } } }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 21904, "msg": "MsgCsGuildInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 21905, "msg": "MsgScGuildInfo", "evt": "out", "body": "{ \"EGACCPJBFAD\": { \"id\": \"123123\", \"name\": \"NTRSimulator\", \"level\": 23, \"exp\": 32, \"NLDDNFLPMNI\": \"ntrsimulator\", \"CPAHOGDFLFH\": 3, \"NDIFIFKGALK\": 4, \"PBMLPPJBCHN\": \"123123\", \"GBJBCGBOMAC\": \"ntrsimulator\", \"IDBBNMIDLAE\": [ 3, 4, 10 ], \"DMBCJBNCGPE\": [ 14, 11, 17, 18, 15 ], \"F...<cut>"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 21952, "msg": "MsgCsGetGuildBattleMissionInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 21916, "msg": "MsgCsGuildMemberList", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 21917, "msg": "MsgScGuildMemberList", "evt": "out", "body": "{ \"LLEPAHIHEBE\": [ { \"PBJAABKNKAP\": { \"data\": \"<blob>\" }, \"DAGBCMOABEA\": \"JobLeader\", \"INFMFKJFNBA\": 310, \"DPJNCPIHBFF\": 123123, \"KLHLMGPNKOP\": 800, \"GPFONDGMFDM\": 8000, \"uid\": \"13123123\", \"BJDMOBCMDAB\": \"123123123\", \"GDBJIKKMKFD\": 10001 } ], \"PEFCJOKNJCN\": \"123\" }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10491, "msg": "MsgCsGetGmConfig", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 10492, "msg": "MsgScGetGmConfig", "evt": "out", "body": "{ \"FHMAIHPMLJD\": [ { \"GBBABCAJHBL\": \"GmConfigIdCustomText\", \"customText\": { } }, { \"GBBABCAJHBL\": \"GmConfigIdCloseFunctions\", \"closeFunctions\": { } } ] }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10500, "msg": "MsgCsStore", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 10501, "msg": "MsgScStore", "evt": "out", "body": "{ \"histories\": { \"1200\": { \"total\": 233 }, \"1201\": { \"total\": 30 }, \"13254\": { \"count\": 1, \"total\": 1 }, \"14001\": { }, \"14002\": { }, \"14003\": { }, \"14004\": { }, \"14005\": { } }, \"mayling\": { }, \"refresh\": { \"tags\": { \"105\": \"1779570000\", \"106\": \"1780261200\", \"205\": \"17...<cut>"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 29500, "msg": "MsgCsDishBagInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 29501, "msg": "MsgScDishBagInfo", "evt": "out", "body": "{ \"info\": { } }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10450, "msg": "MsgCsPlan", "evt": "rpc", "body": "{ \"type\": 3 }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 10451, "msg": "MsgScPlan", "evt": "out", "body": "{ \"type\": 3, \"id\": 30034, \"plans\": [ { \"id\": 30034, \"type\": 3, \"openTime\": \"1779148800\", \"closeTime\": \"1780865999\", \"args\": [ 30034 ] } ] }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10450, "msg": "MsgCsPlan", "evt": "rpc", "body": "{ \"type\": 93 }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 10451, "msg": "MsgScPlan", "evt": "out", "body": "{ \"type\": 93 }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10450, "msg": "MsgCsPlan", "evt": "rpc", "body": "{ \"type\": 22 }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10439, "msg": "MsgCsGetGachaCumulativeInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 10440, "msg": "MsgScGetGachaCumulativeInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10650, "msg": "MsgNone", "evt": "rpc", "body": "<unparsed>"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 12200, "msg": "MsgCsRecordRoom", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 12201, "msg": "MsgScRecordRoom", "evt": "out", "body": "{ }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 11920, "msg": "MsgCsSimCombatWeekInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 11921, "msg": "MsgScSimCombatWeekInfo", "evt": "out", "body": "{ \"info\": { \"planId\": 10004, \"storey\": 1, \"stepB\": { }, \"ODKPMJFEMIL\": { \"11\": { \"storey\": 11, \"KNPHEBDLFFP\": 11 }, \"12\": { \"storey\": 12, \"KNPHEBDLFFP\": 12 }, \"13\": { \"storey\": 13, \"KNPHEBDLFFP\": 13 }, \"14\": { \"storey\": 14, \"KNPHEBDLFFP\": 14 }, \"15\": { \"storey\": 15, \"KNPH...<cut>"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 23021, "msg": "MsgCsExGetThemesInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 61 }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 11505, "msg": "MsgCsNrtPvpInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 11171, "msg": "MsgCsGetGunRemouldingPluginLockPlan", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:12", "dir": "out", "seq": 0, "raw": 11172, "msg": "MsgScGetGunRemouldingPluginLockPlan", "evt": "out", "body": "{ \"DJNPEOFHKHD\": { } }"}
+{"ts": "19:36:12", "dir": "in", "seq": 0, "raw": 10130, "msg": "MsgCsIndex", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10131, "msg": "MsgScIndex", "evt": "out", "body": "{ \"indices\": { \"10\": { \"type\": 10, \"details\": { \"1001\": false, \"1008\": false, \"1009\": false, \"1013\": false, \"1015\": false, \"1017\": false, \"1021\": false, \"1022\": false, \"1023\": false, \"1024\": false, \"1025\": false, \"1026\": false, \"1027\": false, \"1029\": false, \"1032\": false, ...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12200, "msg": "MsgCsRecordRoom", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12201, "msg": "MsgScRecordRoom", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10200, "msg": "MsgCsMails", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10201, "msg": "MsgScMails", "evt": "out", "body": "{ \"active\": true, \"DMLHKOACPIC\": [ { \"id\": 93005, \"type\": \"MailTypeSystemGroup\", \"mailTempId\": 93005, \"title\": \"荒途札记奖励领取\", \"content\": \"尊敬的指挥官3010519539：\\n\\n     您在本期荒途札记中尚有奖励未领取，现通过此邮件发放给您，请查收。期待下一期荒途与您相遇。\", \"attached\": true, \"receiveTime\": \"1796988973\", \"expireTime\": \"1799580973...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10600, "msg": "MsgCsFriends", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10601, "msg": "MsgScFriends", "evt": "out", "body": "{ \"friends\": { \"1\": { \"id\": \"1\", \"user\": { \"data\": \"<blob>\", \"IHNCKKDOJLL\": { \"IKDMNOBMIFE\": 1 }, \"KAEDHCMMJKP\": { } } }, \"2\": { \"id\": \"2\", \"user\": { \"data\": \"<blob>\", \"IHNCKKDOJLL\": { \"IKDMNOBMIFE\": 1 }, \"KAEDHCMMJKP\": { } } }, \"3\": { \"id\": \"3\", \"user\": { \"data\"...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10606, "msg": "MsgCsFriendApplyList", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10607, "msg": "MsgScFriendApplyList", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10808, "msg": "MsgCsGetDailyCheckIn", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10809, "msg": "MsgScGetDailyCheckIn", "evt": "out", "body": "{ \"dailyCheckin\": { \"checkinDone\": true, \"checkinId\": 1, \"checkinDay\": 12 } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 20080, "msg": "MsgCsSimCombatUniteInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20081, "msg": "MsgScSimCombatUniteInfo", "evt": "out", "body": "{ \"info\": { \"GOFCFHDHIIO\": { \"1162\": { \"OHPHNKCEGCM\": 1162, \"planId\": 90066 } } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 50 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 11146, "msg": "MsgCsGetGunWeaponModLockPlan", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 11147, "msg": "MsgScGetGunWeaponModLockPlan", "evt": "out", "body": "{ \"DEOAAPJBIGP\": { \"PMDFJCLFFPB\": [ { \"LCPMEOFCFPB\": { \"1\": { \"CEAEBKMHDCJ\": [ 1, 2, 9 ], \"IFKCJEAGCFH\": 2 } } }, { \"BEFHELAINLN\": 1, \"LCPMEOFCFPB\": { \"1\": { \"CEAEBKMHDCJ\": [ 1, 2, 4 ], \"IFKCJEAGCFH\": 2 } } }, { \"BEFHELAINLN\": 2, \"LCPMEOFCFPB\": { \"1\": { \"CEAEBKMHDCJ\": [ 1, 2, 9 ],...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 21200, "msg": "MsgCsGetControlFightInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 21201, "msg": "MsgScGetControlFightInfo", "evt": "out", "body": "{ \"AGOKHELMAPP\": { } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 23095, "msg": "MsgCsRougeAllPlans", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 23096, "msg": "MsgScRougeAllPlans", "evt": "out", "body": "{ \"plans\": { \"600004\": true, \"600003\": true, \"600002\": true } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22000, "msg": "MsgCsControlRoomInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 22001, "msg": "MsgScControlRoomInfo", "evt": "out", "body": "{ \"LIGIJKFNABP\": { \"level\": 1, \"DFABABLCGHH\": { \"refreshTime\": \"1762675047\" } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22024, "msg": "MsgCsHandmadeData", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 22025, "msg": "MsgScHandmadeData", "evt": "out", "body": "{ \"HGMDLHCFPDE\": { \"FJFCNNNPACN\": 1335001, \"ELANFNLJCFM\": 1335101 } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 11162, "msg": "MsgCsGunRemouldingPlugins", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 11163, "msg": "MsgScGunRemouldingPlugins", "evt": "out", "body": "{ \"remouldingPlugins\": [ { \"stcId\": 983201, \"ACEIFDEGLMH\": [ 1200201, 2300501 ], \"id\": \"1835910277177040896\" }, { \"stcId\": 984102, \"ACEIFDEGLMH\": [ 1100302, 2100701 ], \"id\": \"1846099719155113984\" }, { \"stcId\": 983301, \"ACEIFDEGLMH\": [ 1300101, 2100201 ], \"id\": \"1843288636979699712\" },...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 23200, "msg": "MsgCsGetCustomFormation", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 23201, "msg": "MsgScGetCustomFormation", "evt": "out", "body": "{ \"OGNHICHKFAD\": { } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29040, "msg": "MsgCsLobbyMiniGameInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29041, "msg": "MsgScLobbyMiniGameInfo", "evt": "out", "body": "{ \"PDGDDBPGDKD\": { \"2\": { }, \"1\": { } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29125, "msg": "MsgCsLobbyGetCafeInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29126, "msg": "MsgScLobbyGetCafeInfo", "evt": "out", "body": "{ \"CMADKJPJPHF\": 5, \"FFNCCJADIDB\": { \"1\": 1, \"2\": 1, \"3\": 1, \"4\": 1, \"5\": 1, \"6\": 1, \"67\": 1 }, \"IAOJDFGPGKA\": { \"1001\": 24, \"1008\": 24, \"1035\": 24, \"1048\": 8, \"1062\": 8, \"1066\": 57 } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29504, "msg": "MsgCsLobbyCookingInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29505, "msg": "MsgScLobbyCookingInfo", "evt": "out", "body": "{ \"info\": { } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29102, "msg": "MsgCsLobbyBuffInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29103, "msg": "MsgScLobbyBuffInfo", "evt": "out", "body": "{ \"KGHAGBOFCMD\": { \"1001\": 5, \"1008\": 4, \"1009\": 5, \"1013\": 48, \"1015\": 5, \"1017\": 5, \"1021\": 5, \"1022\": 4, \"1023\": 4, \"1024\": 5, \"1025\": 4, \"1026\": 5, \"1027\": 4, \"1029\": 4, \"1032\": 7, \"1033\": 4, \"1034\": 5, \"1035\": 4, \"1036\": 4, \"1038\": 5, \"1039\": 8, \"1040\": 4, \"1...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29109, "msg": "MsgCsLobbyAsmrInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29110, "msg": "MsgScLobbyAsmrInfo", "evt": "out", "body": "{ \"IIIOINLCDBH\": [ 1 ], \"CPHCGPHMHKA\": [ 1017 ] }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29024, "msg": "MsgCsLobbyGetQuestInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29025, "msg": "MsgScLobbyGetQuestInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29150, "msg": "MsgCsLobbyTutorialInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29151, "msg": "MsgScLobbyTutorialInfo", "evt": "out", "body": "{ \"sends\": { \"100210\": true, \"100306\": true, \"100307\": true, \"100407\": true, \"200210\": true, \"200306\": true, \"200307\": true, \"200407\": true }, \"DIPIDKNFNPH\": { \"1001\": true, \"1002\": true, \"1003\": true, \"1004\": true, \"1005\": true, \"1006\": true, \"1007\": true, \"1008\": true, \"1...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29444, "msg": "MsgCsLobbyPlantInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29445, "msg": "MsgScLobbyPlantInfo", "evt": "out", "body": "{ \"info\": { } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22061, "msg": "MsgCsSupportChip", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22070, "msg": "MsgCsGetSupportChipLockPlan", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 22071, "msg": "MsgScGetSupportChipLockPlan", "evt": "out", "body": "{ \"DJNPEOFHKHD\": { \"APCOFGHAHGD\": { \"IOEHJIPOEED\": { \"1\": { \"ANGKLPKHILE\": [ { \"AEBNOHIKJOI\": [ 2, 3, 4, 5, 6 ], \"IJMINJLDENL\": 2 } ] }, \"2\": { \"ANGKLPKHILE\": [ { \"AEBNOHIKJOI\": [ 1, 3, 4, 5, 6 ], \"IJMINJLDENL\": 2 } ] }, \"3\": { \"ANGKLPKHILE\": [ { \"AEBNOHIKJOI\": [ 1, 2, 4, 5, 6 ], \"...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22043, "msg": "MsgCsSupportRoomInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 22044, "msg": "MsgScSupportRoomInfo", "evt": "out", "body": "{ \"ABOENIKPJLH\": { \"KMPIHKFBAEP\": [ { \"CDLNJHGCDMK\": [ { }, { }, { } ], \"GDLFJIJOMAL\": { \"3\": 20, \"4\": 20, \"5\": 20, \"6\": 20, \"1\": 20, \"2\": 20 } }, { \"CDLNJHGCDMK\": [ { }, { }, { } ], \"GDLFJIJOMAL\": { \"6\": 20, \"1\": 20, \"2\": 20, \"3\": 20, \"4\": 20, \"5\": 20 } }, { \"CDLNJHGCDMK\"...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22057, "msg": "MsgCsSupportTeams", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 22058, "msg": "MsgScSupportTeams", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10456, "msg": "MsgCsPlanActivity", "evt": "rpc", "body": "{ \"type\": 6 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10457, "msg": "MsgScPlanActivity", "evt": "out", "body": "{ \"type\": 6, \"activeIds\": [ 63409, 69992, 60015, 63301, 63410, 63402, 60003, 63401, 69999, 69997, 63408, 69993, 69995 ], \"activityPlan\": [ { \"id\": 63409, \"openTime\": \"1779148800\", \"closeTime\": \"4102415999\" }, { \"id\": 69992, \"openTime\": \"1697162400\", \"closeTime\": \"4102415999\" }, { \"id...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12655, "msg": "MsgNone", "evt": "rpc", "body": "<unparsed>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10837, "msg": "MsgCsGetActivityCheckIn", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10838, "msg": "MsgScGetActivityCheckIn", "evt": "out", "body": "{ \"activityCheckin\": { \"60813\": { \"checkinDay\": 1 }, \"60901\": { \"checkinDay\": 7 }, \"60607\": { \"checkinDay\": 3 }, \"60704\": { \"checkinDay\": 7 }, \"61507\": { \"checkinDay\": 2 }, \"61002\": { \"checkinDay\": 3 }, \"63003\": { \"checkinDay\": 3 }, \"69996\": { \"checkinDay\": 6, \"BPMBLLOMLNB\":...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10841, "msg": "MsgCsGetActivityCheckInAnniversary", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10842, "msg": "MsgScGetActivityCheckInAnniversary", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12518, "msg": "MsgCsActivityGetMedium", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12519, "msg": "MsgScActivityGetMedium", "evt": "out", "body": "{ \"FGMEGJPEJLM\": { \"1\": { \"token\": \"3F13V8TC32\" } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12508, "msg": "MsgCsGetActivityAmo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12509, "msg": "MsgScGetActivityAmo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12529, "msg": "MsgCsActivityBackInfo", "evt": "rpc", "body": "{ \"eventId\": 69999 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12530, "msg": "MsgScActivityBackInfo", "evt": "out", "body": "{ \"info\": { \"IAPDLJKLLNM\": 1, \"openTime\": \"1779500060\", \"HNAKPBEGGFK\": 3, \"HPABIPEOBKN\": \"1779518860\", \"version\": 2, \"ANGHCINLCJO\": { } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12564, "msg": "MsgCsTreasureData", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12565, "msg": "MsgScTreasureData", "evt": "out", "body": "{ \"LLLDFCFANII\": { \"60015\": { \"level\": 1 } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 33 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12554, "msg": "MsgCsGetActivityDailyFood", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12555, "msg": "MsgScGetActivityDailyFood", "evt": "out", "body": "{ \"PLAKNGGJGPL\": { \"1\": { \"ENGFMGEEMBG\": \"1779508800\" }, \"2\": { \"ENGFMGEEMBG\": \"1779530400\" } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12545, "msg": "MsgCsGetCollectionInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12546, "msg": "MsgScGetCollectionInfo", "evt": "out", "body": "{ \"MPBPMJOCFFM\": { } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 36 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ \"records\": { \"31691\": { \"stageId\": 31691 }, \"31692\": { \"stageId\": 31692 }, \"31693\": { \"stageId\": 31693 }, \"31694\": { \"stageId\": 31694 }, \"31695\": { \"stageId\": 31695 }, \"31891\": { \"stageId\": 31891 }, \"31892\": { \"stageId\": 31892 }, \"31893\": { \"stageId\": 31893 }, \"31894\": { ...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12566, "msg": "MsgCsGetDispatchInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12567, "msg": "MsgScGetDispatchInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 21420, "msg": "MsgCsGetRubyShopInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 21421, "msg": "MsgScGetRubyShopInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22310, "msg": "MsgCsGetActivityConversion", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 22311, "msg": "MsgScGetActivityConversion", "evt": "out", "body": "{ \"GIOIKFICGAE\": { } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12588, "msg": "MsgCsActivitySkinBargainInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12589, "msg": "MsgScActivitySkinBargainInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22320, "msg": "MsgCsActivityLotteryInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 22321, "msg": "MsgScActivityLotteryInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10157, "msg": "MsgCsCareInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10158, "msg": "MsgScCareInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29004, "msg": "MsgCsLobbyGetEventInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29005, "msg": "MsgScLobbyGetEventInfo", "evt": "out", "body": "{ \"ELPBKBNCKBP\": { \"30200\": true, \"2000005\": true, \"2000002\": true, \"31000\": true, \"2000011\": true, \"30610\": true, \"103\": true, \"30710\": true, \"31210\": true, \"30510\": true, \"30900\": true, \"101\": true, \"30400\": true, \"102\": true, \"2000001\": true, \"30100\": true, \"31310\": true,...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29015, "msg": "MsgCsLobbyGetBuildInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 }, { \"systemId\": 63, \"uniqueId\": 1561 } ], \"num\": 31 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40142 }, { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 } ], \"num\": 28 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 }, { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 } ], \"num\": 31 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 } ], \"num\": 31 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 } ], \"num\": 31 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 } ], \"num\": 31 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 }, { \"systemId\": 63, \"uniqueId\": 1561 } ], \"num\": 31 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 }, { \"systemId\": 63, \"uniqueId\": 1561 } ], \"num\": 31 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29016, "msg": "MsgScLobbyGetBuildInfo", "evt": "out", "body": "{ \"CPJOGIOCNMM\": { \"101\": { \"KICFGBGNDGF\": [ 10131, 10101, 10122, 10123, 10115, 10130, 10108, 10125, 10128, 10132, 10124, 10136, 10116, 10153, 10133 ] }, \"102\": { \"KICFGBGNDGF\": [ 10204, 10205, 10212, 10226, 10231, 10211, 10201, 10206, 10218 ] }, \"103\": { \"KICFGBGNDGF\": [ 10304, 10302, 10301 ] },...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29158, "msg": "MsgCsLobbyGetSchemeV2", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29159, "msg": "MsgScLobbyGetSchemeV2", "evt": "out", "body": "{ \"CNLAIIIHBIK\": { \"PKDLBOBNCBJ\": { \"101\": { \"JOCPKDIKBPF\": { \"1\": { \"AABKAFBKBCF\": [ 660736 ] }, \"2\": { \"KHJPJMJHHCK\": 1, \"AABKAFBKBCF\": [ 809472, 1073152, 1452288, 929536 ] }, \"3\": { \"AABKAFBKBCF\": [ 2622906368, 2622658560, 2623308800 ] } } }, \"102\": { \"PPKDIKDPBIG\": { \"10202\": 20...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29504, "msg": "MsgCsLobbyCookingInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29505, "msg": "MsgScLobbyCookingInfo", "evt": "out", "body": "{ \"info\": { } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29102, "msg": "MsgCsLobbyBuffInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29103, "msg": "MsgScLobbyBuffInfo", "evt": "out", "body": "{ \"KGHAGBOFCMD\": { \"1001\": 5, \"1008\": 4, \"1009\": 5, \"1013\": 48, \"1015\": 5, \"1017\": 5, \"1021\": 5, \"1022\": 4, \"1023\": 4, \"1024\": 5, \"1025\": 4, \"1026\": 5, \"1027\": 4, \"1029\": 4, \"1032\": 7, \"1033\": 4, \"1034\": 5, \"1035\": 4, \"1036\": 4, \"1038\": 5, \"1039\": 8, \"1040\": 4, \"1...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29054, "msg": "MsgNone", "evt": "rpc", "body": "<unparsed>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29109, "msg": "MsgCsLobbyAsmrInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29110, "msg": "MsgScLobbyAsmrInfo", "evt": "out", "body": "{ \"IIIOINLCDBH\": [ 1 ], \"CPHCGPHMHKA\": [ 1017 ] }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29024, "msg": "MsgCsLobbyGetQuestInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29025, "msg": "MsgScLobbyGetQuestInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29150, "msg": "MsgCsLobbyTutorialInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29151, "msg": "MsgScLobbyTutorialInfo", "evt": "out", "body": "{ \"sends\": { \"100210\": true, \"100306\": true, \"100307\": true, \"100407\": true, \"200210\": true, \"200306\": true, \"200307\": true, \"200407\": true }, \"DIPIDKNFNPH\": { \"1001\": true, \"1002\": true, \"1003\": true, \"1004\": true, \"1005\": true, \"1006\": true, \"1007\": true, \"1008\": true, \"1...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 23156, "msg": "MsgCsOutfitCollectionInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 23157, "msg": "MsgScOutfitCollectionInfo", "evt": "out", "body": "{ \"MPBPMJOCFFM\": { \"DEGNALHNOMI\": 2294, \"JBDNIBGJKNO\": 2294, \"BDJAJPIEIHJ\": 21 } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29300, "msg": "MsgCsLobbyPartyInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29301, "msg": "MsgScLobbyPartyInfo", "evt": "out", "body": "{ \"AGCMHJFOGIH\": { \"101\": { \"id\": 101, \"HFKNLIGCIBP\": { \"10101\": { \"sectionId\": 10101, \"BAJHKMIBPDC\": true, \"LGNOAHMHJHH\": { \"1010101\": { \"id\": 1010101, \"BAJHKMIBPDC\": true }, \"1010102\": { \"id\": 1010102, \"BAJHKMIBPDC\": true }, \"1010103\": { \"id\": 1010103, \"BAJHKMIBPDC\": true },...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 22035, "msg": "MsgCsGetAllOldScheme", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 22036, "msg": "MsgScGetAllOldScheme", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29402, "msg": "MsgCsGetLobbyShareCodeIdx", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29403, "msg": "MsgScGetLobbyShareCodeIdx", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29471, "msg": "MsgCsGetLobbySchemeBriefV3", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29472, "msg": "MsgScGetLobbySchemeBriefV3", "evt": "out", "body": "{ \"EDMELOEFEDA\": { } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 21999, "msg": "MsgCsControlRoomScheme", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 21998, "msg": "MsgScControlRoomScheme", "evt": "out", "body": "{ \"FIBHCMPGDIK\": { \"OBMLMKKHBIA\": [ 1647247360, 1645478144, 1638859520, 1640563712, 1645678848, 1645744386, 1649742336, 1646723584, 1646724352, 1645413888, 1645545216, 1645611008, 1645807872, 1645873664, 1646136064, 1646201856, 1647447296, 1647513088, 1647578880, 1647710208, 1647841282, 1647907330, 1648300...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29900, "msg": "MsgCsRedDotInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29901, "msg": "MsgScRedDotInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10454, "msg": "MsgCsDeleteTimeLimitItems", "evt": "rpc", "body": "{ \"items\": [ 177402, 190042, 190044, 190045, 190020, 190021, 190022, 190023, 178202, 175002, 176202, 174002, 176702, 190012, 190017, 190019, 179102, 172002, 190000, 190007, 190008, 190030, 190034, 190035, 190037, 190038, 190039, 176502, 177802, 177603, 177202, 176102, 176302, 176602, 171002, 171004, 177902, ...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 11096, "msg": "MsgCsGunWeaponSkinItems", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 11097, "msg": "MsgScGunWeaponSkinItems", "evt": "out", "body": "{ \"PGMKLGCFAOF\": { \"3111045\": 1, \"3111214\": 1, \"3111215\": 1, \"3111285\": 1, \"3111324\": 1, \"3111393\": 1, \"3111424\": 1, \"3111465\": 1, \"3111514\": 1, \"3111523\": 1, \"3111524\": 1, \"3111545\": 1, \"3111564\": 1, \"3111583\": 1, \"3111585\": 1, \"3111593\": 1, \"3111614\": 1, \"3111633\": 1, \"...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 21912, "msg": "MsgCsGuildApplyList", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10378, "msg": "MsgNone", "evt": "rpc", "body": "<unparsed>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12300, "msg": "MsgCsGetBattlepassInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12301, "msg": "MsgScGetBattlepassInfo", "evt": "out", "body": "{ \"battlepass\": { \"reward\": { \"1\": 0 }, \"currId\": 30034, \"leftRewardNum\": 1, \"dailyTask\": [ 34001, 34002, 34003, 34004 ], \"weeklyTask\": [ 34013, 34009, 34015, 34010, 34012, 34016, 34007, 34014, 34008 ], \"OPJONAGNMKE\": [ 34018, 34019, 34022, 34020, 34021, 34017 ] } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 11096, "msg": "MsgCsGunWeaponSkinItems", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 11097, "msg": "MsgScGunWeaponSkinItems", "evt": "out", "body": "{ \"PGMKLGCFAOF\": { \"3111045\": 1, \"3111214\": 1, \"3111215\": 1, \"3111285\": 1, \"3111324\": 1, \"3111393\": 1, \"3111424\": 1, \"3111465\": 1, \"3111514\": 1, \"3111523\": 1, \"3111524\": 1, \"3111545\": 1, \"3111564\": 1, \"3111583\": 1, \"3111585\": 1, \"3111593\": 1, \"3111614\": 1, \"3111633\": 1, \"...<cut>"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 11708, "msg": "MsgCsChatFriendList", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 11709, "msg": "MsgScChatFriendList", "evt": "out", "body": "{ \"friend\": [ { }, { }, { } ] }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 23101, "msg": "MsgCsGetRougeInfo", "evt": "rpc", "body": "{ \"planId\": 600002 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 23102, "msg": "MsgScGetRougeInfo", "evt": "out", "body": "{ \"info\": { \"planId\": 600002, \"seasonId\": 2, \"LDMBJMCDANK\": [ 55, 67, 68, 74, 82, 83, 90, 51, 61, 76, 52, 58, 72, 78, 84, 85, 87, 53, 57, 59, 65, 50, 60, 63, 75, 77, 79, 81, 49, 69, 70, 71, 73, 80, 89, 54, 62, 64, 66, 86, 88, 56 ] } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 23101, "msg": "MsgCsGetRougeInfo", "evt": "rpc", "body": "{ \"planId\": 600003 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 23102, "msg": "MsgScGetRougeInfo", "evt": "out", "body": "{ \"info\": { \"planId\": 600003, \"seasonId\": 3, \"LDMBJMCDANK\": [ 93, 101, 102, 116, 120, 132, 91, 95, 111, 113, 112, 125, 96, 97, 108, 109, 121, 123, 128, 104, 107, 115, 117, 129, 98, 99, 118, 122, 126, 131, 92, 106, 114, 119, 94, 127, 130, 124, 100, 103, 105, 110 ] } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 24100, "msg": "MsgCsRougeSeasonInfo", "evt": "rpc", "body": "{ \"planId\": 600004 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 24101, "msg": "MsgScRougeSeasonInfo", "evt": "out", "body": "{ \"planId\": 600004, \"KCCBNBAGLII\": { \"seasonId\": 4 } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 33 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12564, "msg": "MsgCsTreasureData", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12565, "msg": "MsgScTreasureData", "evt": "out", "body": "{ \"LLLDFCFANII\": { \"60015\": { \"level\": 1 } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12518, "msg": "MsgCsActivityGetMedium", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12519, "msg": "MsgScActivityGetMedium", "evt": "out", "body": "{ \"FGMEGJPEJLM\": { \"1\": { \"token\": \"3F13V8TC32\" } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 12529, "msg": "MsgCsActivityBackInfo", "evt": "rpc", "body": "{ \"eventId\": 69999 }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 12530, "msg": "MsgScActivityBackInfo", "evt": "out", "body": "{ \"info\": { \"IAPDLJKLLNM\": 1, \"openTime\": \"1779500060\", \"HNAKPBEGGFK\": 3, \"HPABIPEOBKN\": \"1779518860\", \"version\": 2, \"ANGHCINLCJO\": { } } }"}
+{"ts": "19:36:13", "dir": "in", "seq": 0, "raw": 29189, "msg": "MsgCsLobbyMessageBoardInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:13", "dir": "out", "seq": 0, "raw": 29190, "msg": "MsgScLobbyMessageBoardInfo", "evt": "out", "body": "{ \"CECNOCLMAOG\": { \"message\": { \"timestamp\": \"1796988973\", \"BNAJBJBNIAK\": 248 }, \"LMFLEGLPBPG\": { \"1\": 3 } }, \"GLCJKEFJOLA\": { \"77\": { \"timestamp\": \"1796988973\", \"BNAJBJBNIAK\": 77 }, \"235\": { \"timestamp\": \"1796988973\", \"BNAJBJBNIAK\": 235 }, \"236\": { \"timestamp\": \"1796988973...<cut>"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 10420, "msg": "MsgCsAssistant", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 10421, "msg": "MsgScAssistant", "evt": "out", "body": "{ }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 10456, "msg": "MsgCsPlanActivity", "evt": "rpc", "body": "{ \"type\": 4 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 10457, "msg": "MsgScPlanActivity", "evt": "out", "body": "{ \"type\": 4 }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 10456, "msg": "MsgCsPlanActivity", "evt": "rpc", "body": "{ \"type\": 5 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 10457, "msg": "MsgScPlanActivity", "evt": "out", "body": "{ \"type\": 5, \"activeIds\": [ 50063, 500261, 50064 ] }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 10456, "msg": "MsgCsPlanActivity", "evt": "rpc", "body": "{ \"type\": 13 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 10457, "msg": "MsgScPlanActivity", "evt": "out", "body": "{ \"type\": 13, \"activeIds\": [ 51079 ], \"nextIds\": [ 51080 ] }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 12106, "msg": "MsgCsDarkZoneStorage", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 12107, "msg": "MsgScDarkZoneStorage", "evt": "out", "body": "{ \"storage\": { \"house\": true }, \"bag\": { } }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 12145, "msg": "MsgCsDarkZoneQuestModeInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 12146, "msg": "MsgScDarkZoneQuestModeInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 10369, "msg": "MsgCsDarkZoneWishExp", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 10370, "msg": "MsgScDarkZoneWishExp", "evt": "out", "body": "{ }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 11626, "msg": "MsgCsDormInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 11627, "msg": "MsgScDormInfo", "evt": "out", "body": "{ \"info\": { \"PIOFFPPPEPK\": { \"1025\": { \"OFOAKMGLEPL\": 1025, \"PPMIBJEJABD\": 1102501 }, \"1034\": { \"OFOAKMGLEPL\": 1034 }, \"1039\": { \"OFOAKMGLEPL\": 1039, \"PPMIBJEJABD\": 1103901 }, \"1042\": { \"OFOAKMGLEPL\": 1042, \"PPMIBJEJABD\": 1104201 }, \"1045\": { \"OFOAKMGLEPL\": 1045 }, \"1047\": { \"O...<cut>"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 10931, "msg": "MsgCsGetDormFormationInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 10932, "msg": "MsgScGetDormFormationInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 10929, "msg": "MsgCsGetCharacterDailyInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 10930, "msg": "MsgScGetCharacterDailyInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 21904, "msg": "MsgCsGuildInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 21905, "msg": "MsgScGuildInfo", "evt": "out", "body": "{ \"EGACCPJBFAD\": { \"id\": \"123123\", \"name\": \"NTRSimulator\", \"level\": 23, \"exp\": 32, \"NLDDNFLPMNI\": \"ntrsimulator\", \"CPAHOGDFLFH\": 3, \"NDIFIFKGALK\": 4, \"PBMLPPJBCHN\": \"123123\", \"GBJBCGBOMAC\": \"ntrsimulator\", \"IDBBNMIDLAE\": [ 3, 4, 10 ], \"DMBCJBNCGPE\": [ 14, 11, 17, 18, 15 ], \"F...<cut>"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 21934, "msg": "MsgCsGetGuildSupplyList", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 21916, "msg": "MsgCsGuildMemberList", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 21917, "msg": "MsgScGuildMemberList", "evt": "out", "body": "{ \"LLEPAHIHEBE\": [ { \"PBJAABKNKAP\": { \"data\": \"<blob>\" }, \"DAGBCMOABEA\": \"JobLeader\", \"INFMFKJFNBA\": 310, \"DPJNCPIHBFF\": 123123, \"KLHLMGPNKOP\": 800, \"GPFONDGMFDM\": 8000, \"uid\": \"13123123\", \"BJDMOBCMDAB\": \"123123123\", \"GDBJIKKMKFD\": 10001 } ], \"PEFCJOKNJCN\": \"123\" }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 22061, "msg": "MsgCsSupportChip", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 22043, "msg": "MsgCsSupportRoomInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 22044, "msg": "MsgScSupportRoomInfo", "evt": "out", "body": "{ \"ABOENIKPJLH\": { \"KMPIHKFBAEP\": [ { \"CDLNJHGCDMK\": [ { }, { }, { } ], \"GDLFJIJOMAL\": { \"3\": 20, \"4\": 20, \"5\": 20, \"6\": 20, \"1\": 20, \"2\": 20 } }, { \"CDLNJHGCDMK\": [ { }, { }, { } ], \"GDLFJIJOMAL\": { \"6\": 20, \"1\": 20, \"2\": 20, \"3\": 20, \"4\": 20, \"5\": 20 } }, { \"CDLNJHGCDMK\"...<cut>"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 22057, "msg": "MsgCsSupportTeams", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 22058, "msg": "MsgScSupportTeams", "evt": "out", "body": "{ }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 23105, "msg": "MsgCsGetRougeMapInfo", "evt": "rpc", "body": "{ \"planId\": 600002 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 23106, "msg": "MsgScGetRougeMapInfo", "evt": "out", "body": "{ \"planId\": 600002 }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 23105, "msg": "MsgCsGetRougeMapInfo", "evt": "rpc", "body": "{ \"planId\": 600003 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 23106, "msg": "MsgScGetRougeMapInfo", "evt": "out", "body": "{ \"planId\": 600003 }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 24102, "msg": "MsgCsRougeGameInfo", "evt": "rpc", "body": "{ \"planId\": 600004 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 24103, "msg": "MsgScRougeGameInfo", "evt": "out", "body": "{ \"planId\": 600004 }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 12467, "msg": "MsgCsGetSimCafeWarmUpInfo", "evt": "rpc", "body": "{ \"themeId\": 3601 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 12468, "msg": "MsgScGetSimCafeWarmUpInfo", "evt": "out", "body": "{ \"ECOOFMAFCBG\": { \"NCINIEDEDFG\": 1, \"BPJMFIBFGKC\": \"1779500060\" }, \"themeId\": 3601 }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 12467, "msg": "MsgCsGetSimCafeWarmUpInfo", "evt": "rpc", "body": "{ \"themeId\": 3601 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 12468, "msg": "MsgScGetSimCafeWarmUpInfo", "evt": "out", "body": "{ \"ECOOFMAFCBG\": { \"NCINIEDEDFG\": 1, \"BPJMFIBFGKC\": \"1779500060\" }, \"themeId\": 3601 }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 23250, "msg": "MsgCsThemeMiniGameInfo", "evt": "rpc", "body": "{ \"themeId\": 3601, \"FNEFKKLJMDN\": 21005 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 23251, "msg": "MsgScThemeMiniGameInfo", "evt": "out", "body": "{ \"themeId\": 3601, \"FNEFKKLJMDN\": 21005 }"}
+{"ts": "19:36:14", "dir": "in", "seq": 0, "raw": 23250, "msg": "MsgCsThemeMiniGameInfo", "evt": "rpc", "body": "{ \"themeId\": 3601, \"FNEFKKLJMDN\": 21005 }"}
+{"ts": "19:36:14", "dir": "out", "seq": 0, "raw": 23251, "msg": "MsgScThemeMiniGameInfo", "evt": "out", "body": "{ \"themeId\": 3601, \"FNEFKKLJMDN\": 21005 }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 54 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 13 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ \"records\": { \"10001\": { \"stageId\": 10001, \"firstPassTime\": \"1703592371\", \"HKEGGELDDEP\": \"1\", \"MCDNPPCAFOK\": true } } }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 26 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 33 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 20 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 21 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ \"records\": { \"26201\": { \"stageId\": 26201, \"firstPassTime\": \"1729507115\", \"completeChallenges\": 7, \"HKEGGELDDEP\": \"268\", \"MCDNPPCAFOK\": true } } }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 31 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 41 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 22 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 64 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 63 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:16", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 32 }"}
+{"ts": "19:36:16", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:17", "dir": "in", "seq": 0, "raw": 12529, "msg": "MsgCsActivityBackInfo", "evt": "rpc", "body": "{ \"eventId\": 69999 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 12530, "msg": "MsgScActivityBackInfo", "evt": "out", "body": "{ \"info\": { \"IAPDLJKLLNM\": 1, \"openTime\": \"1779500060\", \"HNAKPBEGGFK\": 3, \"HPABIPEOBKN\": \"1779518860\", \"version\": 2, \"ANGHCINLCJO\": { } } }"}
+{"ts": "19:36:17", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 33 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:36:17", "dir": "in", "seq": 0, "raw": 12564, "msg": "MsgCsTreasureData", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 12565, "msg": "MsgScTreasureData", "evt": "out", "body": "{ \"LLLDFCFANII\": { \"60015\": { \"level\": 1 } } }"}
+{"ts": "19:36:17", "dir": "in", "seq": 0, "raw": 29015, "msg": "MsgCsLobbyGetBuildInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 }, { \"systemId\": 63, \"uniqueId\": 1561 } ], \"num\": 31 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40142 }, { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 } ], \"num\": 28 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 }, { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 } ], \"num\": 31 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 } ], \"num\": 31 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 } ], \"num\": 31 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1561 }, { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 } ], \"num\": 31 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 }, { \"systemId\": 63, \"uniqueId\": 1561 } ], \"num\": 31 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 40140 }, { \"systemId\": 63, \"uniqueId\": 40141 }, { \"systemId\": 63, \"uniqueId\": 40142 } ], \"num\": 28 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 20063, "msg": "MsgScPlayerStatusCounterSync", "evt": "out", "body": "{ \"watchers\": [ { \"systemId\": 63, \"uniqueId\": 1562 }, { \"systemId\": 63, \"uniqueId\": 1563 }, { \"systemId\": 63, \"uniqueId\": 1564 }, { \"systemId\": 63, \"uniqueId\": 1565 }, { \"systemId\": 63, \"uniqueId\": 1566 }, { \"systemId\": 63, \"uniqueId\": 1561 } ], \"num\": 31 }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 29016, "msg": "MsgScLobbyGetBuildInfo", "evt": "out", "body": "{ \"CPJOGIOCNMM\": { \"101\": { \"KICFGBGNDGF\": [ 10131, 10101, 10122, 10123, 10115, 10130, 10108, 10125, 10128, 10132, 10124, 10136, 10116, 10153, 10133 ] }, \"102\": { \"KICFGBGNDGF\": [ 10204, 10205, 10212, 10226, 10231, 10211, 10201, 10206, 10218 ] }, \"103\": { \"KICFGBGNDGF\": [ 10304, 10302, 10301 ] },...<cut>"}
+{"ts": "19:36:17", "dir": "in", "seq": 0, "raw": 29189, "msg": "MsgCsLobbyMessageBoardInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:17", "dir": "out", "seq": 0, "raw": 29190, "msg": "MsgScLobbyMessageBoardInfo", "evt": "out", "body": "{ \"CECNOCLMAOG\": { \"message\": { \"timestamp\": \"1796988977\", \"BNAJBJBNIAK\": 248 }, \"LMFLEGLPBPG\": { \"1\": 3 } }, \"GLCJKEFJOLA\": { \"77\": { \"timestamp\": \"1796988977\", \"BNAJBJBNIAK\": 77 }, \"235\": { \"timestamp\": \"1796988977\", \"BNAJBJBNIAK\": 235 }, \"236\": { \"timestamp\": \"1796988977...<cut>"}
+{"ts": "19:36:18", "dir": "in", "seq": 0, "raw": 12700, "msg": "MsgCsGunWeaponModGetContinuouslyPolarization", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:18", "dir": "out", "seq": 0, "raw": 12701, "msg": "MsgScGunWeaponModGetContinuouslyPolarization", "evt": "out", "body": "{ \"NHJFCEMIPEO\": { } }"}
+{"ts": "19:36:22", "dir": "in", "seq": 0, "raw": 12467, "msg": "MsgCsGetSimCafeWarmUpInfo", "evt": "rpc", "body": "{ \"themeId\": 3601 }"}
+{"ts": "19:36:22", "dir": "out", "seq": 0, "raw": 12468, "msg": "MsgScGetSimCafeWarmUpInfo", "evt": "out", "body": "{ \"ECOOFMAFCBG\": { \"NCINIEDEDFG\": 1, \"BPJMFIBFGKC\": \"1779500060\" }, \"themeId\": 3601 }"}
+{"ts": "19:36:28", "dir": "in", "seq": 0, "raw": 10502, "msg": "MsgCsStoreBuy", "evt": "rpc", "body": "{ \"goodsId\": 74204, \"hope\": 6, \"priceType\": 178401, \"CBGAEKOCDOL\": 900 }"}
+{"ts": "19:36:29", "dir": "out", "seq": 0, "raw": 11212, "msg": "MsgScUpdateItem", "evt": "out", "body": "{ \"itemId\": 9012, \"itemNum\": 10000 }"}
+{"ts": "19:36:29", "dir": "out", "seq": 0, "raw": 10503, "msg": "MsgScStoreBuy", "evt": "out", "body": "{ \"goodsId\": 74204, \"priceType\": 178401 }"}
+{"ts": "19:36:34", "dir": "in", "seq": 0, "raw": 12700, "msg": "MsgCsGunWeaponModGetContinuouslyPolarization", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:34", "dir": "out", "seq": 0, "raw": 12701, "msg": "MsgScGunWeaponModGetContinuouslyPolarization", "evt": "out", "body": "{ \"NHJFCEMIPEO\": { } }"}
+{"ts": "19:36:35", "dir": "in", "seq": 0, "raw": 10200, "msg": "MsgCsMails", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:35", "dir": "out", "seq": 0, "raw": 10201, "msg": "MsgScMails", "evt": "out", "body": "{ \"active\": true, \"DMLHKOACPIC\": [ { \"id\": 93005, \"type\": \"MailTypeSystemGroup\", \"mailTempId\": 93005, \"title\": \"荒途札记奖励领取\", \"content\": \"尊敬的指挥官3010519539：\\n\\n     您在本期荒途札记中尚有奖励未领取，现通过此邮件发放给您，请查收。期待下一期荒途与您相遇。\", \"attached\": true, \"receiveTime\": \"1796988973\", \"expireTime\": \"1799580973...<cut>"}
+{"ts": "19:36:35", "dir": "in", "seq": 0, "raw": 10212, "msg": "MsgCsMailDetail", "evt": "rpc", "body": "{ \"mailId\": 22053, \"type\": \"MailBoxTypeCustom\" }"}
+{"ts": "19:36:35", "dir": "out", "seq": 0, "raw": 10213, "msg": "MsgScMailDetail", "evt": "out", "body": "{ \"mail\": { \"id\": 22053, \"type\": \"MailTypeSystemGroup\", \"mailTempId\": 22053, \"title\": \"哈卜茜的周年来信\", \"content\": \"指、指挥官，周年快乐。\\n为了庆祝庆典……我提前换了新的毛绒耳朵。\\n应、应该不会奇怪吧？……您要是好奇的话，也可以摸摸看……真的很软乎的。\\n今年真的非常感谢您对我的照顾。不仅为我解、解围，就算是训练时……也不会强迫我去执行单人任务。\\n最近……我、我在线上论坛学到了好多信号追踪……技巧，下……下次任务肯定能帮上忙……\\n能和指挥官聊天很、很开心……未来...<cut>"}
+{"ts": "19:36:35", "dir": "out", "seq": 0, "raw": 10203, "msg": "MsgScMailUpdate", "evt": "out", "body": "{ \"mailId\": 22053 }"}
+{"ts": "19:36:37", "dir": "in", "seq": 0, "raw": 10212, "msg": "MsgCsMailDetail", "evt": "rpc", "body": "{ \"mailId\": 22052, \"type\": \"MailBoxTypeCustom\" }"}
+{"ts": "19:36:37", "dir": "out", "seq": 0, "raw": 10213, "msg": "MsgScMailDetail", "evt": "out", "body": "{ \"mail\": { \"id\": 22052, \"type\": \"MailTypeSystemGroup\", \"mailTempId\": 22052, \"title\": \"夏安的周年来信\", \"content\": \"指挥官，周年快乐。\\n这一年里，我用镜头记录了很多瞬间：\\n不仅有您熬夜改计划时的专注，还有您下达任务中的自信……\\n新的一年，希望您再也不用通宵熬夜，繁重的工作量就交给我来分担吧。\\n当然您要是继续熬夜下去的话，说不定我有机会剪辑出一份指挥官迷糊特辑。想必一定会畅销的。\\n不想出丑的话，还是趁现在早点去休息吧。\\n最后啊，希望明年此刻，我们还能像现在这样...<cut>"}
+{"ts": "19:36:37", "dir": "out", "seq": 0, "raw": 10203, "msg": "MsgScMailUpdate", "evt": "out", "body": "{ \"mailId\": 22052 }"}
+{"ts": "19:36:38", "dir": "in", "seq": 0, "raw": 10212, "msg": "MsgCsMailDetail", "evt": "rpc", "body": "{ \"mailId\": 22051, \"type\": \"MailBoxTypeCustom\" }"}
+{"ts": "19:36:38", "dir": "out", "seq": 0, "raw": 10213, "msg": "MsgScMailDetail", "evt": "out", "body": "{ \"mail\": { \"id\": 22051, \"type\": \"MailTypeSystemGroup\", \"mailTempId\": 22051, \"title\": \"罗蕾莱的周年来信\", \"content\": \"指挥官，周年快乐呀~\\n能够在那么多人形的信件中找到我的祝福，果然我和指挥官有着无法分割的缘分呢~\\n不知道指挥官想要什么形式的祝福呢，是我用温柔的词句赞扬您这一年的努力？\\n“您辛苦了，您已经做得很好了，在这周年喜庆的日子稍微放轻松吧。”\\n又或者是，想要我用严厉一点的方式鞭策您呢？\\n“可不要在这里松懈啊，您在下一个周年也一定要让我满足啊，嗯？回应呢~...<cut>"}
+{"ts": "19:36:38", "dir": "out", "seq": 0, "raw": 10203, "msg": "MsgScMailUpdate", "evt": "out", "body": "{ \"mailId\": 22051 }"}
+{"ts": "19:36:39", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:39", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796988999194\" }"}
+{"ts": "19:36:40", "dir": "in", "seq": 0, "raw": 10212, "msg": "MsgCsMailDetail", "evt": "rpc", "body": "{ \"mailId\": 22035, \"type\": \"MailBoxTypeCustom\" }"}
+{"ts": "19:36:40", "dir": "out", "seq": 0, "raw": 10213, "msg": "MsgScMailDetail", "evt": "out", "body": "{ \"mail\": { \"id\": 22035, \"type\": \"MailTypeSystemGroup\", \"mailTempId\": 22035, \"title\": \"幼熙的周年来信\", \"content\": \"指挥官！周年快乐呀～\\n还记得你当初拍着我肩膀给我鼓励吗？现在火花舞蹈团已经能独立演出啦！队服上的亮片蝴蝶结都是我亲手缝的呢！\\n最近和曾经的伙伴们通了邮件，她们都念叨你呢～虽然早就拆了进食模块，但上次路过甜品店闻到草莓香还是差点走不动道，嘿嘿。\\n最近我正在研习古典舞，并尝试将它融入新的编舞中。下次的新节目，指挥官请一定要来看哦，届时请提前联系我！我会给你预留...<cut>"}
+{"ts": "19:36:40", "dir": "out", "seq": 0, "raw": 10203, "msg": "MsgScMailUpdate", "evt": "out", "body": "{ \"mailId\": 22035 }"}
+{"ts": "19:36:46", "dir": "in", "seq": 0, "raw": 10212, "msg": "MsgCsMailDetail", "evt": "rpc", "body": "{ \"mailId\": 22047, \"type\": \"MailBoxTypeCustom\" }"}
+{"ts": "19:36:46", "dir": "out", "seq": 0, "raw": 10213, "msg": "MsgScMailDetail", "evt": "out", "body": "{ \"mail\": { \"id\": 22047, \"type\": \"MailTypeSystemGroup\", \"mailTempId\": 22047, \"title\": \"埃芙的周年来信\", \"content\": \"指挥官，见信安。\\n周年快乐。在我犹豫该如何用信件表达我的祝福时，我遇到了之前和您一起投喂过猫零食的三花猫。\\n现在那只三花猫的周围已经聚集了其他的小猫了，明明才过去没有多久。\\n幼小的猫已经长大，现在的我和过去相比有成长吗？不，这个问题不需要文字的答案。只要我追随在您的身边，与您一同向前，那就是最好的答案。\\n埃芙，接下来也会追随您，请多指教。\", \"a...<cut>"}
+{"ts": "19:36:46", "dir": "out", "seq": 0, "raw": 10203, "msg": "MsgScMailUpdate", "evt": "out", "body": "{ \"mailId\": 22047 }"}
+{"ts": "19:36:55", "dir": "in", "seq": 0, "raw": 22000, "msg": "MsgCsControlRoomInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:55", "dir": "out", "seq": 0, "raw": 22001, "msg": "MsgScControlRoomInfo", "evt": "out", "body": "{ \"LIGIJKFNABP\": { \"level\": 1, \"DFABABLCGHH\": { \"refreshTime\": \"1762675047\" } } }"}
+{"ts": "19:36:56", "dir": "in", "seq": 0, "raw": 12700, "msg": "MsgCsGunWeaponModGetContinuouslyPolarization", "evt": "rpc", "body": "{ }"}
+{"ts": "19:36:56", "dir": "out", "seq": 0, "raw": 12701, "msg": "MsgScGunWeaponModGetContinuouslyPolarization", "evt": "out", "body": "{ \"NHJFCEMIPEO\": { } }"}
+{"ts": "19:37:08", "dir": "in", "seq": 0, "raw": 11135, "msg": "MsgCsGetGunPublicSkillItem", "evt": "rpc", "body": "{ \"gunId\": 1074 }"}
+{"ts": "19:37:08", "dir": "out", "seq": 0, "raw": 11136, "msg": "MsgScGetGunPublicSkillItem", "evt": "out", "body": "{ \"publicTalentSkill\": 207404, \"gunId\": 1074 }"}
+{"ts": "19:37:09", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:37:09", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989029413\" }"}
+{"ts": "19:37:39", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:37:39", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989059398\" }"}
+{"ts": "19:37:54", "dir": "in", "seq": 0, "raw": 12700, "msg": "MsgCsGunWeaponModGetContinuouslyPolarization", "evt": "rpc", "body": "{ }"}
+{"ts": "19:37:54", "dir": "out", "seq": 0, "raw": 12701, "msg": "MsgScGunWeaponModGetContinuouslyPolarization", "evt": "out", "body": "{ \"NHJFCEMIPEO\": { } }"}
+{"ts": "19:37:58", "dir": "in", "seq": 0, "raw": 10467, "msg": "MsgCsClientReachCount", "evt": "rpc", "body": "{ \"LJJEFHEDHLB\": 1, \"JILCADDFLNO\": \"WorldBossLobby\" }"}
+{"ts": "19:37:58", "dir": "out", "seq": 0, "raw": 10468, "msg": "MsgScClientReachCount", "evt": "out", "body": "{ \"JILCADDFLNO\": \"WorldBossLobby\" }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29469, "msg": "MsgCsLobbyShareCodeV2TransformV3", "evt": "rpc", "body": "{ \"HAOEIOLJDNP\": 1 }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29470, "msg": "MsgScLobbyShareCodeV2TransformV3", "evt": "out", "body": "{ \"HAOEIOLJDNP\": 1 }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29469, "msg": "MsgCsLobbyShareCodeV2TransformV3", "evt": "rpc", "body": "{ \"HAOEIOLJDNP\": 2 }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29470, "msg": "MsgScLobbyShareCodeV2TransformV3", "evt": "out", "body": "{ \"HAOEIOLJDNP\": 2 }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29469, "msg": "MsgCsLobbyShareCodeV2TransformV3", "evt": "rpc", "body": "{ \"HAOEIOLJDNP\": 3 }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29470, "msg": "MsgScLobbyShareCodeV2TransformV3", "evt": "out", "body": "{ \"HAOEIOLJDNP\": 3 }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29469, "msg": "MsgCsLobbyShareCodeV2TransformV3", "evt": "rpc", "body": "{ \"HAOEIOLJDNP\": 4 }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29470, "msg": "MsgScLobbyShareCodeV2TransformV3", "evt": "out", "body": "{ \"HAOEIOLJDNP\": 4 }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29300, "msg": "MsgCsLobbyPartyInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29301, "msg": "MsgScLobbyPartyInfo", "evt": "out", "body": "{ \"AGCMHJFOGIH\": { \"101\": { \"id\": 101, \"HFKNLIGCIBP\": { \"10101\": { \"sectionId\": 10101, \"BAJHKMIBPDC\": true, \"LGNOAHMHJHH\": { \"1010101\": { \"id\": 1010101, \"BAJHKMIBPDC\": true }, \"1010102\": { \"id\": 1010102, \"BAJHKMIBPDC\": true }, \"1010103\": { \"id\": 1010103, \"BAJHKMIBPDC\": true },...<cut>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29158, "msg": "MsgCsLobbyGetSchemeV2", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29159, "msg": "MsgScLobbyGetSchemeV2", "evt": "out", "body": "{ \"CNLAIIIHBIK\": { \"PKDLBOBNCBJ\": { \"101\": { \"JOCPKDIKBPF\": { \"1\": { \"AABKAFBKBCF\": [ 660736 ] }, \"2\": { \"KHJPJMJHHCK\": 1, \"AABKAFBKBCF\": [ 809472, 1073152, 1452288, 929536 ] }, \"3\": { \"AABKAFBKBCF\": [ 2622906368, 2622658560, 2623308800 ] } } }, \"102\": { \"PPKDIKDPBIG\": { \"10202\": 20...<cut>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29504, "msg": "MsgCsLobbyCookingInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29505, "msg": "MsgScLobbyCookingInfo", "evt": "out", "body": "{ \"info\": { } }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29102, "msg": "MsgCsLobbyBuffInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29103, "msg": "MsgScLobbyBuffInfo", "evt": "out", "body": "{ \"KGHAGBOFCMD\": { \"1001\": 5, \"1008\": 4, \"1009\": 5, \"1013\": 48, \"1015\": 5, \"1017\": 5, \"1021\": 5, \"1022\": 4, \"1023\": 4, \"1024\": 5, \"1025\": 4, \"1026\": 5, \"1027\": 4, \"1029\": 4, \"1032\": 7, \"1033\": 4, \"1034\": 5, \"1035\": 4, \"1036\": 4, \"1038\": 5, \"1039\": 8, \"1040\": 4, \"1...<cut>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29054, "msg": "MsgNone", "evt": "rpc", "body": "<unparsed>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29518, "msg": "MsgCsLobbyCustomizeRoomInfo", "evt": "rpc", "body": "{ \"roomId\": 109 }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29519, "msg": "MsgScLobbyCustomizeRoomInfo", "evt": "out", "body": "{ \"roomId\": 109, \"EGOMNOLAAID\": { } }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29444, "msg": "MsgCsLobbyPlantInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29445, "msg": "MsgScLobbyPlantInfo", "evt": "out", "body": "{ \"info\": { } }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29185, "msg": "MsgCsLobbyAvatarInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29186, "msg": "MsgScLobbyAvatarInfo", "evt": "out", "body": "{ \"HIOGBPMJGON\": { \"MPFFENCOPFP\": 1071, \"OCCAHBFCHNP\": 1002 } }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29162, "msg": "MsgCsLobbyGetGunSetting", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29163, "msg": "MsgScLobbyGetGunSetting", "evt": "out", "body": "{ \"guns\": [ { \"gunId\": 1001, \"costumeId\": 1100100 }, { \"gunId\": 1008, \"costumeId\": 1100800 }, { \"gunId\": 1009, \"costumeId\": 1100900 }, { \"gunId\": 1013, \"costumeId\": 1101300, \"PFPHNDEDJHN\": \"1796989081\" }, { \"gunId\": 1015, \"costumeId\": 1101500, \"PFPHNDEDJHN\": \"1796989081\" }, { \"gu...<cut>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29125, "msg": "MsgCsLobbyGetCafeInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29126, "msg": "MsgScLobbyGetCafeInfo", "evt": "out", "body": "{ \"CMADKJPJPHF\": 5, \"FFNCCJADIDB\": { \"1\": 1, \"2\": 1, \"3\": 1, \"4\": 1, \"5\": 1, \"6\": 1, \"67\": 1 }, \"IAOJDFGPGKA\": { \"1001\": 24, \"1008\": 24, \"1035\": 24, \"1048\": 8, \"1062\": 8, \"1066\": 57 } }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 21999, "msg": "MsgCsControlRoomScheme", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 21998, "msg": "MsgScControlRoomScheme", "evt": "out", "body": "{ \"FIBHCMPGDIK\": { \"OBMLMKKHBIA\": [ 1647247360, 1645478144, 1638859520, 1640563712, 1645678848, 1645744386, 1649742336, 1646723584, 1646724352, 1645413888, 1645545216, 1645611008, 1645807872, 1645873664, 1646136064, 1646201856, 1647447296, 1647513088, 1647578880, 1647710208, 1647841282, 1647907330, 1648300...<cut>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29780, "msg": "MsgNone", "evt": "rpc", "body": "<unparsed>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29760, "msg": "MsgNone", "evt": "rpc", "body": "<unparsed>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29115, "msg": "MsgCsLobbyCharacterInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29116, "msg": "MsgScLobbyCharacterInfo", "evt": "out", "body": "{ \"ALPKEDLGCBP\": { \"10010301\": true, \"10080301\": true, \"10090301\": true, \"10130301\": true, \"10150301\": true, \"10170301\": true, \"10210301\": true, \"10220301\": true, \"10230301\": true, \"10240301\": true, \"10250301\": true, \"10260301\": true, \"10270301\": true, \"10280301\": true, \"10290301...<cut>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29181, "msg": "MsgCsGetLobbyMeilingConfig", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29182, "msg": "MsgScGetLobbyMeilingConfig", "evt": "out", "body": "{ \"ECGAHCPCDDI\": [ 402, 403, 404, 405 ] }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29900, "msg": "MsgCsRedDotInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29901, "msg": "MsgScRedDotInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29189, "msg": "MsgCsLobbyMessageBoardInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29190, "msg": "MsgScLobbyMessageBoardInfo", "evt": "out", "body": "{ \"CECNOCLMAOG\": { \"message\": { \"timestamp\": \"1796989081\", \"BNAJBJBNIAK\": 248 }, \"LMFLEGLPBPG\": { \"1\": 3 } }, \"GLCJKEFJOLA\": { \"77\": { \"timestamp\": \"1796989081\", \"BNAJBJBNIAK\": 77 }, \"235\": { \"timestamp\": \"1796989081\", \"BNAJBJBNIAK\": 235 }, \"236\": { \"timestamp\": \"1796989081...<cut>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29144, "msg": "MsgCsGetLobbyPhotoCut", "evt": "rpc", "body": "{ \"BOKKHALJCMA\": 1 }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29145, "msg": "MsgScGetLobbyPhotoCut", "evt": "out", "body": "{ \"CCNDHNDHKBO\": [ 1, 2, 3, 4, 5, 6, 7, 53, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 48, 49, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 70, 71, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91 ], ...<cut>"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29144, "msg": "MsgCsGetLobbyPhotoCut", "evt": "rpc", "body": "{ \"BOKKHALJCMA\": 2 }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29145, "msg": "MsgScGetLobbyPhotoCut", "evt": "out", "body": "{ \"BOKKHALJCMA\": 2 }"}
+{"ts": "19:38:01", "dir": "in", "seq": 0, "raw": 29196, "msg": "MsgCsLobbyWelcomeSettingInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:01", "dir": "out", "seq": 0, "raw": 29197, "msg": "MsgScLobbyWelcomeSettingInfo", "evt": "out", "body": "{ \"OBOGLCLAIPH\": { \"OIKBNGNPNIM\": true, \"DHFNGECCLAK\": \"1796989081\", \"JCOMGOPOLOP\": 1017, \"HPNKLKLOECK\": true } }"}
+{"ts": "19:38:09", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:09", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989089398\" }"}
+{"ts": "19:38:14", "dir": "in", "seq": 0, "raw": 10415, "msg": "MsgCsClientDataUpload", "evt": "rpc", "body": "{ \"data\": \"<blob>\" }"}
+{"ts": "19:38:14", "dir": "in", "seq": 0, "raw": 29013, "msg": "MsgCsLobbyCancelEvent", "evt": "rpc", "body": "{ \"MNDDGCLCMDP\": [ 2000003, 2000015, 2000019, 2000020, 2000012 ] }"}
+{"ts": "19:38:14", "dir": "out", "seq": 0, "raw": 29014, "msg": "MsgScLobbyCancelEvent", "evt": "out", "body": "{ \"MNDDGCLCMDP\": [ 2000003, 2000015, 2000019, 2000020, 2000012 ] }"}
+{"ts": "19:38:14", "dir": "in", "seq": 0, "raw": 29006, "msg": "MsgCsLobbyTriggerEvent", "evt": "rpc", "body": "{ \"HIOILHEPJCK\": 2000007 }"}
+{"ts": "19:38:14", "dir": "out", "seq": 0, "raw": 29007, "msg": "MsgScLobbyTriggerEvent", "evt": "out", "body": "{ \"ABAPKEKAPCJ\": { \"eventId\": 2000007 } }"}
+{"ts": "19:38:14", "dir": "in", "seq": 0, "raw": 29006, "msg": "MsgCsLobbyTriggerEvent", "evt": "rpc", "body": "{ \"HIOILHEPJCK\": 2000008 }"}
+{"ts": "19:38:14", "dir": "out", "seq": 0, "raw": 29007, "msg": "MsgScLobbyTriggerEvent", "evt": "out", "body": "{ \"ABAPKEKAPCJ\": { \"eventId\": 2000008 } }"}
+{"ts": "19:38:14", "dir": "in", "seq": 0, "raw": 29006, "msg": "MsgCsLobbyTriggerEvent", "evt": "rpc", "body": "{ \"HIOILHEPJCK\": 2000026 }"}
+{"ts": "19:38:14", "dir": "out", "seq": 0, "raw": 29007, "msg": "MsgScLobbyTriggerEvent", "evt": "out", "body": "{ \"ABAPKEKAPCJ\": { \"eventId\": 2000026 } }"}
+{"ts": "19:38:20", "dir": "in", "seq": 0, "raw": 29115, "msg": "MsgCsLobbyCharacterInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:20", "dir": "out", "seq": 0, "raw": 29116, "msg": "MsgScLobbyCharacterInfo", "evt": "out", "body": "{ \"ALPKEDLGCBP\": { \"10010301\": true, \"10080301\": true, \"10090301\": true, \"10130301\": true, \"10150301\": true, \"10170301\": true, \"10210301\": true, \"10220301\": true, \"10230301\": true, \"10240301\": true, \"10250301\": true, \"10260301\": true, \"10270301\": true, \"10280301\": true, \"10290301...<cut>"}
+{"ts": "19:38:27", "dir": "in", "seq": 0, "raw": 11630, "msg": "MsgCsEnterDorm", "evt": "rpc", "body": "{ \"gunId\": 1015 }"}
+{"ts": "19:38:27", "dir": "out", "seq": 0, "raw": 11631, "msg": "MsgScEnterDorm", "evt": "out", "body": "{ \"gunId\": 1015 }"}
+{"ts": "19:38:27", "dir": "in", "seq": 0, "raw": 29162, "msg": "MsgCsLobbyGetGunSetting", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:27", "dir": "out", "seq": 0, "raw": 29163, "msg": "MsgScLobbyGetGunSetting", "evt": "out", "body": "{ \"guns\": [ { \"gunId\": 1001, \"costumeId\": 1100100 }, { \"gunId\": 1008, \"costumeId\": 1100800 }, { \"gunId\": 1009, \"costumeId\": 1100900 }, { \"gunId\": 1013, \"costumeId\": 1101300, \"PFPHNDEDJHN\": \"1796989107\" }, { \"gunId\": 1015, \"costumeId\": 1101500, \"PFPHNDEDJHN\": \"1796989107\" }, { \"gu...<cut>"}
+{"ts": "19:38:30", "dir": "in", "seq": 0, "raw": 11630, "msg": "MsgCsEnterDorm", "evt": "rpc", "body": "{ \"gunId\": 1015 }"}
+{"ts": "19:38:30", "dir": "out", "seq": 0, "raw": 11631, "msg": "MsgScEnterDorm", "evt": "out", "body": "{ \"gunId\": 1015 }"}
+{"ts": "19:38:39", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:38:39", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989119406\" }"}
+{"ts": "19:38:44", "dir": "in", "seq": 0, "raw": 21801, "msg": "MsgCsLoveSendGift", "evt": "rpc", "body": "{ \"gunId\": 1015, \"MLDDFFDLNHD\": { \"300031\": 1, \"300006\": 1, \"300005\": 6 } }"}
+{"ts": "19:38:55", "dir": "in", "seq": 0, "raw": 29138, "msg": "MsgCsLobbyGunCostumeParts", "evt": "rpc", "body": "{ \"gunId\": 1015, \"costumeId\": 1101502 }"}
+{"ts": "19:38:55", "dir": "out", "seq": 0, "raw": 29139, "msg": "MsgScLobbyGunCostumeParts", "evt": "out", "body": "{ }"}
+{"ts": "19:38:58", "dir": "in", "seq": 0, "raw": 11620, "msg": "MsgCsDormSkinChange", "evt": "rpc", "body": "{ \"gunId\": 1015, \"costumeId\": 1101502 }"}
+{"ts": "19:38:58", "dir": "out", "seq": 0, "raw": 11621, "msg": "MsgScDormSkinChange", "evt": "out", "body": "{ \"gunId\": 1015, \"costumeId\": 1101502 }"}
+{"ts": "19:39:09", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:39:09", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989149420\" }"}
+{"ts": "19:39:13", "dir": "in", "seq": 0, "raw": 11630, "msg": "MsgCsEnterDorm", "evt": "rpc", "body": "{ \"gunId\": 1013 }"}
+{"ts": "19:39:13", "dir": "out", "seq": 0, "raw": 11631, "msg": "MsgScEnterDorm", "evt": "out", "body": "{ \"gunId\": 1013 }"}
+{"ts": "19:39:17", "dir": "in", "seq": 0, "raw": 11630, "msg": "MsgCsEnterDorm", "evt": "rpc", "body": "{ \"gunId\": 1026 }"}
+{"ts": "19:39:17", "dir": "out", "seq": 0, "raw": 11631, "msg": "MsgScEnterDorm", "evt": "out", "body": "{ \"gunId\": 1026 }"}
+{"ts": "19:39:25", "dir": "in", "seq": 0, "raw": 11630, "msg": "MsgCsEnterDorm", "evt": "rpc", "body": "{ \"gunId\": 1036 }"}
+{"ts": "19:39:25", "dir": "out", "seq": 0, "raw": 11631, "msg": "MsgScEnterDorm", "evt": "out", "body": "{ \"gunId\": 1036 }"}
+{"ts": "19:39:34", "dir": "in", "seq": 0, "raw": 11630, "msg": "MsgCsEnterDorm", "evt": "rpc", "body": "{ \"gunId\": 1072 }"}
+{"ts": "19:39:34", "dir": "out", "seq": 0, "raw": 11631, "msg": "MsgScEnterDorm", "evt": "out", "body": "{ \"gunId\": 1072 }"}
+{"ts": "19:39:36", "dir": "in", "seq": 0, "raw": 29138, "msg": "MsgCsLobbyGunCostumeParts", "evt": "rpc", "body": "{ \"gunId\": 1072, \"costumeId\": 1107201, \"costumeParts\": 4369 }"}
+{"ts": "19:39:36", "dir": "out", "seq": 0, "raw": 29139, "msg": "MsgScLobbyGunCostumeParts", "evt": "out", "body": "{ }"}
+{"ts": "19:39:39", "dir": "in", "seq": 0, "raw": 11620, "msg": "MsgCsDormSkinChange", "evt": "rpc", "body": "{ \"gunId\": 1072, \"costumeId\": 1107201 }"}
+{"ts": "19:39:39", "dir": "out", "seq": 0, "raw": 11621, "msg": "MsgScDormSkinChange", "evt": "out", "body": "{ \"gunId\": 1072, \"costumeId\": 1107201 }"}
+{"ts": "19:39:39", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:39:39", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989179417\" }"}
+{"ts": "19:40:09", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:40:09", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989209420\" }"}
+{"ts": "19:40:10", "dir": "in", "seq": 0, "raw": 11630, "msg": "MsgCsEnterDorm", "evt": "rpc", "body": "{ \"gunId\": 1073 }"}
+{"ts": "19:40:10", "dir": "out", "seq": 0, "raw": 11631, "msg": "MsgScEnterDorm", "evt": "out", "body": "{ \"gunId\": 1073 }"}
+{"ts": "19:40:14", "dir": "in", "seq": 0, "raw": 11630, "msg": "MsgCsEnterDorm", "evt": "rpc", "body": "{ \"gunId\": 1074 }"}
+{"ts": "19:40:14", "dir": "out", "seq": 0, "raw": 11631, "msg": "MsgScEnterDorm", "evt": "out", "body": "{ \"gunId\": 1074 }"}
+{"ts": "19:40:39", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:40:39", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989239430\" }"}
+{"ts": "19:40:51", "dir": "in", "seq": 0, "raw": 29160, "msg": "MsgCsLobbySetSchemeV2", "evt": "rpc", "body": "{ \"PNMFJCGGKNC\": { \"PKDLBOBNCBJ\": { \"101\": { \"PPKDIKDPBIG\": { \"10134\": 111708, \"10138\": 111701, \"10139\": 111702, \"10140\": 111703, \"10141\": 111704, \"10142\": 111705, \"10143\": 111706, \"10144\": 111707, \"10150\": 111709, \"10151\": 111710 }, \"JOCPKDIKBPF\": { \"1\": { \"AABKAFBKBCF\": [ 66...<cut>"}
+{"ts": "19:40:51", "dir": "in", "seq": 0, "raw": 29160, "msg": "MsgCsLobbySetSchemeV2", "evt": "unimpl", "body": "System.NotImplementedException: HandleLobbySetSchemeV2 is not implemented."}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 10420, "msg": "MsgCsAssistant", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 10421, "msg": "MsgScAssistant", "evt": "out", "body": "{ }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 10456, "msg": "MsgCsPlanActivity", "evt": "rpc", "body": "{ \"type\": 4 }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 10457, "msg": "MsgScPlanActivity", "evt": "out", "body": "{ \"type\": 4 }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 10456, "msg": "MsgCsPlanActivity", "evt": "rpc", "body": "{ \"type\": 5 }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 10457, "msg": "MsgScPlanActivity", "evt": "out", "body": "{ \"type\": 5, \"activeIds\": [ 50063, 500261, 50064 ] }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 10456, "msg": "MsgCsPlanActivity", "evt": "rpc", "body": "{ \"type\": 13 }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 10457, "msg": "MsgScPlanActivity", "evt": "out", "body": "{ \"type\": 13, \"activeIds\": [ 51079 ], \"nextIds\": [ 51080 ] }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 12106, "msg": "MsgCsDarkZoneStorage", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 12107, "msg": "MsgScDarkZoneStorage", "evt": "out", "body": "{ \"storage\": { \"house\": true }, \"bag\": { } }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 12145, "msg": "MsgCsDarkZoneQuestModeInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 12146, "msg": "MsgScDarkZoneQuestModeInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 10369, "msg": "MsgCsDarkZoneWishExp", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 10370, "msg": "MsgScDarkZoneWishExp", "evt": "out", "body": "{ }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 11626, "msg": "MsgCsDormInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 11627, "msg": "MsgScDormInfo", "evt": "out", "body": "{ \"info\": { \"PIOFFPPPEPK\": { \"1025\": { \"OFOAKMGLEPL\": 1025, \"PPMIBJEJABD\": 1102501 }, \"1034\": { \"OFOAKMGLEPL\": 1034 }, \"1039\": { \"OFOAKMGLEPL\": 1039, \"PPMIBJEJABD\": 1103901 }, \"1042\": { \"OFOAKMGLEPL\": 1042, \"PPMIBJEJABD\": 1104201 }, \"1045\": { \"OFOAKMGLEPL\": 1045 }, \"1047\": { \"O...<cut>"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 10931, "msg": "MsgCsGetDormFormationInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 10932, "msg": "MsgScGetDormFormationInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 10929, "msg": "MsgCsGetCharacterDailyInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 10930, "msg": "MsgScGetCharacterDailyInfo", "evt": "out", "body": "{ }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 21904, "msg": "MsgCsGuildInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 21905, "msg": "MsgScGuildInfo", "evt": "out", "body": "{ \"EGACCPJBFAD\": { \"id\": \"123123\", \"name\": \"NTRSimulator\", \"level\": 23, \"exp\": 32, \"NLDDNFLPMNI\": \"ntrsimulator\", \"CPAHOGDFLFH\": 3, \"NDIFIFKGALK\": 4, \"PBMLPPJBCHN\": \"123123\", \"GBJBCGBOMAC\": \"ntrsimulator\", \"IDBBNMIDLAE\": [ 3, 4, 10 ], \"DMBCJBNCGPE\": [ 14, 11, 17, 18, 15 ], \"F...<cut>"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 21934, "msg": "MsgCsGetGuildSupplyList", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 21916, "msg": "MsgCsGuildMemberList", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 21917, "msg": "MsgScGuildMemberList", "evt": "out", "body": "{ \"LLEPAHIHEBE\": [ { \"PBJAABKNKAP\": { \"data\": \"<blob>\" }, \"DAGBCMOABEA\": \"JobLeader\", \"INFMFKJFNBA\": 310, \"DPJNCPIHBFF\": 123123, \"KLHLMGPNKOP\": 800, \"GPFONDGMFDM\": 8000, \"uid\": \"13123123\", \"BJDMOBCMDAB\": \"123123123\", \"GDBJIKKMKFD\": 10001 } ], \"PEFCJOKNJCN\": \"123\" }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 22061, "msg": "MsgCsSupportChip", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 22043, "msg": "MsgCsSupportRoomInfo", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 22044, "msg": "MsgScSupportRoomInfo", "evt": "out", "body": "{ \"ABOENIKPJLH\": { \"KMPIHKFBAEP\": [ { \"CDLNJHGCDMK\": [ { }, { }, { } ], \"GDLFJIJOMAL\": { \"3\": 20, \"4\": 20, \"5\": 20, \"6\": 20, \"1\": 20, \"2\": 20 } }, { \"CDLNJHGCDMK\": [ { }, { }, { } ], \"GDLFJIJOMAL\": { \"6\": 20, \"1\": 20, \"2\": 20, \"3\": 20, \"4\": 20, \"5\": 20 } }, { \"CDLNJHGCDMK\"...<cut>"}
+{"ts": "19:41:06", "dir": "in", "seq": 0, "raw": 22057, "msg": "MsgCsSupportTeams", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:06", "dir": "out", "seq": 0, "raw": 22058, "msg": "MsgScSupportTeams", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 54 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 26 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 33 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 20 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 31 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 41 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 22 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 64 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 63 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:08", "dir": "in", "seq": 0, "raw": 10320, "msg": "MsgCsStageRecord", "evt": "rpc", "body": "{ \"type\": 32 }"}
+{"ts": "19:41:08", "dir": "out", "seq": 0, "raw": 10321, "msg": "MsgScStageRecord", "evt": "out", "body": "{ }"}
+{"ts": "19:41:09", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:09", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989269635\" }"}
+{"ts": "19:41:10", "dir": "in", "seq": 0, "raw": 12700, "msg": "MsgCsGunWeaponModGetContinuouslyPolarization", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:10", "dir": "out", "seq": 0, "raw": 12701, "msg": "MsgScGunWeaponModGetContinuouslyPolarization", "evt": "out", "body": "{ \"NHJFCEMIPEO\": { } }"}
+{"ts": "19:41:37", "dir": "in", "seq": 0, "raw": 11105, "msg": "MsgCsGunCostume", "evt": "rpc", "body": "{ \"gunId\": 1074, \"costumeId\": 1107401 }"}
+{"ts": "19:41:37", "dir": "out", "seq": 0, "raw": 11106, "msg": "MsgScGunCostume", "evt": "out", "body": "{ \"gunId\": 1074, \"costumeId\": 1107401 }"}
+{"ts": "19:41:39", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:39", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989299635\" }"}
+{"ts": "19:41:51", "dir": "in", "seq": 0, "raw": 12700, "msg": "MsgCsGunWeaponModGetContinuouslyPolarization", "evt": "rpc", "body": "{ }"}
+{"ts": "19:41:51", "dir": "out", "seq": 0, "raw": 12701, "msg": "MsgScGunWeaponModGetContinuouslyPolarization", "evt": "out", "body": "{ \"NHJFCEMIPEO\": { } }"}
+{"ts": "19:42:09", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:42:09", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989329638\" }"}
+{"ts": "19:42:39", "dir": "in", "seq": 0, "raw": 10105, "msg": "MsgCsSync", "evt": "rpc", "body": "{ }"}
+{"ts": "19:42:39", "dir": "out", "seq": 0, "raw": 10106, "msg": "MsgScSync", "evt": "out", "body": "{ \"timestamp\": \"1796989359637\" }"}
+{"ts": "19:42:44", "dir": "in", "seq": 0, "raw": 10903, "msg": "MsgCsBackgroundChange", "evt": "rpc", "body": "{ \"backGround\": 3053 }"}
+{"ts": "19:42:44", "dir": "out", "seq": 0, "raw": 10904, "msg": "MsgScBackgroundChange", "evt": "out", "body": "{ }"}
+{"ts": "19:42:47", "dir": "in", "seq": 0, "raw": 12700, "msg": "MsgCsGunWeaponModGetContinuouslyPolarization", "evt": "rpc", "body": "{ }"}
+{"ts": "19:42:47", "dir": "out", "seq": 0, "raw": 12701, "msg": "MsgScGunWeaponModGetContinuouslyPolarization", "evt": "out", "body": "{ \"NHJFCEMIPEO\": { } }"}

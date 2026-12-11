@@ -1,0 +1,6 @@
+# RPC called by the client but NOT implemented on the server
+
+# msg / times called / first payload
+
+MsgCsLobbySetSchemeV2  x1  (raw 29160)
+  first: System.NotImplementedException: HandleLobbySetSchemeV2 is not implemented.

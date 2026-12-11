@@ -1,5 +1,6 @@
 using Google.Protobuf;
 using Microsoft.Extensions.Logging;
+using NTRSimulator.Common.Diagnostics;
 using NTRSimulator.Common.Manager;
 using NTRSimulator.Common.Packets;
 using NTRSimulator.Common.Protocol;
@@ -163,6 +164,13 @@ namespace NTRSimulator.Common.Networking
 
             foreach (MainMessage message in messages)
             {
+                foreach (BasePacket traced in message.Packets)
+                {
+                    RpcTrace.Outgoing(
+                        Id, message.SequenceId, traced.RawMsgId,
+                        traced.MsgId.ToString(), traced.Message?.Descriptor.Name, traced.Message);
+                }
+
                 PacketUtils.LogBasePackets("Sending", "Sending", message.Packets, message.SequenceId, message.Header.EncryptionByte, message.ToRawMessageData(), logger);
 
                 PacketFramer.WriteClientSizedChunks(_stream, message.ToRawMessageData());

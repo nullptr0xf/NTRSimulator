@@ -3,6 +3,7 @@ using System.Reflection;
 using Google.Protobuf;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using NTRSimulator.Common.Diagnostics;
 using NTRSimulator.Common.Networking;
 using NTRSimulator.Common.Protocol;
 
@@ -19,11 +20,11 @@ namespace NTRSimulator.Common.Packets
         {
             foreach (BasePacket packet in message.Packets)
             {
-                this.Dispatch(connection, packet);
+                this.Dispatch(connection, message.SequenceId, packet);
             }
         }
 
-        public void Dispatch(Connection connection, BasePacket packet)
+        public void Dispatch(Connection connection, ushort sequenceId, BasePacket packet)
         {
             if (!packet.IsResolved)
             {
@@ -45,6 +46,10 @@ namespace NTRSimulator.Common.Packets
             try
             {
                 IMessage? request = packet.Message;
+                RpcTrace.Incoming(
+                    connection.Id, sequenceId, packet.RawMsgId,
+                    packet.MsgId.ToString(), packet.Message?.Descriptor.Name, request);
+
                 object? result = entry.Method.Invoke(handler, new object?[] { request, connection });
 
                 // If the handler maps to a reply MsgId, frame its returned message and send it.
@@ -55,12 +60,22 @@ namespace NTRSimulator.Common.Packets
             }
             catch (TargetInvocationException ex) when (ex.InnerException is NotImplementedException notImplemented)
             {
+                RpcTrace.Unimplemented(
+                    connection.Id, sequenceId, packet.RawMsgId, packet.MsgId.ToString(),
+                    packet.Message?.Descriptor.Name, packet.Message,
+                    $"{entry.Type.Name}.{entry.Method.Name}");
+
                 logger.LogWarning(notImplemented,
                     "Handler {Type}.{Method} was called for {MsgId} but is not implemented",
                     entry.Type.Name, entry.Method.Name, packet.MsgId);
             }
             catch (NotImplementedException ex)
             {
+                RpcTrace.Unimplemented(
+                    connection.Id, sequenceId, packet.RawMsgId, packet.MsgId.ToString(),
+                    packet.Message?.Descriptor.Name, packet.Message,
+                    $"{entry.Type.Name}.{entry.Method.Name}");
+
                 logger.LogWarning(ex,
                     "Handler {Type}.{Method} was called for {MsgId} but is not implemented",
                     entry.Type.Name, entry.Method.Name, packet.MsgId);
@@ -68,6 +83,11 @@ namespace NTRSimulator.Common.Packets
             catch (Exception ex)
             {
                 var actual = (ex as TargetInvocationException)?.InnerException ?? ex;
+
+                RpcTrace.Failure(
+                    connection.Id, sequenceId, packet.RawMsgId, packet.MsgId.ToString(),
+                    packet.Message?.Descriptor.Name, packet.Message, actual);
+
                 logger.LogError(actual, "Handler {Type}.{Method} failed for {MsgId}",
                     entry.Type.Name, entry.Method.Name, packet.MsgId);
             }
