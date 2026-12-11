@@ -223,3 +223,15 @@ HandleLoveSendGift(request, conn):
 3. 再赠 7 个 300005 和 1 个 300003：总经验恰好 840，期待 2 级、0 级内经验。检查 `MsgScLoveSendGift → MsgScLoveLevelUpdate → MsgScUpdateItem` 的顺序；记录客户端是否展示升级。退出再登录，核对 `SC_Guns` 与数据库仍为 2 级、0 经验，库存也未回滚。
 4. 用测试存档验证两种拒绝：库存不足（不变化，`SC_ReportError`），以及等级已满后再送（不扣礼物且不报 handler 异常）。如客户端不发这类请求，标为「未验证」，不用造流量。休息室若没增加动作，单独记录，不阻塞这次普通送礼验证。
 5. 交接只放必要且脱敏的 RPC 名称、字段值和构建结论。**这个 fork 是公开的**，不要提交完整客户端/服务端日志、数据库导出、邮箱、令牌或连接信息。确认通过前，不合并 `main`，不关 ISSUE-0003。
+
+### 2026-12-11 21:01 追加：休息室动作仍锁定
+
+- 用户实测：OTs-14（1074）已 60 级，休息室动作里「检查 / 熟睡 / 阅读」仍显示锁，提示「OTs-14升级至20解锁」。
+- 证据：`DormFormationData` 中 1074 的 107403/107404 带 `unlock_type=410741`，107405 带 `410742`；
+  `AchievementDetailData` 中 410741/410742 均为 group=1、`condition_num=20/40`。
+- 根因：`SC_Login.User.AchievementLevel` 写死为 `16843009`（`0x01010101`，四个成就组都是 1 级），
+  `AchievementNum` 也与实际等级无关；客户端拿它判成就门槛，所以角色 60 级仍被当成 20/40 级成就未完成。
+- 本轮改动：`LoginHandler.cs` 把 `AchievementLevel` 改成 `0x32323232`（四组成就各 50 级）。
+  `AchievementNum` 保持原值不动；只动登录快照，不动 `SC_DormInfo` 假数据。
+- 我能证明的：本地表数据 + 当前 `rpc-trace.jsonl` 的登录包字段一致；`dotnet build NTRSimulator.sln -c Release` 为 **0 error**。
+- 需要实测验证的：重登后同一角色休息室动作是否解锁；若仍锁，下一步应查 `SC_Achievement` 是否存在独立完成状态包。

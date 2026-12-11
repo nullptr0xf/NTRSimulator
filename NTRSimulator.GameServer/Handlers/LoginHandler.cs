@@ -80,7 +80,9 @@ namespace NTRSimulator.GameServer.Handlers
                     Title = 25000,
                     Medal = 22010,
                     MaxStage = 31065,
-                    AchievementLevel = 16843009,
+                    // 4 个成就组各 50 级：DormFormationData 的 unlock_type 410741/410742
+                    // 要求组 1 达到 20/40 级，否则休息室动作会一直显示「升级至20解锁」。
+                    AchievementLevel = 0x32323232u,
                     CreatTime = 123213123,
                     GunNum = 55,
                     MonthCard = { },
@@ -331,7 +333,7 @@ namespace NTRSimulator.GameServer.Handlers
                     Title = 23001,
                     Medal = 22001,
                     MaxStage = 10110,
-                    AchievementLevel = 16843009,
+                    AchievementLevel = 0x32323232u,
                     CreatTime = 1703592104,
                     GunNum = 4,
                     MonthCard = { },
