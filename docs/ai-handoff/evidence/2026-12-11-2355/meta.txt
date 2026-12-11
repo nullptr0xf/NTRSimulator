@@ -1,0 +1,13 @@
+collected : 2026-12-11 23:55:38 +08:00
+tag       : dorm-achievement-counter
+host      : IKUN-PC / Windows_NT
+git       : ai/issue-0003-love-gift @ 5f8874f (clean)
+last      : 5f8874f 2026-12-11 diag(issue-0004): dorm action lock is a per-gun achievement, not a level field
+dll       : NTRSimulator.GameServer.dll  2026-12-11 23:18  328 KB
+dll       : NTRSimulator.Common.dll  2026-12-11 23:17  158 KB
+dll       : NTRSimulator.SDKServer.dll  2026-12-11 19:36  68 KB
+listening :
+  TCP    127.0.0.1:443          0.0.0.0:0              LISTENING       32344
+  TCP    127.0.0.1:7001         0.0.0.0:0              LISTENING       32344
+  TCP    127.0.0.1:55432        0.0.0.0:0              LISTENING       16788
+postgres  : 127.0.0.1:55432 - accepting connections

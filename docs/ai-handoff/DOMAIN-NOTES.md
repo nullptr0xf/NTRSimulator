@@ -140,6 +140,37 @@
 好感度那边是另一种情况：整条链路（23 个 RPC）都没实现，属于「功能不存在」而不是「联动坏了」，
 见 `issues/ISSUE-0003`。
 
+### 7.2 成就/解锁类判定：真正的数据源是 `SC_PlayerCounterSync`
+
+休息室动作、成就奖励、指南任务、战令这些**都走同一套「玩家计数器」**，而不是各自独立的字段：
+
+```
+客户端发 CS_PlayerCounterSync { }          // 注意：请求体是空的，不带 id 列表
+服务端回 SC_PlayerCounterSync {
+  counters: [ {
+    id: <任意唯一值>,
+    watchers: [ { systemId: CounterSystemAchievement(1), uniqueId: <成就明细 id>, focused } ],
+    counter:  { id: ..., DNGBLDDNGIN: <当前进度值> }
+  } ]
+}
+```
+
+判定依据（pcap 真实样本 + 表交叉验证，2026-12-11）：
+
+- `watchers[].uniqueId` = `AchievementDetailData.id`。样本里 `uniqueId=72001`，而 72001 确实是
+  `AchievementDetailData` 的一行（class=1）
+- `PlayerCounter.id` 与 `uniqueId` **不必相等**（样本里 36 ≠ 72001）
+- `counter.num` 的类型 `PlayerCounter.Params` 是**空 message**，装不了数值；
+  能装进度的是 `DNGBLDDNGIN`（uint64）
+
+`PlayerCounterHandler` 目前是 3029 行从 pcap 抄来的硬编码，只推 28 条左右，
+**一个成就 id 都没覆盖**。所以任何「按成就解锁」的功能都会永远锁着，
+而客户端也不会报错——它只是拿不到进度。
+
+休息室场景的完整链条和导出的映射表：
+`DormFormationData.unlock_type → AchievementDetailData.id → SC_PlayerCounterSync`
+见 `issues/ISSUE-0004` 与 `reference/dorm-unlock-map.csv`（`scripts/dorm-unlock-map.py` 生成）。
+
 ## 8. 表格式速查
 
 ```

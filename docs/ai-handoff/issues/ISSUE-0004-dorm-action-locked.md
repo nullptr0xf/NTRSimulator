@@ -5,9 +5,9 @@ status: open
 severity: major
 area: dorm / achievement
 created: 2026-12-11
-updated: 2026-12-11
-evidence: evidence/2026-12-11-2316
-branch: ai/issue-0003-love-gift（实验提交）
+updated: 2026-12-11 23:58
+evidence: evidence/2026-12-11-2355（最新，含首次定位到计数器链路）
+branch: ai/issue-0003-love-gift（实验提交，已回退）
 ---
 
 ## 现象
@@ -73,22 +73,77 @@ AchievementDetailData       410741 → (class=1, num=20)
 | 提交 | 改动 | 结果 |
 |---|---|---|
 | `cf1b70d` | `User.AchievementLevel = 0x32323232`（四组各 50 级） | 仍锁 |
-| 本轮 | `User.AchievementNum = {99999 × 5}`（防止客户端用完成数反推组等级） | 待实测 |
-| 本轮 | 登录后主动推送 `SC_ModAchievementLvs { lvs = 0x32323232 }` | 待实测 |
+| `5f8874f` | `User.AchievementNum = {99999 × 5}` | 仍锁，**且引发副作用**（见下） |
+| `5f8874f` | 登录后主动推送 `SC_ModAchievementLvs { lvs = 0x32323232 }` | 仍锁，**且引发副作用**（见下） |
 
-实测方式：重启服务端 → 客户端退回主界面重连 → 进 1074 休息室看锁是否消失。
+### ⚠️ 不要做的事（已回退，别重复踩）
+
+1. `AchievementNum = 99999 × 5`：实测后主界面**指挥官等级变成 0**。
+2. 把 `SC_ModAchievementLvs` 放在 `SC_Login` **之前**发送：同样伴随指挥官等级归零，
+   客户端很可能把这条当「首次同步」进而重建用户快照。
+
+两个改动已在 23:58 全部回退，并另开 `ISSUE-0005` 记录指挥官等级/体力的问题。
+结论：**成就等级这条线不是休息室动作的开关，别再往 `User.AchievementLevel/AchievementNum` 上试。**
+
+## 23:55 复测结果
+
+仍然是锁的，且文案从「升级至40」变成了「**升级至20**」——
+说明两个 20 级动作和那个 40 级动作**一起**没开，是同一个开关控制的，不是分别判定。
+
+## 本轮的关键突破：成就进度走「计数器」，而我们从来没推过
+
+客户端在登录时发的请求是**空的**：
+
+```
+in  MsgCsPlayerCounterSync | { }
+```
+
+请求里不带 id 列表，意味着**服务端必须把所有计数器全量推给它**。当前实现是
+`PlayerCounterHandler`（3029 行，整段是从 pcap 抄下来的硬编码），只推了 28 条左右，
+id 是 `36 / 44 / ...` 这种，**从来不含 410741 / 410742**。
+
+而 `SC_PlayerCounterSync` 的真实语义可以从 pcap 样本反推（这两条是硬编码里就有的真实数据）：
+
+```
+PlayerCounter { id=36, watchers=[ { systemId=CounterSystemAchievement(1), uniqueId=72001 } ],
+                counter={ id=36, DNGBLDDNGIN=4 } }
+```
+
+我核对了 `AchievementDetailData`：**72001 确实是其中一条成就明细**（class=1, num=1）。
+`48026` 同样存在（class=1, num=12）。
+
+→ **`watchers[].uniqueId` 就是 `AchievementDetailData.id`，`counter.DNGBLDDNGIN` 是当前进度值。**
+
+所以 1074 的休息室动作要开，需要客户端收到这样的东西：
+
+```
+PlayerCounter {
+  id = 410741,
+  watchers = [ { systemId = CounterSystemAchievement /*=1*/, uniqueId = 410741, focused = true } ],
+  counter  = { id = 410741, DNGBLDDNGIN = 60 }   // 该角色当前等级，>= num(20) 即达成
+}
+```
+
+410742（num=40）同理。若 `class=1` 对应的是「角色等级」，`DNGBLDDNGIN` 填 60 两条就都达成。
+
+### 待编码员确认的三点
+
+1. `PlayerCounter.id` 与 `watchers[].uniqueId` 是否必须相等（pcap 样本里 36≠72001，**不相等**，
+   所以 id 可以是任意唯一值，watchers 才是语义）。
+2. `counter.DNGBLDDNGIN`（uint64）是不是进度值；若是，`PlayerCounter.Counter.num`（`Params`，
+   空消息）就无法承载数值，只能靠它。
+3. `class=1` 是否 = 「角色等级」条件类型。若是，410741/410742 的进度就是 `Gun.level`；
+   若不是，需要按 `AchievementDetailData.class` 去查对应的计数器 id 空间。
 
 ## 建议的下一步（按性价比排序）
 
-1. **先确认 `class=1` 的语义**：`PlayerCounterHandler` 里那 29 个硬编码 counter 的 `Id` 与
-   `AchievementDetailData.class` 是否同一套编号。若同源，把 class=1 对应的 counter 补齐即可。
-2. **补 `SC_GetDormFormationInfo`**：现在回空 map（`AHFNBKINDGB`）。若它的语义是
-   「该角色已部署/该编队位已解锁」，空 map 会让客户端认为一个位都没开。先用
-   `{gunId: true}` 试一版，注意观察是否会把角色错误地塞进休息室。
-3. **核对 `SC_DormInfo.GDJOKNOBNBM`**：现在填的是家具计数（1103901→273、1105203→545 这类假数据，
-   来自上游硬编码）。若它其实是 `map<gunId, 好感值>`，那休息室表情/动作会全部按 0 处理。
-4. 若上面都不成立，才考虑「假造成就完成」这条路 —— 需要在登录快照里补一个能表达
-   「4107X1/4107X2 已完成」的数据结构，而这在当前 proto 里没有对应字段，属于要新协议。
+1. **（首选）按上面的结构，把 `SC_PlayerCounterSync` 改成「按 `AchievementDetailData` 全量生成」**，
+   至少先把所有 `class=1` 且 `num ∈ {20,40,60}` 的条目推出去，`DNGBLDDNGIN` 用角色等级。
+   这一步同时能验证「计数器驱动成就」这个假设，成本最低。
+2. **补 `SC_GetDormFormationInfo`**：现在回空 map（`AHFNBKINDGB`）。若语义是「位子已解锁」，
+   空 map 会让客户端认为一个位都没开。注意这个字段是 `map<uint32,bool>`，**不是等级数据**。
+3. **核对 `SC_DormInfo.GDJOKNOBNBM`**：现在填的是家具计数假数据（1103901→273、1105203→545）。
+4. 以上都不成立，才考虑在协议层面新增「成就已完成」的表达（当前 proto 没有这个字段）。
 
 ## 顺带发现：`MsgCsLoveVow` 未实现
 

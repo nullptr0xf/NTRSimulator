@@ -71,6 +71,9 @@ namespace NTRSimulator.GameServer.Handlers
                     Uid = 1,
                     Name = "ntrsimulator",
                     Level = 60,
+                    // PlayerLevelData 1..59 的升级需求累加 = 41712。客户端会用 exp 反算等级，
+                    // 只给 level 不给 exp 时显示「指挥官等级 0」。
+                    Exp = 41712,
                     Sex = Sex.Female,
                     Birthday = 101,
                     Portrait = 21089, // avatar PlayerAvatarData
@@ -87,9 +90,9 @@ namespace NTRSimulator.GameServer.Handlers
                     GunNum = 55,
                     MonthCard = { },
                     NewMedal = { 22081, 22082, 22083, 22084 },
-                    // 诊断实验（ISSUE-0004）：休息室动作/编队位锁定。若客户端用「已完成数」
-                    // 反推成就组等级，只有 AchievementLevel 被改高是不够的，这里一并拉满。
-                    AchievementNum = { 99999, 99999, 99999, 99999, 99999 },
+                    // 已回退诊断实验（ISSUE-0004）：99999 的完成数会让客户端计算溢出/归零，
+                    // 详见 ISSUE-0004 的「不要做的事」。
+                    AchievementNum = { 73, 95, 120, 108, 78 },
                     Status = new User.Types.LoginStatus
                     {
                         Online = false,
@@ -326,6 +329,9 @@ namespace NTRSimulator.GameServer.Handlers
                     Uid = 2225766,
                     Name = "kebjgw",
                     Level = 60,
+                    // PlayerLevelData 1..59 的升级需求累加 = 41712。客户端会用 exp 反算等级，
+                    // 只给 level 不给 exp 时显示「指挥官等级 0」。
+                    Exp = 41712,
                     Sex = Sex.Female,
                     Birthday = 101,
                     Portrait = 21999,
@@ -436,7 +442,8 @@ namespace NTRSimulator.GameServer.Handlers
                 {
                     ResourceEx =
                     {
-                        0,
+                        // [0] = 当前体力，[6] = 体力上限。全是 0 时主界面显示「0/240」。
+                        240,
                         10555,
                         30919838,
                         0,
@@ -906,9 +913,9 @@ namespace NTRSimulator.GameServer.Handlers
 
             connection.Send(scRecordStatisticUpdate);
 
-            // 诊断实验（ISSUE-0004）：登录快照里的 AchievementLevel 客户端可能只当缓存,
-            // 真正生效的是这条增量推送。四组各 50 级。
-            connection.Send(new SC_ModAchievementLvs { Lvs = 0x32323232u });
+            // 已回退诊断实验（ISSUE-0004）：这条推送在 SC_Login 之前发出，客户端可能把它当成
+            // 「首次同步」并重建用户快照，导致指挥官等级显示 0。确认结论前不要再加。
+            // connection.Send(new SC_ModAchievementLvs { Lvs = 0x32323232u });
 
             //01 00 00 6A 09 
             connection.SendAutoEncrypted<IMessage>(
