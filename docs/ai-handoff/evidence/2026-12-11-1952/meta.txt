@@ -1,0 +1,13 @@
+collected : 2026-12-11 19:52:18 +08:00
+tag       : cross-system-unlocks
+host      : IKUN-PC / Windows_NT
+git       : main @ 578aa8c (dirty)
+last      : 578aa8c 2026-12-11 feat(diag): handoff desk for cross-agent work + machine-readable RPC trace
+dll       : NTRSimulator.GameServer.dll  2026-12-11 19:37  323 KB
+dll       : NTRSimulator.Common.dll  2026-12-11 19:36  158 KB
+dll       : NTRSimulator.SDKServer.dll  2026-12-11 19:36  68 KB
+listening :
+  TCP    127.0.0.1:443          0.0.0.0:0              LISTENING       15624
+  TCP    127.0.0.1:7001         0.0.0.0:0              LISTENING       15624
+  TCP    127.0.0.1:55432        0.0.0.0:0              LISTENING       11312
+postgres  : 127.0.0.1:55432 - accepting connections

@@ -1,0 +1,125 @@
+# database snapshot
+
+ Uid |       Email       |         TimeLastLogin         
+-----+-------------------+-------------------------------
+   1 | ***@ntr.local   | 2026-12-11 17:48:42.547049+08
+  34 | ***@qq.com | 2026-12-11 19:36:09.074948+08
+  35 | ***@local.com     | 2026-12-11 18:34:32.171512+08
+  68 | test@local        | 2026-12-11 19:19:31.654572+08
+(4 rows)
+
+ Level | Grade | count 
+-------+-------+-------
+    60 |     6 |    70
+(1 row)
+
+ LoveLevel | LoveExp | AuthLevel | count 
+-----------+---------+-----------+-------
+         1 |       0 |         0 |    69
+         1 |       0 |         1 |     1
+(2 rows)
+
+ GunId | Level | Grade | AuthLevel | LoveLevel | LoveExp | IsAllTalentUnlock | IsGetPublicTalentSkillItem | PrivateTalentSkillItems | PublicTalentSkillItems |                                                        TalentTree                                                        
+-------+-------+-------+-----------+-----------+---------+-------------------+----------------------------+-------------------------+------------------------+--------------------------------------------------------------------------------------------------------------------------
+  1001 |    60 |     6 |         0 |         1 |       0 | t                 | f                          | {200101,200102,200103}  | {0,0,0}                | {"4299262463397": 1, "4299262463398": 1, "4299262463399": 1, "4299262463400": 1, "4299262463401": 1, "4299262463402": 1}
+  1008 |    60 |     6 |         0 |         1 |       0 | t                 | f                          | {200801,200802,200803}  | {0,0,0}                | {"4329327235169": 1, "4329327235170": 1, "4329327235171": 1, "4329327235172": 1, "4329327235173": 1, "4329327235174": 1}
+  1009 |    60 |     6 |         0 |         1 |       0 | t                 | f                          | {200901,200902,200903}  | {0,0,0}                | {"4333622202565": 1, "4333622202566": 1, "4333622202567": 1, "4333622202568": 1, "4333622202569": 1, "4333622202570": 1}
+(3 rows)
+
+ GunId | Level | Grade 
+-------+-------+-------
+  1074 |    60 |     6
+  1013 |    60 |     6
+  1040 |    60 |     6
+  1041 |    60 |     6
+  1042 |    60 |     6
+  1043 |    60 |     6
+  1044 |    60 |     6
+  1045 |    60 |     6
+  1047 |    60 |     6
+  1017 |    60 |     6
+(10 rows)
+
+ kinds |  total   
+-------+----------
+  9080 | 90790921
+(1 row)
+
+ ItemId | Count 
+--------+-------
+ 300001 |  9999
+ 300002 |  9999
+ 300003 |  9999
+ 300004 |  9999
+ 300005 |  9999
+ 300006 |  9999
+ 300007 |  9999
+ 300008 |  9999
+ 300009 |  9999
+ 300010 |  9999
+ 300011 |  9999
+ 300012 |  9999
+ 300013 |  9999
+ 300014 |  9999
+ 300015 |  9999
+ 300016 |  9999
+ 300017 |  9999
+ 300018 |  9999
+ 300019 |  9999
+ 300020 |  9999
+ 300021 |  9999
+ 300022 |  9999
+ 300023 |  9999
+ 300024 |  9999
+ 300025 |  9999
+ 300026 |  9999
+ 300027 |  9999
+ 300028 |  9999
+ 300029 |  9999
+ 300030 |  9999
+ 300031 |  9999
+ 300032 |  9999
+ 300033 |  9999
+ 300034 |  9999
+ 300035 |  9999
+ 300036 |  9999
+ 300037 |  9999
+ 300038 |  9999
+ 300039 |  9999
+ 300040 |  9999
+(40 rows)
+
+ Level | count 
+-------+-------
+    13 |     1
+     1 |   202
+(2 rows)
+
+
+## queries used
+```sql
+\echo '========== accounts =========='
+select "Uid","Email","TimeLastLogin" from "Accounts" order by "Uid" limit 10;
+
+\echo '========== guns level/grade =========='
+select "Level","Grade",count(*) from "Guns" group by 1,2 order by 1;
+
+\echo '========== guns love/auth =========='
+select "LoveLevel","LoveExp","AuthLevel",count(*) from "Guns" group by 1,2,3 order by 1,2,3;
+
+\echo '========== guns talent columns =========='
+select "GunId","Level","Grade","AuthLevel","LoveLevel","LoveExp","IsAllTalentUnlock","IsGetPublicTalentSkillItem","PrivateTalentSkillItems","PublicTalentSkillItems","TalentTree" from "Guns" order by "GunId" limit 3;
+
+\echo '========== guns lowest level =========='
+select "GunId","Level","Grade" from "Guns" order by "Level" limit 10;
+
+\echo '========== items =========='
+select count(*) as kinds, sum("Count") as total from "Items";
+
+\echo '========== gift items owned =========='
+select "ItemId","Count" from "Items" where "ItemId" between 300001 and 300200 order by "ItemId" limit 40;
+
+\echo '========== weapons =========='
+select "Level",count(*) from "Weapons" group by 1 order by 1 desc limit 6;
+
+```

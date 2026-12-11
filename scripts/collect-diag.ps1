@@ -98,15 +98,34 @@ function Protect-Text {
 }
 
 function Trim-Body {
-    <# body is always the LAST json field, so cut there and re-close the object. #>
+    <#
+        body is always the LAST json field, so cut there and re-close the object.
+        Two things make the result invalid JSON if handled naively:
+          * a cut in the middle of a \uXXXX escape leaves a dangling backslash
+          * trimming a 80-char blob after its \u0022 prefix leaves "\<blob>"
+        Neither matters to the readers below (they use regex, not ConvertFrom-Json),
+        but keep the file close to parseable so other tools can still load it.
+    #>
     param([string] $Line, [int] $Max)
     $k = $Line.IndexOf('"body":')
     if ($k -lt 0) { return $Line }
     $rest = $Line.Substring($k)
     if ($rest.Length -le $Max) { return $Line }
     $cut = $rest.Substring(0, $Max)
+    $cut = [regex]::Replace($cut, '\\u[0-9a-fA-F]{0,3}$', '')
     if ($cut.EndsWith('\')) { $cut = $cut.Substring(0, $cut.Length - 1) }
-    return $Line.Substring(0, $k) + $cut + '...<cut>"}'
+    $line = $Line.Substring(0, $k) + $cut + '...<cut>"}'
+    return $line.Replace('\<', '<')
+}
+
+function Get-TraceField {
+    <# Pull one flat field out of a trace line without requiring valid JSON. #>
+    param([string] $Line, [string] $Name, [string] $Default = '')
+    $m = [regex]::Match($Line, '"' + $Name + '"\s*:\s*"([^"]*)"')
+    if ($m.Success) { return $m.Groups[1].Value }
+    $m = [regex]::Match($Line, '"' + $Name + '"\s*:\s*(\d+)')
+    if ($m.Success) { return $m.Groups[1].Value }
+    return $Default
 }
 
 function Section {
@@ -184,9 +203,17 @@ Section 'rpc' {
 # ---------------------------------------------------------------- derived views
 Section 'unimpl' {
     $target = Join-Path $out 'unimpl.txt'
+    # Regex, not ConvertFrom-Json: rpc.txt truncates the body on purpose, so a
+    # strict parser rejects lines that are perfectly readable for a human.
     $entries = Get-Content (Join-Path $out 'rpc.txt') -Encoding UTF8 |
         Where-Object { $_ -match '"evt"\s*:\s*"unimpl"' } |
-        ForEach-Object { $_ | ConvertFrom-Json }
+        ForEach-Object {
+            [pscustomobject]@{
+                msg  = Get-TraceField $_ 'msg' '?'
+                raw  = Get-TraceField $_ 'raw' '0'
+                body = Get-TraceField $_ 'body' ''
+            }
+        }
 
     if (-not $entries) {
         Write-Utf8 $target "No unimplemented RPC was hit in this capture.`r`n"
@@ -207,8 +234,13 @@ Section 'unimpl' {
 Section 'requests' {
     $target = Join-Path $out 'requests.txt'
     $entries = Get-Content (Join-Path $out 'rpc.txt') -Encoding UTF8 |
-        Where-Object { $_ -match '"evt"' } |
-        ForEach-Object { $_ | ConvertFrom-Json }
+        Where-Object { $_ -match '"evt"\s*:\s*"(rpc|out|unimpl|error)"' } |
+        ForEach-Object {
+            [pscustomobject]@{
+                dir = Get-TraceField $_ 'dir' '?'
+                msg = Get-TraceField $_ 'msg' '?'
+            }
+        }
 
     $report = @('# RPC histogram (in = client -> server, out = server -> client)', '')
     $report += ('  {0,-5} {1,-4} {2}' -f 'n', 'dir', 'msg')
@@ -287,9 +319,11 @@ Section 'db' {
     $queries = @(
         @{ t = 'accounts';               q = 'select "Uid","Email","TimeLastLogin" from "Accounts" order by "Uid" limit 10;' },
         @{ t = 'guns level/grade';       q = 'select "Level","Grade",count(*) from "Guns" group by 1,2 order by 1;' },
-        @{ t = 'guns talent columns';    q = 'select "GunId","Level","Grade","AuthLevel","IsAllTalentUnlock","IsGetPublicTalentSkillItem","PrivateTalentSkillItems","PublicTalentSkillItems","TalentTree" from "Guns" order by "GunId" limit 3;' },
+        @{ t = 'guns love/auth';         q = 'select "LoveLevel","LoveExp","AuthLevel",count(*) from "Guns" group by 1,2,3 order by 1,2,3;' },
+        @{ t = 'guns talent columns';    q = 'select "GunId","Level","Grade","AuthLevel","LoveLevel","LoveExp","IsAllTalentUnlock","IsGetPublicTalentSkillItem","PrivateTalentSkillItems","PublicTalentSkillItems","TalentTree" from "Guns" order by "GunId" limit 3;' },
         @{ t = 'guns lowest level';      q = 'select "GunId","Level","Grade" from "Guns" order by "Level" limit 10;' },
         @{ t = 'items';                  q = 'select count(*) as kinds, sum("Count") as total from "Items";' },
+        @{ t = 'gift items owned';       q = 'select "ItemId","Count" from "Items" where "ItemId" between 300001 and 300200 order by "ItemId" limit 40;' },
         @{ t = 'weapons';                q = 'select "Level",count(*) from "Weapons" group by 1 order by 1 desc limit 6;' }
     )
 

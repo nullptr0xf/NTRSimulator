@@ -98,14 +98,47 @@
 - 位键升级协议：`CS_GunTalentLvUp { talent_id: uint32, group_id: uint64 }`
   → **`talent_tree` 的 key 是 64 位 group_id**，不是位键 id
 - 领取协议：`CS_GetGunPublicSkillItem { gunId }` → `SC_GetGunPublicSkillItem`
-- ❗**未解决**：`group_id` 的真实编码方式还没确认。试过 `gunId<<32|talentKeyId`，
-  页面仍显示锁定文案「人形升至1级」。候选还有：`gunId<<32|槽位(1..6)`、位键实例 uid、
-  纯 `talentKeyId`。**下次要拿到客户端点节点时真实发的 groupId**（`rpc-trace` 里会有）
+- ❗**未解决**：客户端渲染前到底在比哪个字段。数据已经排除「空」的可能——
+  70 个角色的 `TalentTree` 都有 6 个键、值都是 1，领取也真的写进了 `PublicTalentSkillItems`，
+  但界面依旧锁。剩下三个候选，详见 `issues/ISSUE-0001`：
+  1. `Gun.details.public_skill_items`（field 8）：`ProtoExtensions` **从来没填过** `details_`，
+     而 `PublicSkillItem` 自带 `locked` 状态位 → 界面很可能读这个
+  2. `auth_level`（field 40）：全项目恒 0，而 0 恰好对应文案里的「升至 **1** 级」
+  3. `group_id` 编码（`gunId<<32|talentKeyId` 只是推断值）
 - 已排除：与人形等级无关（70 个角色全是 60 级 / 6 破）；与登录态无关
 - 客户端那句「人形升至N级」是 langId **15408** 的文案（`LangPackageTableCnData`），
   是「节点缺失/未解锁」的兜底显示，不代表真实等级判断
 - 曾经犯过的错：为了让图标变亮，把所有位键槽预填满 + `IsGetPublicTalentSkillItem = true`
   → 客户端认为「已领取」，按钮直接变死。**不要为了让 UI 好看而无条件置标志位**
+
+### 7.1 「等级变化没通知到其它系统」其实是误解
+
+用户会这样描述：「角色 60 级了，但螺旋 / 休息室还按 1 级算，是不是系统之间没联动？」
+
+**GF2 客户端没有服务端事件总线。** 所有解锁判定都在客户端本地完成，依据只有：
+
+1. 客户端自己的配置表（`GunData.unlock_hint`、`TalentKeyData`、`DormActionarrayData.condition_affection` …）
+2. 登录/请求时拿到的**角色快照**（`Gun` 消息里的 `level`、`grade`、`auth_level`、`love`、`talent_tree` …）
+
+所以服务端「通知不到」的现象，实际成因只有两种：
+
+- 快照里**该给的字段没给**（空数组、0、缺 message）→ 客户端按「未解锁」兜底
+- 给了但**语义不对**（编码、单位、id 空间）→ 客户端当成不认识的数据
+
+这条结论对每个「解锁类」bug 都适用：**不要找事件，去找字段。**
+
+由此还可以推出一个通用排查顺序：
+
+```
+① 现象是「灰的/点不动」？
+② rpc.txt 里有没有对应请求？
+   没有 → 客户端渲染阶段就拦了 → 查快照字段（本条）
+   有但 unimpl → 实现 handler
+   有且回包了 → 对比回包字段与表配置，通常是 id/枚举对不上
+```
+
+好感度那边是另一种情况：整条链路（23 个 RPC）都没实现，属于「功能不存在」而不是「联动坏了」，
+见 `issues/ISSUE-0003`。
 
 ## 8. 表格式速查
 
