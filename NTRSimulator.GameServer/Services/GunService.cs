@@ -19,6 +19,20 @@ namespace NTRSimulator.GameServer.Services
             List<GunData> gunData = tableService.GetTable<GunData>();
 
             var existingGunIds = new HashSet<uint>(account.Guns.Select(g => g.GunId));
+
+            // 初始角色（1017 / 1008）是老存档里 level=1 建出来的，之前 addall 只补缺失的 id，
+            // 所以它们一直停在 1 级 —— 心智螺旋按人形等级解锁，界面就会提示「人形升至1级」。
+            foreach (GunEntity gun in account.Guns)
+            {
+                if (gun.Level < 60)
+                {
+                    gun.Level = 60;
+                    gun.Exp = 120;
+                    gun.GunClass = 5;
+                    if (gun.Grade < 6) gun.Grade = 6;
+                }
+            }
+
             foreach (GunData gData in gunData.Where(d => d.Id != 0 && !existingGunIds.Contains(d.Id)))
             {
                 GunEntity gun = CreateDefault(gData, level: 60);

@@ -7,7 +7,19 @@ namespace NTRSimulator.GameServer.Handlers
     {
         public override void HandleTutorialFinish(CS_TutorialFinish request, Connection connection)
         {
-            
+            // The client waits for this ack before advancing past a finished tutorial
+            // step; an empty handler leaves it hanging on the same step.
+            SC_TutorialFinish response = new()
+            {
+                TutorialType = request.TutorialType,
+            };
+
+            if (request.GroupIds.Count > 0)
+            {
+                response.GroupId = request.GroupIds[^1];
+            }
+
+            connection.Send(response);
         }
 
         public override void HandleTutorialInfo(CS_TutorialInfo request, Connection connection)

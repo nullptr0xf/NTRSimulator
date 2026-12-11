@@ -25,6 +25,14 @@ namespace NTRSimulator.Common.Packets
 
         public void Dispatch(Connection connection, BasePacket packet)
         {
+            if (!packet.IsResolved)
+            {
+                logger.LogWarning(
+                    "Raw msg id {RawMsgId} has no protobuf mapping in this build; packet dropped",
+                    packet.RawMsgId);
+                return;
+            }
+
             if (!registry.TryGet(packet.Header.MsgId, out var entry))
             {
                 logger.LogWarning("No handler for {MsgId}; packet dropped", packet.Header.MsgId);

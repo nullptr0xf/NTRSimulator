@@ -32,6 +32,11 @@ namespace NTRSimulator.GameServer
                 services,
                 typeof(GameServerExtensions).Assembly);
 
+            // Singleton so the ActivityListData rows are parsed once; the JSON config is
+            // re-read on every request so edits take effect without a restart.
+            services.AddSingleton<Services.ActivityScheduleService>();
+            services.AddHostedService<Services.ActivityScheduleWarmup>();
+
             services.AddSingleton<PacketDispatcher>();
             services.AddSingleton<ConnectionManager>();
 

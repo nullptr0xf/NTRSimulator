@@ -210,6 +210,18 @@ namespace NTRSimulator.GameServer.Handlers
                 },
             };
 
+            // 客户端把这个包当作「系统解锁表」的完整快照：
+            // version 比本地小、或者 system_time 里没有对应条目时，会把功能当成未解锁，
+            // 退出某些页面回到大厅后就会退回新手界面（功能入口大面积消失）。
+            // 这里统一按「早已解锁」处理：版本号取当前客户端表版本，解锁时间补一个远期过去值。
+            scSystemUnlocks.SystemLock.Version = 1214807u;
+
+            foreach (uint systemId in scSystemUnlocks.SystemLock.Unlocks.Keys)
+            {
+                if (!scSystemUnlocks.SystemTime.ContainsKey(systemId))
+                    scSystemUnlocks.SystemTime[systemId] = 1600000000L;
+            }
+
             connection.SendAutoEncrypted(scSystemUnlocks);
         }
     }

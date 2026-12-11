@@ -79,60 +79,65 @@ namespace NTRSimulator.Common.Protocol
             this.Message = ResolveMessage();
         }
 
-        private IMessage ResolveMessage()
+        private IMessage? ResolveMessage()
         {
-            if (!MsgIdResolver.TryResolve(
-                    Header.RawMsgId,
-                    out MsgId _,
-                    out string protoName,
-                    out string? translatedProtoClassName
-                ))
+            // An unknown/renamed msg id must never tear down the whole TCP session:
+            // the client would just reconnect and hit the same packet again in a loop.
+            // Leave Message null, keep RawPacketData, and let the dispatcher drop it.
+            try
             {
-                throw new InvalidOperationException($"Unable to resolve proto class for raw msg id {Header.RawMsgId} ({protoName}).");
+                if (!MsgIdResolver.TryResolve(
+                        Header.RawMsgId,
+                        out MsgId _,
+                        out string protoName,
+                        out string? translatedProtoClassName
+                    ))
+                {
+                    return null;
+                }
+
+                string[] candidateClassNames = translatedProtoClassName is not null
+                    ? [protoName, translatedProtoClassName]
+                    : [protoName];
+
+                Assembly protoAssembly = GetProtoAssembly();
+                Type? targetType = ResolveProtoType(protoAssembly, candidateClassNames);
+                if (targetType is null)
+                {
+                    return null;
+                }
+
+                PropertyInfo? parserProperty = targetType.GetProperty("Parser", BindingFlags.Static | BindingFlags.Public);
+                if (parserProperty is null)
+                {
+                    return null;
+                }
+
+                object? parserInstance = parserProperty.GetValue(null);
+                if (parserInstance is null)
+                {
+                    return null;
+                }
+
+                MethodInfo? parseFromMethod = parserInstance
+                    .GetType()
+                    .GetMethod("ParseFrom", [typeof(byte[])]);
+
+                if (parseFromMethod is null)
+                {
+                    return null;
+                }
+
+                return parseFromMethod.Invoke(parserInstance, [this.RawIMessageData]) as IMessage;
             }
-
-            string[] candidateClassNames = translatedProtoClassName is not null
-                ? [protoName, translatedProtoClassName]
-                : [protoName];
-
-            Assembly protoAssembly = GetProtoAssembly();
-            Type? targetType = ResolveProtoType(protoAssembly, candidateClassNames);
-            if (targetType is null)
+            catch
             {
-                throw new InvalidDataException(
-                    $"Type not found in assembly '{protoAssembly.GetName().Name}'. Tried: {string.Join(", ", candidateClassNames)}."
-                );
+                return null;
             }
-
-            PropertyInfo? parserProperty = targetType.GetProperty("Parser", BindingFlags.Static | BindingFlags.Public);
-            if (parserProperty is null)
-            {
-                throw new InvalidOperationException($"Type {targetType.FullName} does not expose a public static Parser property.");
-            }
-
-            object? parserInstance = parserProperty.GetValue(null);
-            if (parserInstance is null)
-            {
-                throw new InvalidOperationException($"Type {targetType.FullName} returned a null Parser instance.");
-            }
-
-            MethodInfo? parseFromMethod = parserInstance
-                .GetType()
-                .GetMethod("ParseFrom", [typeof(byte[])]);
-
-            if (parseFromMethod is null)
-            {
-                throw new InvalidOperationException($"Parser for {targetType.FullName} does not expose ParseFrom(byte[]).");
-            }
-
-            IMessage? parsedMessage = parseFromMethod.Invoke(parserInstance, [this.RawIMessageData]) as IMessage;
-            if (parsedMessage is null)
-            {
-                throw new InvalidOperationException($"Parser for {targetType.FullName} returned null.");
-            }
-
-            return parsedMessage;
         }
+
+        /// <summary>True when the payload could be mapped onto a protobuf message type.</summary>
+        public bool IsResolved => Message is not null;
 
         private static Assembly GetProtoAssembly()
         {

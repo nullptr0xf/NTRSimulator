@@ -1,235 +1,81 @@
 using NTRSimulator.Common.Networking;
 using NTRSimulator.Common.Proto;
+using NTRSimulator.GameServer.Services;
 
 namespace NTRSimulator.GameServer.Handlers
 {
-    public sealed class ActivityHandler : ActivityHandlerBase
+    public sealed class ActivityHandler(ActivityScheduleService schedule) : ActivityHandlerBase
     {
         public override void HandlePlanActivity(CS_PlanActivity request, Connection connection)
         {
             switch (request.Type)
+            {
+                case 4:
+                    connection.Send(new SC_PlanActivity
                     {
-                        case 4:
-                            connection.Send(new SC_PlanActivity
-                            {
-                                Type = 4,
-                                ActiveIds = { },
-                                NextIds = { },
-                                ActivityPlan = { },
-                                WillOpenPlans = { },
-                            });
-                            break;
-                        case 5:
-                            connection.Send(new SC_PlanActivity
-                            {
-                                Type = 5,
-                                ActiveIds = { 50063, 500261, 50064 },
-                                NextIds = { },
-                                ActivityPlan = { },
-                                WillOpenPlans = { },
-                            });
-                            break;
-                        case 6:
-                            connection.Send(1,
-                                new SC_PlanActivity
-                                {
-                                    Type = 6,
-                                    ActiveIds =
-                                    {
-                                        63409,
-                                        69992,
-                                        60015,
-                                        63301,
-                                        63410,
-                                        63402,
-                                        60003,
-                                        63401,
-                                        69999,
-                                        69997,
-                                        63408,
-                                        69993,
-                                        69995,
-                                    },
-                                    NextIds =
-                                    {
-                                    },
-                                    ActivityPlan =
-                                    {
-                                        new ActivityPlan
-                                        {
-                                            Id = 63409,
-                                            OpenTime = 1779148800L,
-                                            CloseTime = 1780963199L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 69992,
-                                            OpenTime = 1697162400L,
-                                            CloseTime = 2553800399L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 60015,
-                                            OpenTime = 1702630800L,
-                                            CloseTime = 2553800399L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 63301,
-                                            OpenTime = 1777334400L,
-                                            CloseTime = 1779656399L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 63410,
-                                            OpenTime = 1779148800L,
-                                            CloseTime = 1780963199L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 63402,
-                                            OpenTime = 1779148800L,
-                                            CloseTime = 1780963199L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 60003,
-                                            OpenTime = 1697162400L,
-                                            CloseTime = 2553800399L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 63401,
-                                            OpenTime = 1779148800L,
-                                            CloseTime = 1781470799L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 69999,
-                                            OpenTime = 1779500060L,
-                                            CloseTime = 1780709660L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 69997,
-                                            OpenTime = 1702621200L,
-                                            CloseTime = 2553800399L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 63408,
-                                            OpenTime = 1779148800L,
-                                            CloseTime = 1780963199L,
-                                            Args =
-                                            {
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 69993,
-                                            OpenTime = 1779500060L,
-                                            CloseTime = 0L,
-                                            Args =
-                                            {
-                                                0,
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                        new ActivityPlan
-                                        {
-                                            Id = 69995,
-                                            OpenTime = 1743213915L,
-                                            CloseTime = 0L,
-                                            Args =
-                                            {
-                                                0,
-                                            },
-                                            GOLPGJGBJIK =
-                                            {
-                                            },
-                                        },
-                                    },
-                                    WillOpenPlans =
-                                    {
-                                    },
-                                });
-                            break;
-                        case 13:
-                            connection.Send(new SC_PlanActivity
-                            {
-                                Type = 13,
-                                ActiveIds = { 51079 },
-                                NextIds = { 51080 },
-                                ActivityPlan = { },
-                                WillOpenPlans = { },
-                            });
-                            break;
+                        Type = 4,
+                        ActiveIds = { },
+                        NextIds = { },
+                        ActivityPlan = { },
+                        WillOpenPlans = { },
+                    });
+                    break;
+                case 5:
+                    connection.Send(new SC_PlanActivity
+                    {
+                        Type = 5,
+                        ActiveIds = { 50063, 500261, 50064 },
+                        NextIds = { },
+                        ActivityPlan = { },
+                        WillOpenPlans = { },
+                    });
+                    break;
+                case 6:
+                    connection.Send(1, BuildPlanActivity());
+                    break;
+                case 13:
+                    connection.Send(new SC_PlanActivity
+                    {
+                        Type = 13,
+                        ActiveIds = { 51079 },
+                        NextIds = { 51080 },
+                        ActivityPlan = { },
+                        WillOpenPlans = { },
+                    });
+                    break;
             }
+        }
+
+        /// <summary>
+        /// Builds the main activity list from the client's own ActivityListData table
+        /// (see <see cref="ActivityScheduleService"/> for the schedule modes).
+        /// </summary>
+        private SC_PlanActivity BuildPlanActivity()
+        {
+            var response = new SC_PlanActivity { Type = 6 };
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
+            foreach (ActivityWindow window in schedule.Build())
+            {
+                var plan = new ActivityPlan
+                {
+                    Id = window.Id,
+                    OpenTime = window.OpenTime,
+                    CloseTime = window.CloseTime,
+                };
+
+                foreach (uint arg in window.Args)
+                    plan.Args.Add(arg);
+
+                response.ActivityPlan.Add(plan);
+
+                if (ActivityScheduleService.IsOpen(window, now))
+                    response.ActiveIds.Add(window.Id);
+                else if (window.OpenTime > now)
+                    response.NextIds.Add(window.Id);
+            }
+
+            return response;
         }
 
         public override void HandleActivityGetMedium(CS_ActivityGetMedium request, Connection connection)
@@ -305,6 +151,10 @@ namespace NTRSimulator.GameServer.Handlers
 
         public override void HandleActivityBackOneTimeReward(CS_ActivityBackOneTimeReward request, Connection connection)
         {
+            // SC_ActivityBackOneTimeReward carries no payload; receiving it is what
+            // tells the client the "重逢礼物" claim went through. Without this reply the
+            // 领取 button just spins forever with no feedback.
+            connection.Send(new SC_ActivityBackOneTimeReward());
         }
     }
 }

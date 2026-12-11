@@ -1,13 +1,235 @@
 ﻿using Google.Protobuf;
+using Microsoft.EntityFrameworkCore;
 using NTRSimulator.Common.Networking;
 using NTRSimulator.Common.Proto;
+using NTRSimulator.Common.Table;
+using NTRSimulator.Database.Core;
 using Serilog;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
 
 namespace NTRSimulator.GameServer.Handlers
 {
-    public sealed class GachaHandler : GachaHandlerBase
+    public sealed class GachaHandler(ITableService tableService, NTRSimulatorDbContext db) : GachaHandlerBase
     {
+        // 「稀有度:概率,稀有度:概率…」形如 5:0.0189,4:0.13,3:0.8511
+        private static readonly Regex RateTextPattern = new(@"^\d:\d+(\.\d+)?(,\d:\d+(\.\d+)?)+$");
+
+        // 单独一个 4 位数字，形如 1074（当期 UP 角色）
+        private static readonly Regex UpCharacterPattern = new(@"^\d{4}$");
+
+        // 每个卡池距上次 5★ 的抽数（保底计数，仅内存，重启归零）
+        private static readonly Dictionary<uint, int> PullsSinceFiveStar = new();
+        private static readonly object PityLock = new();
+
+        private static IEnumerable<string> ReadStringFields(GachaData pool)
+        {
+            foreach (PropertyInfo property in typeof(GachaData).GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                if (property.PropertyType != typeof(string))
+                {
+                    continue;
+                }
+
+                if (property.GetValue(pool) is string value && value.Length > 0)
+                {
+                    yield return value;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 卡池的概率串字段号会随客户端版本漂移（4.0.5136 的表比仓库的 Table proto 靠后三个字段），
+        /// 所以按内容特征在所有字符串字段里找，而不是绑死属性名。
+        /// </summary>
+        private static Dictionary<int, double> ReadRankRates(GachaData pool)
+        {
+            Dictionary<int, double> rates = new();
+
+            foreach (string value in ReadStringFields(pool))
+            {
+                if (!RateTextPattern.IsMatch(value))
+                {
+                    continue;
+                }
+
+                foreach (string part in value.Split(','))
+                {
+                    string[] pair = part.Split(':');
+                    if (pair.Length == 2
+                        && int.TryParse(pair[0], out int rank)
+                        && double.TryParse(pair[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double rate))
+                    {
+                        rates[rank] = rate;
+                    }
+                }
+
+                if (rates.Count > 0)
+                {
+                    return rates;
+                }
+            }
+
+            return rates;
+        }
+
+        private static uint ReadUpCharacter(GachaData pool)
+        {
+            foreach (string value in ReadStringFields(pool))
+            {
+                if (UpCharacterPattern.IsMatch(value))
+                {
+                    return uint.Parse(value);
+                }
+            }
+
+            return 0;
+        }
+
+        private uint CostumeOf(uint gunId)
+        {
+            foreach (CostumeData costume in tableService.GetTable<CostumeData>())
+            {
+                if (costume.ModelConfigId == gunId && costume.CostumeType == 1)
+                {
+                    return costume.Id;
+                }
+            }
+
+            // 新角色不在 CostumeData 里时按官方编号规则推导：1100000 + (gunId % 1000) * 100
+            return 1100000u + gunId % 1000u * 100u;
+        }
+
+        private List<uint> RollCharacters(uint gachaId, int count)
+        {
+            List<GunData> guns = tableService.GetTable<GunData>();
+            List<uint> fiveStar = guns.Where(gun => gun.Rank >= 5).Select(gun => gun.Id).ToList();
+            List<uint> fourStar = guns.Where(gun => gun.Rank == 4).Select(gun => gun.Id).ToList();
+
+            if (fiveStar.Count == 0)
+            {
+                return new List<uint>();
+            }
+
+            GachaData? pool = tableService.GetTable<GachaData>().FirstOrDefault(candidate => candidate.Id == gachaId);
+
+            // 默认按常驻池 5★ 概率，能从配置表读到就覆盖
+            double fiveStarRate = 0.0218;
+            uint upCharacter = 0;
+
+            if (pool is not null)
+            {
+                Dictionary<int, double> rates = ReadRankRates(pool);
+                if (rates.TryGetValue(5, out double rate) && rate > 0)
+                {
+                    fiveStarRate = rate;
+                }
+
+                upCharacter = ReadUpCharacter(pool);
+
+                // 兜底校验：UP 角色必须是真实存在的 5★ 角色，避免字段漂移抓到无关数字
+                if (upCharacter != 0 && !fiveStar.Contains(upCharacter))
+                {
+                    upCharacter = 0;
+                }
+            }
+
+            Log.Information(
+                "Gacha {GachaId}: 5★ rate {Rate:P2}, UP character {Up}, pool 5★ {Five} 4★ {Four}",
+                gachaId, fiveStarRate, upCharacter, fiveStar.Count, fourStar.Count);
+
+            List<uint> picked = new(count);
+
+            // 同一次抽取内不重复：抽过的角色从池里拿走，池子抽干后才回填
+            List<uint> fivePool = new(fiveStar);
+            List<uint> fiveUsed = new();
+            List<uint> fourPool = new(fourStar);
+            List<uint> fourUsed = new();
+            bool upTaken = false;
+
+            for (int i = 0; i < count; i++)
+            {
+                // 保底：配置表 SsrTimes（通常 70）抽内必出 5★
+                int pity;
+                int hardPity = pool is null ? 70 : (int)pool.SsrTimes;
+
+                lock (PityLock)
+                {
+                    pity = PullsSinceFiveStar.GetValueOrDefault(gachaId);
+                }
+
+                bool isFiveStar = (hardPity > 0 && pity + 1 >= hardPity)
+                    || Random.Shared.NextDouble() < fiveStarRate;
+
+                lock (PityLock)
+                {
+                    PullsSinceFiveStar[gachaId] = isFiveStar ? 0 : pity + 1;
+                }
+
+                if (isFiveStar)
+                {
+                    // UP 角色占 5★ 的一半（配置表 WeaponUpRate/GunUpRate 里 5 档就是 0.5）
+                    if (upCharacter != 0 && !upTaken && Random.Shared.NextDouble() < 0.5)
+                    {
+                        upTaken = true;
+                        fivePool.Remove(upCharacter);
+                        picked.Add(upCharacter);
+                    }
+                    else
+                    {
+                        picked.Add(TakeDistinct(fivePool, fiveUsed));
+                    }
+
+                    continue;
+                }
+
+                if (fourPool.Count > 0 || fourUsed.Count > 0)
+                {
+                    picked.Add(TakeDistinct(fourPool, fourUsed));
+                }
+                else
+                {
+                    picked.Add(TakeDistinct(fivePool, fiveUsed));
+                }
+            }
+
+            return picked;
+        }
+
+        // 从池里取一个不重复的；池子空了就把已用过的回填，避免死循环
+        private static uint TakeDistinct(List<uint> pool, List<uint> used)
+        {
+            if (pool.Count == 0)
+            {
+                pool.AddRange(used);
+                used.Clear();
+            }
+
+            int index = Random.Shared.Next(pool.Count);
+            uint id = pool[index];
+            pool.RemoveAt(index);
+            used.Add(id);
+            return id;
+        }
+
+        // 账号已拥有的角色 id（用于判定「重复」，避免再发解锁包生成独立实例）
+        private HashSet<uint> OwnedGunIds(Connection connection)
+        {
+            uint uid = connection.Account?.Uid ?? 0;
+            if (uid == 0)
+            {
+                return [];
+            }
+
+            return db.Guns
+                .Where(gun => gun.Account.Uid == uid)
+                .Select(gun => gun.GunId)
+                .ToHashSet();
+        }
+
         public override void HandleGetGachaCumulativeInfo(CS_GetGachaCumulativeInfo request, Connection connection)
         {
             connection.Send(new SC_GetGachaCumulativeInfo
@@ -17,6 +239,16 @@ namespace NTRSimulator.GameServer.Handlers
         }
 
         public override void HandleGachaTentimes(CS_GachaTentimes request, Connection connection)
+        {
+            DoPull(request.GachaId, 10, connection);
+        }
+
+        public override void HandleGachaOnetime(CS_GachaOnetime request, Connection connection)
+        {
+            DoPull(request.GachaId, 1, connection);
+        }
+
+        private void DoPull(uint gachaId, int count, Connection connection)
         {
             uint nowUnix = (uint)DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
@@ -1233,17 +1465,28 @@ namespace NTRSimulator.GameServer.Handlers
                 };
             }
 
+            // 单抽只保留 1 条掉落条目（这份模板是十连用的 11 条）
+            while (gachaAqu.Drops.Count > count)
+            {
+                gachaAqu.Drops.RemoveAt(gachaAqu.Drops.Count - 1);
+            }
+
+            gachaAqu.GachaTimes = (uint)count;
+
             // normal 
             // 3d dorm skin 221001
             SC_GachaAcquirement gachaAquirementResp = null;
 
-            if (request.GachaId == 221001)
+            // 抽到的是不是新角色：false 时不发 newGun 那组解锁包（客户端会当重复处理）
+            bool unlockPulledCharacter = true;
+
+            if (gachaId == 221001)
             {
                 //GachaClothesData
                 // 31083 可露凯ssr, 31086 安朵丝sr, 31096罗蕾莱ssr, 31097, 31095莱娅ssr, 31107
                 uint[] skinPool = [31083, 31096, 31095];
 
-                for (int i = 0; i < 10; i++)
+                for (int i = 0; i < count; i++)
                 {
                     gachaAquSkin.Drops.Add(CreateItem(skinPool[Random.Shared.Next(skinPool.Length)], 999));
                 }
@@ -1255,41 +1498,107 @@ namespace NTRSimulator.GameServer.Handlers
                 //gachaAquSkin.Drops.Add(CreateItem(31019, 1));
                 //gachaAquSkin.Drops.Add(CreateItem(506, 1));
 
-                for (int i = 0; i < 20; i++)
+                for (int i = 0; i < count * 2; i++)
                 {
                     gachaAquSkin.Drops.Add(CreateItem(1032, 999));
                 }
+
+                gachaAquSkin.GachaTimes = (uint)count;
 
                 gachaAquirementResp = gachaAquSkin;
             }
 
             else
             {
-                const uint newCharId = 1082;
-                const uint newCostumeId = 1108200;
-
-                List<uint> history = new List<uint>();
-
-                foreach (var ch in gachaAqu.Drops)
+                // 真正的抽卡：按卡池配置的星级概率逐抽随机，而不是固定发同一个角色
+                List<uint> picked = RollCharacters(gachaId, gachaAqu.Drops.Count);
+                if (picked.Count == 0)
                 {
-                    ch.ItemId = newCharId;
-                    ch.CIPFHAHNMBM = FMMNODBGEJC.Gacha;
-                    history.Add(ch.ItemId);
-                    Log.Information("Got character {char}", ch.ItemId);
+                    picked.Add(1082);
                 }
 
-                newGun.Gun.Id = newCharId;
-                newGun.Gun.Costume = newCostumeId;
-                addIndex5.Id = newCharId;
-                addIndex6.Id = newCostumeId;
-                gunWeaponBelong.GunId = newCharId;
-                gachaAqu.PMJGFLLPIHO.Add(newCharId);
+                for (int i = 0; i < gachaAqu.Drops.Count && i < picked.Count; i++)
+                {
+                    gachaAqu.Drops[i].ItemId = picked[i];
+                    gachaAqu.Drops[i].CIPFHAHNMBM = FMMNODBGEJC.Gacha;
+                }
+
+                // 已拥有的角色不再发解锁包：客户端据此判定「重复」，跳过获得动画、也不会多出一个独立实例
+                HashSet<uint> owned = OwnedGunIds(connection);
+                List<uint> newChars = picked.Where(id => !owned.Contains(id)).Distinct().ToList();
+                unlockPulledCharacter = newChars.Count > 0;
+
+                // 主角色沿用原作者那套已验证的解锁包，只把写死的 id 换成抽到的第一个新角色
+                uint newCharId = unlockPulledCharacter ? newChars[0] : 0;
+                uint newCostumeId = unlockPulledCharacter ? CostumeOf(newCharId) : 0;
+
+                if (unlockPulledCharacter)
+                {
+                    newGun.Gun.Id = newCharId;
+                    newGun.Gun.Costume = newCostumeId;
+                    addIndex5.Id = newCharId;
+                    addIndex6.Id = newCostumeId;
+                    gunWeaponBelong.GunId = newCharId;
+
+                    foreach (uint charId in newChars)
+                    {
+                        gachaAqu.PMJGFLLPIHO.Add(charId);
+                    }
+                }
+
+                // 其余新角色各补一套最小解锁包，避免「抽到了但仓库里没有」
+                List<IMessage> extraUnlocks = new();
+
+                foreach (uint charId in newChars.Where(id => id != newCharId))
+                {
+                    uint costumeId = CostumeOf(charId);
+
+                    SC_NewGun clonedGun = newGun.Clone();
+                    clonedGun.Gun.Id = charId;
+                    clonedGun.Gun.Costume = costumeId;
+                    clonedGun.Gun.WeaponId = 0;
+
+                    extraUnlocks.Add(clonedGun);
+                    extraUnlocks.Add(new SC_AddIndex { Type = 10, Id = charId, Ts = 0 });
+                    extraUnlocks.Add(new SC_AddIndex { Type = 13, Id = costumeId, Ts = 0 });
+                }
+
+                if (extraUnlocks.Count > 0)
+                {
+                    connection.SendAutoEncrypted<IMessage>(extraUnlocks.ToArray());
+                }
+
+                Log.Information(
+                    "Gacha pull: {Chars} | new: {New} | duplicate: {Dup}",
+                    string.Join(", ", picked),
+                    string.Join(", ", newChars),
+                    string.Join(", ", picked.Distinct().Where(id => owned.Contains(id))));
 
                 gachaAquirementResp = gachaAqu;
             }
 
+            // ── 应答修正（否则客户端收包处理会直接抛异常）──────────────────────
+            // 1) 回显客户端请求的卡池：客户端按 gachaId 查卡池配置，写死别的池子会查空
+            gachaAquirementResp.GachaId = gachaId;
+
+            // 2) 不回传整张保底表。客户端会把它逐条 Add 进自己的字典，
+            //    键已存在就抛 ArgumentException: Key already exists in map，整个结果处理中断
+            gachaAquirementResp.Guarantee.Clear();
+
+            // 3) Gacha 是卡池记录（GachaRecord），传 null 会让客户端 LogError("Null")
+            gachaAquirementResp.Gacha = new GachaRecord
+            {
+                SsrUp = false,
+                SsrTime = 0,
+                SrUp = false,
+                SrTime = 0,
+                SsrCount = 0,
+                Limit = 60,
+            };
+
             //"9B 00 00 61 0C"
-            connection.SendAutoEncrypted<IMessage>(
+            List<IMessage> batch =
+            [
                     playerStatusCounterSync,
                     addIndex,
                     playerStatusCounterSync2,
@@ -1346,7 +1655,21 @@ namespace NTRSimulator.GameServer.Handlers
                     outfitCollectionScoreUpdate,
                     addIndex16,
                     outfitCollectionScoreUpdate2,
-                    commonQuestCountUpdate2);
+                    commonQuestCountUpdate2,
+            ];
+
+            if (!unlockPulledCharacter)
+            {
+                // 抽到的角色已拥有：撤掉「新角色解锁」那组包，
+                // 客户端据此认定为重复，跳过获得动画、也不会新建一个独立实例
+                batch.RemoveAll(message =>
+                    ReferenceEquals(message, newGun)
+                    || ReferenceEquals(message, addIndex5)
+                    || ReferenceEquals(message, addIndex6)
+                    || ReferenceEquals(message, gunWeaponBelong));
+            }
+
+            connection.SendAutoEncrypted<IMessage>(batch.ToArray());
         }
 
     }

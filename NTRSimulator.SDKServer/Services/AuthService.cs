@@ -57,7 +57,9 @@ namespace NTRSimulator.SDKServer.Services
 
             accountService.UpdateLastLogin(account, DateTime.UtcNow);
 
-            return BuildLoginDto(account, accessToken);
+            // Echo back the normalized token (GetSession strips a possible "Bearer "
+            // prefix) so the client does not store the header form verbatim.
+            return BuildLoginDto(account, session.AccessToken);
         }
 
         public AccountInfoDto? GetAccountInfo(string accessToken)
@@ -86,9 +88,9 @@ namespace NTRSimulator.SDKServer.Services
                     Age = 18,
                     IdCards = string.Empty,
                     IdName = string.Empty,
-                    CssToken = accessToken,
+                    CssToken = session.AccessToken,
                     IsNeedSetPasswd = false,
-                    UcAccountToken = accessToken,
+                    UcAccountToken = session.AccessToken,
                 },
             };
         }

@@ -1,9 +1,22 @@
+using Google.Protobuf;
 using NTRSimulator.Common.Networking;
 using NTRSimulator.Common.Proto;
+using NTRSimulator.Common.Table;
+using NTRSimulator.Database.Core;
+using NTRSimulator.Database.Entities;
+using NTRSimulator.Database.Services;
+using Serilog;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 
 namespace NTRSimulator.GameServer.Handlers
 {
-    public sealed class StoreHandler : StoreHandlerBase
+    public sealed class StoreHandler(
+        IAccountService accountService,
+        ITableService tableService,
+        NTRSimulatorDbContext db) : StoreHandlerBase
     {
         public override void HandleStore(CS_Store request, Connection connection)
         {
@@ -317,6 +330,115 @@ namespace NTRSimulator.GameServer.Handlers
                     GMCGHLPFHND = 0u,
                     JGKJGOBNBGD = { },
                 });
+        }
+
+        public override void HandleStoreBuy(CS_StoreBuy request, Connection connection)
+        {
+            connection.SendAutoEncrypted(Buy(connection, request.GoodsId, request.PriceType));
+        }
+
+        public override void HandleStoreBatchBuy(CS_StoreBatchBuy request, Connection connection)
+        {
+            SC_StoreBatchBuy response = new();
+
+            foreach (CS_StoreBuy item in request.HDNGMDLJHGJ)
+            {
+                response.HDNGMDLJHGJ.Add(Buy(connection, item.GoodsId, item.PriceType));
+            }
+
+            connection.SendAutoEncrypted(response);
+        }
+
+        // 商品定义在客户端本地的 StoreGoodData 里，服务端只需要按 Reward 字段发货。
+        // Reward 形如 "10:60;"，即 "物品Id:数量"，可重复多段。
+        private SC_StoreBuy Buy(Connection connection, uint goodsId, uint priceType)
+        {
+            SC_StoreBuy response = new()
+            {
+                GoodsId = goodsId,
+                PriceType = priceType,
+                Code = MANKAOBLPBJ.Types.Code.Normal,
+            };
+
+            if (connection.Account is null) return response;
+
+            AccountEntity? account = accountService.GetByUid(connection.Account.Uid);
+            if (account is null) return response;
+
+            StoreGoodData? good = tableService.GetTable<StoreGoodData>()
+                .FirstOrDefault(g => g.Id == goodsId);
+
+            if (good is null)
+            {
+                Log.Warning("StoreBuy: unknown goods {GoodsId} (account {Uid})", goodsId, account.Uid);
+                return response;
+            }
+
+            List<(uint ItemId, int Count)> rewards = ParseReward(good.Reward);
+            if (rewards.Count == 0)
+            {
+                Log.Warning("StoreBuy: goods {GoodsId} has no parsable reward ('{Reward}')", goodsId, good.Reward);
+                return response;
+            }
+
+            List<IMessage> updates = new();
+
+            foreach ((uint itemId, int count) in rewards)
+            {
+                ItemEntity? item = account.Items.FirstOrDefault(i => i.ItemId == itemId);
+
+                if (item is null)
+                {
+                    int itemType = tableService.GetTable<ItemData>()
+                        .FirstOrDefault(d => d.Id == itemId)?.Type ?? 0;
+
+                    item = new ItemEntity
+                    {
+                        ItemId = itemId,
+                        Type = itemType,
+                        Count = 0,
+                    };
+
+                    account.Items.Add(item);
+                }
+
+                item.Count += count;
+                updates.Add(new SC_UpdateItem { ItemId = itemId, ItemNum = item.Count });
+            }
+
+            db.SaveChanges();
+
+            Log.Information("StoreBuy: goods {GoodsId} -> {Count} item stacks granted (account {Uid})",
+                goodsId, rewards.Count, account.Uid);
+
+            if (updates.Count > 0)
+            {
+                connection.SendAutoEncrypted<IMessage>(updates.ToArray());
+            }
+
+            return response;
+        }
+
+        private static List<(uint ItemId, int Count)> ParseReward(string reward)
+        {
+            List<(uint, int)> result = new();
+
+            if (string.IsNullOrWhiteSpace(reward)) return result;
+
+            foreach (string part in reward.Split(';', StringSplitOptions.RemoveEmptyEntries))
+            {
+                string[] pair = part.Split(':');
+                if (pair.Length < 2) continue;
+
+                if (!uint.TryParse(pair[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out uint itemId)) continue;
+                if (!int.TryParse(pair[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int count)) continue;
+
+                if (itemId == 0 || count == 0) continue;
+
+                result.Add((itemId, count));
+            }
+
+            return result;
         }
     }
 }

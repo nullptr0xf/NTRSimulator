@@ -1,17 +1,24 @@
 using NTRSimulator.Common.Networking;
 using NTRSimulator.Common.Proto;
 using NTRSimulator.Common.Protocol;
+using NTRSimulator.Common.Table;
 using NTRSimulator.Database.Entities;
 using NTRSimulator.Database.Repositories;
+using NTRSimulator.Database.Services;
 using NTRSimulator.GameServer.Extensions;
 using NTRSimulator.GameServer.Services;
+using Serilog;
+using System;
+using System.Linq;
 using static NTRSimulator.Common.Proto.DarkZoneBuff.Types;
 
 namespace NTRSimulator.GameServer.Handlers
 {
     public sealed class GunWeaponHandler(
         IInventoryService inventoryService,
-        IWeaponRepository weaponRepository) : GunWeaponHandlerBase
+        IWeaponRepository weaponRepository,
+        IAccountService accountService,
+        ITableService tableService) : GunWeaponHandlerBase
     {
         public override void HandleGunWeapons(CS_GunWeapons request, Connection connection)
         {
@@ -191,5 +198,49 @@ namespace NTRSimulator.GameServer.Handlers
                 new SC_GunWeaponBelong { Id = weapon.Id, GunId = weapon.GunId });
         }
 
+        // 武器等级：CS 用的是武器实例 Id，按 GunWeaponExpData 的 WeaponLevelMax 校验上限。
+        public override void HandleGunWeaponLvUp(CS_GunWeaponLvUp request, Connection connection)
+        {
+            if (connection.Account is null) return;
+
+            AccountEntity? account = accountService.GetByUid(connection.Account.Uid);
+            if (account is null) return;
+
+            WeaponEntity? weapon = account.Weapons.FirstOrDefault(w => w.Id == request.Id);
+            if (weapon is null)
+            {
+                Log.Warning("GunWeaponLvUp: account {Uid} does not own weapon {WeaponId}", account.Uid, request.Id);
+                return;
+            }
+
+            uint maxLevel = MaxWeaponLevel();
+            uint targetLevel = Math.Clamp(request.Level, 1u, maxLevel);
+
+            weapon.Level = (int)targetLevel;
+            weapon.CurExp = 0;
+            weaponRepository.SaveChanges();
+
+            Log.Information("GunWeaponLvUp: weapon {WeaponId} (stc {StcId}) -> Lv{Level} (account {Uid}, requested {Requested})",
+                weapon.Id, weapon.WeaponId, targetLevel, account.Uid, request.Level);
+
+            connection.SendAutoEncrypted(new SC_GunWeaponUp
+            {
+                Id = weapon.Id,
+                Level = targetLevel,
+                Exp = 0,
+                IsOverflow = false,
+            });
+        }
+
+        private uint MaxWeaponLevel()
+        {
+            uint max = 0;
+            foreach (GunWeaponExpData row in tableService.GetTable<GunWeaponExpData>())
+            {
+                if (row.WeaponLevelMax > max) max = row.WeaponLevelMax;
+            }
+
+            return max == 0 ? 60u : max;
+        }
     }
 }

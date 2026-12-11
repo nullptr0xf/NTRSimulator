@@ -24,7 +24,8 @@ namespace NTRSimulator.Common.Hosting
 
         public Task StartAsync(CancellationToken cancellationToken)
         {
-            _listener = new TcpListener(IPAddress.Any, _port);
+            // Local-only test setup: bind to loopback so the port is never exposed publicly.
+            _listener = new TcpListener(IPAddress.Loopback, _port);
             _listener.Start();
             _logger.LogInformation("GameServer listening on port {Port}", _port);
 

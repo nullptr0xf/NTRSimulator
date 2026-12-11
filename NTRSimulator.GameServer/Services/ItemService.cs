@@ -10,26 +10,34 @@ namespace NTRSimulator.GameServer.Services
         IAccountService accountService,
         ITableService tableService) : IItemService
     {
-        private const int DefaultItemCount = 999;
+        // 升级材料/经验道具一次只点得动一级，本质是堆叠数量不够（999 撑不到 60 级）。
+        // 直接把堆叠拉到 9999，并允许 /inventory addall item 重复执行时把已有物品也补满。
+        private const int DefaultItemCount = 9999;
 
         public void AddAllItems(uint accountUid)
         {
             var account = accountService.GetByUid(accountUid)
                 ?? throw new InvalidOperationException($"Account with uid '{accountUid}' was not found.");
             List<ItemData> itemData = tableService.GetTable<ItemData>();
-            var existingItemIds = new HashSet<uint>(account.Items.Select(i => i.ItemId));
+            var existing = account.Items.ToDictionary(i => i.ItemId, i => i);
 
-            var newItems = itemData
-                .Where(d => d.Id != 0 && !existingItemIds.Contains(d.Id))
-                .Select(d => new ItemEntity
+            foreach (ItemData data in itemData.Where(d => d.Id != 0))
+            {
+                if (existing.TryGetValue(data.Id, out ItemEntity? item))
                 {
-                    ItemId = d.Id,
-                    Type = d.Type,
-                    Count = DefaultItemCount,
-                })
-                .ToList();
+                    if (item.Count < DefaultItemCount)
+                        item.Count = DefaultItemCount;
+                    continue;
+                }
 
-            account.AddItems(newItems);
+                account.Items.Add(new ItemEntity
+                {
+                    ItemId = data.Id,
+                    Type = data.Type,
+                    Count = DefaultItemCount,
+                });
+            }
+
             itemRepository.SaveChanges();
         }
 
