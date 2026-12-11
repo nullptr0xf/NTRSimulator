@@ -132,6 +132,17 @@ public sealed class LoveHandler(ITableService tables, NTRSimulatorDbContext db) 
         connection.Send<IMessage>(replies.ToArray());
     }
 
+    // 誓约：客户端在好感满级后会主动发这条（ISSUE-0004 证据里 1074 发过 1 次），
+    // 之前没有 override，包被 Dispatcher 当未实现丢掉。这里只回显，不落库。
+    public override void HandleLoveVow(CS_LoveVow request, Connection connection)
+    {
+        connection.Send(new SC_LoveVow
+        {
+            GunId = request.GunId,
+            PCPEAMOJPCF = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+        });
+    }
+
     private static void RetryRequired(Connection connection)
     {
         Log.Warning("LoveSendGift was rolled back due to a concurrent write; client may retry");

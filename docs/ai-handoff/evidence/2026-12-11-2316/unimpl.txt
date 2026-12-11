@@ -1,0 +1,6 @@
+# RPC called by the client but NOT implemented on the server
+
+# msg / times called / first payload
+
+MsgCsLoveVow  x1  (raw 21806)
+  first: LoveHandler.HandleLoveVow :: { \u0022gunId\u0022: 1074 }

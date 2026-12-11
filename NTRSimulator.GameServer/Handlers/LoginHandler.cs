@@ -87,7 +87,9 @@ namespace NTRSimulator.GameServer.Handlers
                     GunNum = 55,
                     MonthCard = { },
                     NewMedal = { 22081, 22082, 22083, 22084 },
-                    AchievementNum = { 73, 95, 120, 108, 78 },
+                    // 诊断实验（ISSUE-0004）：休息室动作/编队位锁定。若客户端用「已完成数」
+                    // 反推成就组等级，只有 AchievementLevel 被改高是不够的，这里一并拉满。
+                    AchievementNum = { 99999, 99999, 99999, 99999, 99999 },
                     Status = new User.Types.LoginStatus
                     {
                         Online = false,
@@ -903,6 +905,10 @@ namespace NTRSimulator.GameServer.Handlers
 
 
             connection.Send(scRecordStatisticUpdate);
+
+            // 诊断实验（ISSUE-0004）：登录快照里的 AchievementLevel 客户端可能只当缓存,
+            // 真正生效的是这条增量推送。四组各 50 级。
+            connection.Send(new SC_ModAchievementLvs { Lvs = 0x32323232u });
 
             //01 00 00 6A 09 
             connection.SendAutoEncrypted<IMessage>(
