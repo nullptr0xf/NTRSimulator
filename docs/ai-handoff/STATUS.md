@@ -1,17 +1,17 @@
 # 状态看板 / STATUS
 
 > 每次交接都要更新这张表。编码员 push 前改一次，采集员验证后再改一次。
-> 最后更新：2026-12-11 19:55 · 采集员
+> 最后更新：2026-12-11 23:58 · 采集员（复测休息室仍锁；定位到计数器链路；新增 ISSUE-0005 指挥官等级/体力；两条实验已回退）
 
 ## 基线
 
 | 项 | 值 |
 |---|---|
-| 分支 | `main` |
-| 最近提交 | 见 `git log -1`（本轮：RPC 缺口工具 + ISSUE-0003 + 采集器修复） |
-| 构建状态 | `dotnet build -c Release` 0 error |
-| 运行验证 | 服务端在线，用户已重登过；等 1074/1017 对照实验 |
-| 证据基线 | `evidence/2026-12-11-1952/` |
+| 分支 | `ai/issue-0003-love-gift`（基于 `main` 的 `fa0cb15`） |
+| 最近提交 | 见 `git log -1`（本轮：`User.Exp=41712` + `ResourceEx[0]=240`，并回退两条成就实验） |
+| 构建状态 | 本机 `dotnet build NTRSimulator.sln -c Release` 已通过（0 error / 78 warning） |
+| 运行验证 | 23:58 已部署新 DLL 并重启（443/7001 正常）；**等客户端重连后验证指挥官等级 60 / 体力 240 / 休息室动作** |
+| 证据基线 | `evidence/2026-12-11-2355/` |
 
 ## 可用（已实测通过）
 
@@ -33,14 +33,13 @@
   （2026-12-11 修：`requests.txt` 之前一直生成失败 —— 截断后的 rpc.txt 不是合法 JSON，
   `ConvertFrom-Json` 抛「无法识别的转义序列」。已改成正则抽字段。）
 - `scripts/rpc-gap.py`：把「proto 里有、服务端没实现」的 RPC 全量列出来，
-  产出 `docs/ai-handoff/RPC-GAP.md`。**当前 960 个 CS_* 中实现 188 / 缺 772**。
+  产出 `docs/ai-handoff/RPC-GAP.md`。**基线报告为 960 个 CS_* 中实现 188 / 缺 772**。
   这是判断「某功能是不是整块没做」最快的办法。
 - `scripts/applog2rpc.py`：没有 `rpc-trace.jsonl` 时，从旧 `applog.txt` 反向重建同样的行。
 - `scripts/pbdump.py`：不启服务端直接读 `Resources/Tables/*.bytes`（行数已与官方对齐）。
 
 ## 不可用（已知缺口）
-- **好感度整条链路**：`CS_LoveSendGift` 等 23 个 RPC 全未实现，`LoveLevel` 恒为 1，
-  `SC_DormInfo` 还是硬编码假数据 → 送礼无反应、休息室动作不解锁（ISSUE-0003）
+- **好感度的后续功能**：本分支新增普通送礼实现；专属加成、剧情礼物、奖励等其余链路未做，`SC_DormInfo` 仍是硬编码。普通送礼的客户端及数据库联调待验证（ISSUE-0003）。
 - 战斗：`StageStart` / `StageResult` / `StageSweep` 等 8 个接口全空 → 进关卡没反应
 - 剧情：`AvgHandler` 只回空 CharacterAvgs，`PrefaceHandler` 回死值 → 剧情无法推进
 - 卡池列表 `GachaList`：配置表 312 个池，未实现 → 界面只剩默认 3 个
@@ -53,7 +52,8 @@
 | 项 | 怎么看 |
 |---|---|
 | 螺旋 auth_level 对照 | 重登后对比 **1074**（AuthLevel=1）与 **1017**（AuthLevel=0）两个角色的螺旋页文案是否不同 |
-| 好感度送礼 | 送 1 个礼物，看 `rpc.txt` 有没有 `MsgCsLoveSendGift`，`LoveExp` 是否从 0 变正 |
+| 好感度送礼 | 按 ISSUE-0003 的 Resolution 验证扣库存、升阶回包、重登保留及满级拒绝 |
+| 休息室动作解锁 | 重登后 OTs-14（1074）不再提示「升级至20解锁」，检查/熟睡/阅读可点；看登录包 `achievementLevel` 是否为 842150450（`0x32323232`） |
 | 邮件正文 + 附件领取 | 打开任意邮件，正文不应为空；有附件的点领取应进背包 |
 
 ## 打开的 issue
@@ -62,7 +62,9 @@
 |---|---|---|---|
 | ISSUE-0001 | 心智螺旋页面锁定在「人形升至1级」 | open | 用户先做 auth_level 对照 → 编码员 |
 | ISSUE-0002 | 邮件正文空白 / 附件无法领取 | done（范例） | — |
-| ISSUE-0003 | 好感度链路整条未实现（送礼/升级/动作解锁） | open | 编码员（规格已写全，可直接开工） |
+| ISSUE-0003 | 普通送礼和经验写库；其他好感度功能未做 | in-progress | Windows 采集员验收，不直接合并 |
+| ISSUE-0004 | 休息室动作锁定「XX升级至20/40解锁」（等级/好感/突破/权限/成就组等级均已排除；**已定位：成就进度走 `SC_PlayerCounterSync`，我们从没推过 410741/410742**） | open | 编码员（按计数器全量生成） |
+| ISSUE-0005 | 主界面「指挥官等级 0」+ 体力 0/240（`User.Exp` 缺失、`ResourceEx[0]=0`） | fix-applied-pending-verify | 采集员验证 |
 
 ## 下一批候选（用户未定优先级）
 

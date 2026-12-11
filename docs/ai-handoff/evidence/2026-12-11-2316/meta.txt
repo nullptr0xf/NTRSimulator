@@ -1,0 +1,13 @@
+collected : 2026-12-11 23:16:22 +08:00
+tag       : dorm-action-lock
+host      : IKUN-PC / Windows_NT
+git       : ai/issue-0003-love-gift @ 8f3909b (clean)
+last      : 8f3909b 2026-12-11 docs(handoff): sync status board with verified release build
+dll       : NTRSimulator.GameServer.dll  2026-12-11 20:29  328 KB
+dll       : NTRSimulator.Common.dll  2026-12-11 20:29  158 KB
+dll       : NTRSimulator.SDKServer.dll  2026-12-11 19:36  68 KB
+listening :
+  TCP    127.0.0.1:443          0.0.0.0:0              LISTENING       33244
+  TCP    127.0.0.1:7001         0.0.0.0:0              LISTENING       33244
+  TCP    127.0.0.1:55432        0.0.0.0:0              LISTENING       35664
+postgres  : 127.0.0.1:55432 - accepting connections
