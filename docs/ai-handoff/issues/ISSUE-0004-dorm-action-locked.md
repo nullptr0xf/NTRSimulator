@@ -90,6 +90,20 @@ AchievementDetailData       410741 → (class=1, num=20)
 仍然是锁的，且文案从「升级至40」变成了「**升级至20**」——
 说明两个 20 级动作和那个 40 级动作**一起**没开，是同一个开关控制的，不是分别判定。
 
+## 2026-12-12 00:15 复测：两条路都排除了
+
+| 改动 | 结果 |
+|---|---|
+| 计数器追加 `410741=60 / 410742=60`（共 172 条，结构见 evidence/2026-12-12-0015） | **仍锁** |
+| `SC_GetDormFormationInfo.AHFNBKINDGB` 填 378 条（槽位全 true） | **仍锁，且进休息室客户端卡死**（服务端 0 异常，`SC_Sync` 正常回）→ 已回退 |
+
+配置侧确认：410741 = 成就「个人剧情解锁」（group=1, num=20/40），锁的文案就是它的 desc。
+`SC_CountSection` 的 Achievement 段目前把所有动作基址（`GunData.POBHEFFJGOP[0]`，如 1107400）填 `false`。
+
+**结论：** 计数器送达≠解锁；编队 map 不是开关（且整表填 true 会卡客户端，别再试）。
+下一步只试「在 `SC_PlayerCounterSync` 之后、同一次登录内，把 Achievement 段对应动作基址置 `true`」这一条，
+其余（`AchievementNum/AchievementLevel`、编队 map）已判定无效或有害。
+
 ## 本轮的关键突破：成就进度走「计数器」，而我们从来没推过
 
 客户端在登录时发的请求是**空的**：
