@@ -1,13 +1,13 @@
 ---
 id: ISSUE-0006
 title: 战勋记录页全 0，且退出该页后主界面点不动（CS_StageRecord type=61 漏回包）
-status: in-progress
+status: needs-evidence
 severity: blocker
 area: battle
 created: 2026-12-12
 updated: 2026-12-12
 evidence: evidence/2026-12-12-0036
-branch: ai/issue-0004-dorm-counters   # 采集员已把「兜底回包」直接修在线上验证版本里
+branch: ai/issue-0006-stage-record   # 继承 Windows 已部署的兜底修复
 ---
 
 ## 现象
@@ -56,13 +56,12 @@ branch: ai/issue-0004-dorm-counters   # 采集员已把「兜底回包」直接�
 
 - `NTRSimulator.GameServer/Handlers/StageHandler.cs`（9529 行）：`HandleStageRecord`，巨型 `switch`，
   各 case 内是硬编码样本记录（如 type 11 有 10104~10108、type 14 有几千字节）。
-- `CS_StageRecord` 只有 `type` 一个字段；`SC_StageRecord` = `{ Record, Records: map<uint32, StageRecord> }`。
+- `CS_StageRecord` 协议含 `stage_id`（字段 1）和 `type`（字段 2）；本次被记录的请求只传了 `type`；`SC_StageRecord` = `{ Record, Records: map<uint32, StageRecord> }`。
 - `StageRecord` 字段：`StageId / FirstPassTime / CompleteChallenges / HKEGGELDDEP / MCDNPPCAFOK / NOAHEPNBHPG / BEGDAIAHIBG / CKEMELBKBNE`（后几个未逆向）。
 - **分组的表已经找到（采集员实测）**：`AchievementChallengeTagData.bytes` 恰好 **7 行**，与界面 7 个分组一一对应
   （图标名 `Icon_Achievement_Challenge01..07`）；而 `AchievementChallengeData.bytes` 有 **1381 行**，
   界面 7 个分母之和 26+161+509+56+340+18+266 = **1376**，差 5 行（疑似已下线的一个 tag，需编码员确认）。
-  结论：战勋分组的 `type` 大概率就是 `AchievementChallengeTagData` 的 tag id，
-  `SC_StageRecord.Records` 的键应来自 `AchievementChallengeData` 里该 tag 下的行 id。
+  这只说明战勋页面可能使用这些表，不能推出请求 `type` 等于 tag id，也不能推出回包的关卡键等于战勋条目 id。
 - 已试但**不成立**的对应关系：`AchievementDetailData`（1958 行）按 f2 分组是 1367/345/189/71…，
   与界面分母不符；`AchievementTagData` 只有 5 行（战斗/其他/强化/玩家/武器），不是界面那 7 个分组。
 - 玩家已有数据来源：`Guns`（角色）、`Items`、以及我方尚未建表的 `stage_record`（首通记录没有落库）。
@@ -71,8 +70,8 @@ branch: ai/issue-0004-dorm-counters   # 采集员已把「兜底回包」直接�
 
 - [ ] 打开战勋记录 → 切换分组 → 返回主页，主界面可正常点击（不卡死）
 - [ ] 日志中不存在「收到 `MsgCs*` 却无任何 `MsgSc*` 回包」的 case
-- [ ] 日志不再出现 `[StageRecord] unhandled type=N`
-- [ ] 至少「集大成者」分组进度不再是 0/26（真实数据推导或明确的初始态）
+- [ ] 未知 type 可保留诊断警告，但每个请求都有回包；已确认并支持的 type 不走未知分支
+- [ ] 空存档允许 0/N；带一条可核实的已完成记录的本地测试存档，应只增加对应分组，重登后保持，不影响其他档
 
 ## 采集员已经做的临时修复
 
@@ -120,9 +119,21 @@ default:
 > 验收：`dotnet build NTRSimulator.sln -c Release` 0 error；push `ai/issue-0006-stage-record`；
 > 回填本 issue 的 `## Resolution` 与 `STATUS.md`；不要合并 main，不提交 `tcp/`、`bin/`、`obj/` 与原始日志。
 
-## Resolution
+## Resolution（云端复核，2026-12-12）
 
-- 根因：
-- 改动文件：
-- 我能证明的：
-- 需要实测验证的：
+- **已确认的故障**：`type=61` 无回包，会挡住 UI。保留 Windows 在 `d8cbcbf` 加的 default 回包；不把「能退出」当成「进度已修」。
+- **已确认的数据缺口**：数据库没有玩家关卡首通实体，也没有可把关卡首通落库的 `StageStart/StageResult` 实现。`StageHandler` 读的是硬编码样本；另外 `PlayerCounterHandler` 发出的 `SC_CountSection.AchievementChallenge` 段为空，和之前试过改成 true 的 **Achievement** 段不是同一个。两处是数据源候选，还不能判定哪个驱动战勋页。
+- **本轮改动**：加 `scripts/stage-record-evidence.py` 和 3 个合成表测试，未变更运行时代码或数据库。工具按 `TableService` 的索引长度跳过头部，统计 `AchievementChallengeData.tag_id`（字段 3）、`is_show`（字段 10）、可选的 `AchievementChallengeByTagIdData`，及与 `StageData` 和现有样本按 type 的 ID 交集。不根据交集自动生成映射。
+- **其他候选漏回包**：`ActivityHandler.HandlePlanActivity`、`CyclePlanHandler.HandleCyclePlan`、`DarkZoneHandler.HandleDarkZoneGetWeeklyInfo`、`SimCafeHandler.HandleGetSimCafeWarmUpInfo`、`RougeGameHandler.HandleRougeGameInfo`、`RougeHandler.HandleGetRougeInfo / HandleGetRougeMapInfo` 的 switch 没有 default。另需逐个验证未知值是否真的落空；本轮不改。
+- **验证**：合成表 3 项通过（跳过索引、交集/分组、packed 索引及坏文件）。云端 Linux 的全量 Release 编译被既有 `Raphael.Tcp.Tools 2.0.1` 仅支持 Windows x64 的生成器挡住；本轮没有改 C#。未读取 Windows 上的真实表，也未验收客户端。
+
+### Windows 下一轮：不需重新部署
+
+1. 对当前服务正在使用的 `Resources/Tables` 执行：
+   ```powershell
+   python -B scripts/stage-record-evidence.py --tables "<运行目录>/Resources/Tables"
+   ```
+   把**聚合 JSON** 放进交接目录，附表版本。不提交表文件、账号、完整包体或原始日志。
+2. 先只打开战勋页，等初始请求结束；再按顺序逐个点 7 个分组。在本机记录「动作 → 新增请求 type / 是否带 stage_id / 有回包 / 记录条数」，另记 `SC_CountSection` 里的 AchievementChallenge 条数。区分打开页的批量请求和点击后新增请求；若切换没有新请求，也记下来。再点返回，确认可操作。
+3. 如果已有**本地**可核实的非零成就或首通样本，提供该条记录对应的分组、ID、完成时间字段是否存在（无需原值）及 UI 变化；没有就标「无样本」，不手填通关或奖励。
+4. 等确认数据源和键，再做持久化与读回包。如对应的是关卡首通，最小存档以「账号 + 关卡」隔离，首通时间由真正完成流程写入，重登读回；如对应的是 AchievementChallenge，则按已验证的条件与进度、领取态分别建模，不能套用关卡首通。当前没有证据表明补齐战勋就会自动解锁休息室。
