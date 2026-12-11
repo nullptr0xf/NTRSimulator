@@ -1,13 +1,13 @@
 ---
 id: ISSUE-0004
 title: 休息室动作（赏味/检查/熟睡/阅读）一直锁定，「XX升级至20/40解锁」，角色实际 60 级
-status: open
+status: in-progress
 severity: major
 area: dorm / achievement
 created: 2026-12-11
 updated: 2026-12-11 23:58
 evidence: evidence/2026-12-11-2355（最新，含首次定位到计数器链路）
-branch: ai/issue-0003-love-gift（实验提交，已回退）
+branch: ai/issue-0004-dorm-counters
 ---
 
 ## 现象
@@ -158,3 +158,17 @@ PlayerCounter {
 - 1074 休息室面板：2 个「20 级解锁」动作 + 1 个「40 级解锁」动作可点，无锁定文案
 - 换任意角色（例：1017 凛锋）同样成立
 - 新抽到的 1 级角色仍然显示锁定（说明判定没被写死成"全解锁"）
+
+## Resolution（编码员交接，待 Windows 验收）
+
+- 基于 WorkBuddy 已验证的测试分支 `1b2d605`，保留其指挥官经验与体力修复。仅在 `CS_PlayerCounterSync` 的原快照末尾补休息室动作相关的成就计数器；没有改登录、奖励、专属成就、誓约、存档表或协议定义。
+- 数据来自当前服务器运行时表：`DormFormationData.unlock_type`（字段 14，不是字段 16 的服装 ID）关联 `AchievementDetailData.id`。仓库固定协议把该表字段 2/7 命名为 `Group` / `ConditionNum`；仅处理休息室引用到的 group=1、门槛 20/40/60 项，进度暂按当前账号已拥有角色的实际等级。相同成就只推一次，保留已有计数器；歧义映射跳过，缺表时继续发旧快照。不发全局完成态。
+- 代码：`PlayerCounterHandler.cs` 与 `DormAchievementCounters.cs`。用固定版本协议的真实定义生成 C#，辅助测试 8 项通过（含 protobuf 往返、60/1 级、去重、ID 冲突与旧计数器保留）；另外编译了实际 handler，替身仅用于框架/数据库依赖，无编译错误。整仓构建在 Linux 停于只支持 Windows x64 的 `Raphael.Tcp.Tools 2.0.1` 生成器，客户端解锁未验证。
+- 仍待验证：客户端是否用这条快照及这个数值解锁动作。本轮不改空的 `SC_GetDormFormationInfo` 或休息室假数据；若新计数器收到了但还锁，先核对这条假设再改别处。
+
+### Windows 验收
+
+1. 拉 `ai/issue-0004-dorm-counters`，运行 `dotnet build NTRSimulator.sln -c Release`，再运行 `dotnet run --project scripts/tests/DormAchievementCounterCheck -c Release`。替换本地测试服务并重登，确认指挥官等级与体力未回归。
+2. 在本机日志确认第一次 `SC_PlayerCounterSync` 含 1074 的 410741/410742 watcher，各只出现一次，进度 60。打开休息室，对照检查/熟睡/阅读是否可点。
+3. 用一个 1 级角色做反例：其关联 watcher 进度为 1，三个高等级动作仍应锁定。如条件允许，再验证 20/40 档边界。若有 watcher 但动作仍锁，单独记录 UI 与回包结论，不视为通过。
+4. 只提交测试 SHA、构建结果、所需字段值和 UI 脱敏摘要，原始日志、数据库快照、账号信息留本机。验收前不合并 main。

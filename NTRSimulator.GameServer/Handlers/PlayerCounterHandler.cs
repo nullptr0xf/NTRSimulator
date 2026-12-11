@@ -1595,6 +1595,21 @@ namespace NTRSimulator.GameServer.Handlers
 
             //scPlayerCounterSync = PcapUtils.GetPacketFromPcap<SC_PlayerCounterSync>(MsgId.MsgScPlayerCounterSync, PacketType.RESPONSE);
 
+            var playerGuns = gunService.GetPlayerGuns(connection.Account.Uid);
+            var ownedLevels = playerGuns.GroupBy(gun => gun.GunId)
+                .ToDictionary(group => group.Key, group => group.Max(gun => gun.Level));
+            try
+            {
+                DormAchievementCounters.Append(scPlayerCounterSync,
+                    tableService.GetTable<DormFormationData>(),
+                    tableService.GetTable<AchievementDetailData>(), ownedLevels);
+            }
+            catch (FileNotFoundException ex)
+            {
+                // Preserve the original snapshot if optional dorm tables are unavailable.
+                Serilog.Log.Warning(ex, "Dorm achievement tables missing; sending the baseline player counters");
+            }
+
             connection.SendAutoEncrypted(scPlayerCounterSync);
 
             SC_PlayerStatusCounterSync playerStatusCounterSync = new SC_PlayerStatusCounterSync
@@ -3016,7 +3031,7 @@ namespace NTRSimulator.GameServer.Handlers
 
             countSection6.Counters[0].Type = CommonQuestCounters.Types.Type.Achievement;
 
-            foreach (GunEntity gun in gunService.GetPlayerGuns(connection.Account.Uid))
+            foreach (GunEntity gun in playerGuns)
             {
                 uint dormId = gunData.Where(g => g.Id == gun.GunId).FirstOrDefault().POBHEFFJGOP[0];
 
