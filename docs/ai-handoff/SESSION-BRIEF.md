@@ -1,7 +1,7 @@
 # SESSION-BRIEF · 新会话接手说明
 
 > 用途：对话太长时换新会话，用这份文件在 60 秒内恢复上下文。
-> 最后更新：2026-12-12 14:35（新增 ISSUE-0009 统一兜底 / 0010 活动池自选后的真实状态）
+> 最后更新：2026-12-12 15:00（ISSUE-0009 已编译部署上线，等客户端重登实测后的真实状态）
 
 ## 0. 你是谁 / 项目是什么
 
@@ -15,12 +15,14 @@
 
 | 项 | 状态 |
 |---|---|
-| NTRSimulator 进程 | **运行中**（pid 8424，13:13:08 启动，443/80/7001 监听，客户端已连 53457→7001） |
-| 便携版 PostgreSQL | **运行中**（55432 accepting connections，13:13:03 启动） |
-| 恢复方式 | 仅在端口无监听时双击 `C:\Users\IKUN_DL\AppData\Local\NTRSimulator\start.cmd`；**当前不要重复启动** |
+| NTRSimulator 进程 | **运行中**（pid 18068，14:58:22 部署 ISSUE-0009 后重启，443/80/7001 监听；客户端尚未重登） |
+| 便携版 PostgreSQL | **运行中**（pid 18968，55432 accepting connections，14:54 重新启动） |
+| 恢复方式 | 当前不要重复启动；`start.cmd` 在非交互会话会因 `timeout /t` 输入重定向与 `pg_isready` 默认用户 `IKUN_DL` 不存在而误判失败，手工启动方式见下与 `evidence/2026-12-12-1500/build-deploy.txt` |
 | 日志 | `app/rpc-trace.jsonl`（UTF-8 JSONL，优先看）；`applog.txt` 是 **UTF-16LE** 不是 GBK（此前文档写错，已纠正） |
-| 健康检查 | `dotnet build -c Release` 0 error / 77 warning；rpc-trace 5840 行 `error` 0、`unimpl` 1（历史 `MsgCsLoveVow`）；详见 `evidence/2026-12-12-1324/summary.md` |
-| 工作区 | 干净；`HEAD` = `a067efe` = `fork/ai/issue-0004-dorm-counters`；代理 7897 已开，`git fetch` 正常 |
+| 健康检查 | ISSUE-0009 分支 `dotnet build -c Release` 0 error / 77 warning + 4 项回包测试通过；线上 DLL Common `d39a5369…` / GameServer `8efeee0f…`；启动日志 0 FTL/0 error；rpc-trace 仍是部署前 6505 行 / 14:29:19；详见 `1500/` |
+| 工作区 | 干净；`HEAD` = `ai/issue-0004-dorm-counters`（`920d236`）；Git 推送已配免交互；`fork/ai/issue-0009-unified-reply` @ `c71c856` 已部署但未合并 |
+
+注意：`pg_ctl -w` 后台任务仍在（探活默认用户错误导致不返回），**不要 kill 它**，否则 PG 18968 会被连带停止。
 
 手工起服务（不用 cmd 时）环境变量必须齐全，PG 端口是 **55432 不是 5432**：
 
@@ -36,7 +38,9 @@ ASPNETCORE_ENVIRONMENT="Production"
 
 ## 2. 代码与分支
 
-- 基线分支：`ai/issue-0004-dorm-counters`（`7178e99`，含编码员的休息室计数器 `b899b0f` + 采集员的 `StageRecord` 兜底 `d8cbcbf` + 采集员取证/issue 文档）。
+- 基线分支：`ai/issue-0004-dorm-counters`（`920d236`，含编码员的休息室计数器 `b899b0f` + 采集员的 `StageRecord` 兜底 `d8cbcbf` + 采集员取证/issue 文档）。
+- 编码员 ISSUE-0009 分支：`fork/ai/issue-0009-unified-reply @ c71c856`，基于 `a067efe`，已由采集员编译部署，**未合并**；
+  改动仅 5 个运行时文件 + 1 个测试项目，见 `1500/meta.txt`。
 - 编码员新分支：`fork/ai/issue-0006-stage-record` @ `e73d955`，**只有只读取证脚本 + 合成表测试 + 文档，无 C# 改动**，
   已把 ISSUE-0006 状态改成 `needs-evidence`（不是「补数据完成」）。从 `3dbe5c9` 分叉，与基线不冲突。
 - 部署目录：`C:\Users\IKUN_DL\AppData\Local\NTRSimulator\app`（把 `bin/Release/net8.0/NTRSimulator.GameServer.dll` 拷过去再重启）。
@@ -58,7 +62,7 @@ ASPNETCORE_ENVIRONMENT="Production"
 | ISSUE-0006 | 战勋页全 0 + 退出后界面点不动 | 卡死已实测修复（13:13 的 23 条 `CS_StageRecord` 零漏包）；表审计完成（7 tag / 1381 行，tag6 的 5 条 `is_show=1` 解释 1381 vs 1376）；`needs-evidence`，缺用户带动作标注的逐组切换复现 |
 | ISSUE-0007 | 整备室皮肤设置不落库，重登回滚 | open，证据链完整；`CS_GunCostume`/`CS_GunCostumeParts` 只 echo，`SC_LobbyGetGunSetting` 硬编码默认；Kickoff 提示词在 issue 内 |
 | ISSUE-0008 | 主界面「火花之罪」活动入口点击无反应 | open，**客户端零 RPC**（不是漏回包）；`61801` / `2201`（`f3=50052`, `f4=500156`, `f11=12`）/ 文本 `12774`；14:14 对照组实测可进入第 23 期 `3601`，两次登录下发集合逐条一致；`f11` 是期数，`type=5` 只下发当前期；`1419/` + Kickoff 在 issue 内 |
-| ISSUE-0009 | 点击后 UI 卡死（漏回包）需统一兜底 | **优先**，14:23 点活动层角色列表 → `CS_LobbyFinishEvent` 未实现无回包 → 按钮全锁但页面能转；全轨迹 10 种 108 次 in 无 out，`PacketDispatcher.cs` 是统一落点；`evidence/2026-12-12-1429/` + Kickoff 在 issue 内 |
+| ISSUE-0009 | 点击后 UI 卡死（漏回包）需统一兜底 | **已部署待实测**：`PacketDispatcher` 显式注册机制 + 唯一映射 `CS_LobbyFinishEvent→SC_LobbyFinishEvent`（回原 EventId）+ `ActivityHandler` default；不是全覆盖，勿以历史总数归零验收；0 error/77 warning + 4 项测试 + 两 DLL 替换 + 14:58:22 上线；`1500/` |
 | ISSUE-0010 | 全量活动池 + 主页自选 | open，`activity.json` 的 `ids` 已支持 602 个活动任意选（热生效），缺 `type=5` 硬编码改配置；清单在 `1429/activity-catalog-full.csv`（602 行带中文名）与 `activity-entrance-list.csv`（52 行推荐位）；依赖 0009，Kickoff 在 issue 内 |
 
 ## 4. 已经踩过、不要重复的坑
@@ -95,8 +99,9 @@ ASPNETCORE_ENVIRONMENT="Production"
 1. 环境已在线，无需再起服务；基线 Release 编译已验 0 error。
 2. 让用户按 ISSUE-0006 补「逐组切换战勋页」的动作标注复现（先只打开页，再依次点 7 组，报点了哪组/时间），
    采集员据此建立「分组 → type」映射；这是 ISSUE-0006 从 `needs-evidence` 继续推进的唯一卡点。
-3. **优先把 ISSUE-0009 交给编码员**（统一兜底，能一次解决这类「点了没反应、按钮全锁」复发问题）；
-   0010 排在 0009 之后，0007 / 0008 可一并派发。都基于 `ai/issue-0004-dorm-counters`，别从 main 切。
+3. **ISSUE-0009 已编码并部署，卡在用户重登实测**：点活动层角色列表 → 报能否继续点其它按钮 + 时间；
+   采集员比对同 `(conn,seq)` 的 `CS/SC_LobbyFinishEvent`（EventId 相同、仅一次回复），再进一个原本可用的活动确认无回退。
+   0010 可排在 0009 验收之后，0007 / 0008 可一并派发；都基于 `ai/issue-0004-dorm-counters`，别从 main 切。
 4. ISSUE-0008 对照组已部分完成（14:14「能进入」+ `themeId=3601` 轨迹）；剩余「循迹追演」单独验证，
    以及让用户决定是否把往期第 12 期（2201 / 50052 / 500156 / 61801）加进开放集合。
 5. ISSUE-0007 / 0008 的 Kickoff 提示词都已写入各自 issue，可交给编码员（都基于 `ai/issue-0004-dorm-counters`，

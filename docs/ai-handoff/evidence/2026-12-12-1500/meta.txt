@@ -1,0 +1,33 @@
+# ISSUE-0009 部署验收元信息
+
+- 时间：2026-12-12 14:47 ~ 15:00（GMT+8）
+- 角色：采集员（审查 diff / 编译 / 部署 / 采证），未改任何运行时代码
+- 编码员分支：`fork/ai/issue-0009-unified-reply @ c71c856`
+  - `a6fb7c8 fix(issue-0009): acknowledge the matching lobby event`
+  - `c71c856 docs(issue-0009): specify both DLLs in Windows handoff`
+  - merge-base 与采集分支：`a067efe`；编码员声明「与采集分支 920d236 的运行源码一致」
+- 采集分支：`ai/issue-0004-dorm-counters @ 920d236`（本轮文档仍写在此分支）
+- 部署目录：`C:\Users\IKUN_DL\AppData\Local\NTRSimulator\app`
+- 服务端进程：NTRSimulator.exe pid 18068，启动 14:58:22
+- PostgreSQL：postgres.exe pid 18968，55432 accepting connections
+- 端口：127.0.0.1:443 / :80 / :7001 / :55432 全部 LISTENING
+
+## 变更文件（9 个，+207 / -27）
+
+| 文件 | 作用 |
+|---|---|
+| `NTRSimulator.Common/Packets/PacketFallbackReply.cs` | 新增 record：RequestId / ResponseId / CreateResponse factory |
+| `NTRSimulator.Common/Packets/PacketDispatcher.cs` | 注入 `IEnumerable<PacketFallbackReply>`；合并两个 NotImplemented catch；仅在「生成抽象基类 stub」时 `TrySendFallback`；校验 declaredResponseId 与 MsgIdResolver 后发送 |
+| `NTRSimulator.Common/Networking/Connection.cs` | 新增 `SendFallbackReply(seq, msg)`，抽出 `SendAutoEncrypted`，使回包沿用请求序号 |
+| `NTRSimulator.GameServer/GameServerExtensions.cs` | 注册唯一兜底：`MsgCsLobbyFinishEvent → MsgScLobbyFinishEvent`，回原 EventId |
+| `NTRSimulator.GameServer/Handlers/ActivityHandler.cs` | `switch(request.Type)` 加 default：`SC_PlanActivity { Type = request.Type }`（空集合） |
+| `scripts/tests/ActivityReplyCheck/*` | 新增隔离测试项目（本机回环端口，不连库/不外网） |
+| `docs/ai-handoff/issues/ISSUE-0009-*.md`、`STATUS.md` | 编码员版交接文档（基于旧基线，与采集分支同名 issue 内容不同，未合并） |
+
+## 覆盖范围（重要，别误写成「全覆盖」）
+
+- 兜底是**显式注册制**：当前只注册 `CS_LobbyFinishEvent` 一条。
+- 触发条件严格：已解析、已注册、且 handler 方法声明类型是生成抽象基类（IsAbstract、与请求类型同程序集）并抛 `NotImplementedException`。
+- 已实现的 override、其它异常、未知包、未注册消息保持原行为；不按 msg id 相邻关系猜配对。
+- 因此 ISSUE-0009 的标题「统一兜底」应理解为**统一框架 + 精确注册**，不是「所有 `CS_*` 必有回包」。
+- 编码员指出：旧统计标题的 10 类 / 108 次与逐项合计 11 类 / 118 次矛盾，且包含此前已修请求；**不要以历史总数归零作为验收标准**。

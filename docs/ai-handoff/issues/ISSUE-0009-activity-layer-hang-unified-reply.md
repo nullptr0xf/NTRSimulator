@@ -1,13 +1,13 @@
 ---
 id: ISSUE-0009
 title: 点击后 UI 卡死（漏回包）需在分发层统一兜底，不要逐个 handler 打补丁
-status: open
+status: deployed-pending-client-verify
 severity: critical
 area: framework
 created: 2026-12-12
 updated: 2026-12-12
-evidence: evidence/2026-12-12-1429
-branch:
+evidence: evidence/2026-12-12-1429, evidence/2026-12-12-1500
+branch: ai/issue-0009-unified-reply
 ---
 
 ## 现象
@@ -109,6 +109,38 @@ branch:
 >
 > 验收：`dotnet build NTRSimulator.sln -c Release` 0 error；push `ai/issue-0009-unified-reply`；
 > 回填本 issue 的 `## Resolution` 与 `STATUS.md`；不要合并 main。运行时验证由采集员做。
+
+## 采集员部署验收（2026-12-12 15:00）
+
+**编码员已交付**：`fork/ai/issue-0009-unified-reply @ c71c856`（`a6fb7c8` 代码 + `c71c856` 文档），
+基于 `a067efe`，与采集分支 `920d236` 运行源码一致；9 文件 +207/-27。详见 `evidence/2026-12-12-1500/meta.txt`。
+
+范围是**统一框架 + 精确注册**，不是「所有 `CS_*` 必有回包」：
+- `PacketDispatcher` 注入 `IEnumerable<PacketFallbackReply>`，合并两个 `NotImplementedException` catch，
+  仅在「已解析、已注册、handler 方法声明类型是生成抽象基类」时 `TrySendFallback`；
+  发送前校验 `declaredResponseId` 与 `MsgIdResolver.TryGetRawMsgId`，并保留 `unimpl` 诊断。
+- `Connection.SendFallbackReply(seq, msg)` 使回包沿用请求序号。
+- `GameServerExtensions` 当前**只注册一条**：`MsgCsLobbyFinishEvent → MsgScLobbyFinishEvent`，
+  回原 `EventId`，不发奖励、不写进度/存档。
+- `ActivityHandler` 的 switch 补了 default：`SC_PlanActivity { Type = request.Type }`（空集合），
+  已知类型不变。未涉及 0008 / 0010 的开放或展示规则。
+- 已实现的 override、其它异常、未知包、未注册消息仍是原行为。编码员指出旧统计
+  10 类/108 次与逐项 11 类/118 次矛盾且含已修请求，**不以历史总数归零作验收标准**。
+
+**Windows 侧已验（全绿）**
+- `dotnet build NTRSimulator.sln -c Release`：exit 0，0 error / 77 warning（与基线一致）。
+  干净 worktree 会 393 error，原因是 gitignore 的 44MB 协议生成产物缺失，属环境 gotcha 非代码缺陷。
+- `dotnet run --project scripts/tests/ActivityReplyCheck -c Release`：`4 loopback reply checks passed.`
+  （两次 EventId/序号回显、未知 type 空列表、type=5 仍是 `[50063,500261,50064]`、无额外回包）。
+- 同一次构建的两个 DLL 一起换上：Common `d39a5369…`、GameServer `8efeee0f…`；
+  旧 DLL 备份 `app/backup-2026-12-12-1450/`，旧日志备份 `applog-pre-issue0009.txt`。
+- 14:58:22 服务端 pid 18068 启动，443/80/7001/55432 全监听，启动日志 0 FTL/0 error，
+  活动档期 13 个；客户端尚未重登，`rpc-trace.jsonl` 仍为部署前基线 6505 行 / 14:29:19。
+
+**待用户实测（唯一卡点）**：重登 → 点活动层角色列表 → 报「其它按钮能否继续点 + 大概几点」。
+采集员随后按编码员 Windows 验收第 3 条比对同 `(conn,seq)` 的
+`MsgCsLobbyFinishEvent` / `MsgScLobbyFinishEvent`：EventId 相同且只有一次回复；
+仍存在对应 `unimpl` 诊断属预期。另进一个原本可用的活动确认无回退。
 
 ## Resolution（编码员填）
 

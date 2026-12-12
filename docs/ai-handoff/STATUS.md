@@ -1,7 +1,7 @@
 # 状态看板 / STATUS
 
 > 每次交接都要更新这张表。编码员 push 前改一次，采集员验证后再改一次。
-> 最后更新：2026-12-12 14:35 · 采集员（新增 ISSUE-0009 分发层统一兜底 / ISSUE-0010 全量活动池 + 主页自选；全量盘点 10 种 108 次漏回包）
+> 最后更新：2026-12-12 15:00 · 采集员（ISSUE-0009 编码员分支已审查/编译/部署：0 error + 4 项回包测试通过，服务 14:58:22 重启上线；等客户端重登实测）
 
 ## 基线
 
@@ -9,9 +9,9 @@
 |---|---|
 | 分支 | `ai/issue-0004-dorm-counters`，基于 WorkBuddy 测试分支 `1b2d605` |
 | 最近提交 | 本轮新增 ISSUE-0009 / 0010 取证与交接文档；其下 `9b8d4e8`（ISSUE-0008 对照组）、`ef742b2`（Git 推送免交互配置说明）、`7178e99`、`03fdfff`；更早为休息室计数器 / 经验体力修复 |
-| 构建状态 | **Windows 全量 Release 编译已验：0 error / 77 warning**（13:23，1m20s）；补齐编码员云端被 Windows-only 生成器挡住的一项 |
-| 运行验证 | 13:13 起服务在线（pid 8424，未重启），PG 55432 就绪，443/80/7001 监听，客户端 14:14 重登在线；线上 DLL md5 `92dc3d46aa0de4299b7945930d414290`；rpc-trace 6505 行 error 0；unimpl 3（`MsgCsLoveVow` 1 条历史 + `MsgCsLobbyFinishEvent` 2 条本次） |
-| 证据基线 | `evidence/2026-12-12-1429/`（统一兜底盘点 + 全量活动/推荐位清单）；上一版 `1419/`（ISSUE-0008 对照组）、`1338/`、`1324/` |
+| 构建状态 | **本轮 ISSUE-0009 分支 Windows 全量 Release 编译：0 error / 77 warning**（14:49，52s）；`ActivityReplyCheck` 4 项隔离测试通过；干净 worktree 编译 393 error 系 gitignore 协议产物缺失，非代码缺陷 |
+| 运行验证 | **14:58:22 部署重启**（pid 18068），PG 55432 就绪，443/80/7001 监听，启动日志 0 FTL/0 error；新 DLL md5 Common `d39a5369…` / GameServer `8efeee0f…`（旧 `92dc3d46…` 已备份）；客户端尚未重登，rpc-trace 仍为 6505 行 / 14:29:19 基线 |
+| 证据基线 | `evidence/2026-12-12-1500/`（ISSUE-0009 分支审查 + 编译/测试/部署 + 启动 gotcha）；上一版 `1429/`（兜底盘点 + 全量活动/推荐位清单）、`1419/`、`1338/`、`1324/` |
 
 ## 可用（已实测通过）
 
@@ -48,7 +48,7 @@
 - **整备室皮肤设置不落库**：`CS_GunCostume` / `CS_GunCostumeParts` 只 echo，`SC_LobbyGetGunSetting` 硬编码默认皮肤（ISSUE-0007）
 - **「火花之罪」活动入口点不动**：客户端零 RPC，`SC_PlanActivity` type=5/6 下发集合不含 61801 / 50052 / 500156（ISSUE-0008）
 - `SC_SystemUnlocks` 仍是硬编码的 systemId 白名单，没有按表生成
-- **分发层无「每个 `CS_*` 必有回包」保证**：全轨迹 10 种 / 108 次有 in 无 out，逐类卡死（本次 `CS_LobbyFinishEvent`）→ ISSUE-0009
+- **兜底框架已上线但注册面很窄**：ISSUE-0009 只在 `PacketDispatcher` 建了显式注册机制并注册 `CS_LobbyFinishEvent` 一条；其余未注册/未知包仍可能漏回包，历史 10 种/108 次统计不可作归零标准
 
 ## 待验证（等用户实测）
 
@@ -62,7 +62,7 @@
 | 整备室皮肤设置（ISSUE-0007 修复后） | 换皮肤 → 彻底结束客户端 → 重登，应保持最后一次设置；库中 `Guns.CostumeId` 同步 |
 | 战勋页逐组切换（ISSUE-0006 补证） | 先只打开战勋页等初始请求结束，再按顺序逐个点 7 个分组，报「点了哪组 / 大概几点」，采集员据此建立「分组 → type」映射 |
 | 活动推荐位对照（ISSUE-0008 补证） | **部分完成**：14:14 重登后用户反馈能进入，轨迹显示 14:14:25 进 `themeId=3601`（第 23 期）；剩余「循迹追演」能否进入未单独验证；另需用户决定是否把往期第 12 期加进开放集合 |
-| 统一兜底（ISSUE-0009 修复后） | 点活动层角色列表或其它未实现入口，不应再出现「按钮全锁」；采集员按 `(conn,seq)` 复核全轨迹 in 无 out 归零 |
+| 统一兜底（ISSUE-0009 已部署） | **待用户**：重登后点活动层角色列表，报「其它按钮能否继续点 + 大概几点」；采集员按 `(conn,seq)` 比对 `CS/SC_LobbyFinishEvent` 的 EventId 与唯一回包（对应 `unimpl` 诊断属预期），并进一个原本可用的活动确认无回退；勿以历史 in 无 out 总数归零作标准 |
 | 活动池自选（ISSUE-0010 修复后） | 按 `activity-catalog-full.csv` 选若干 id 填 `activity.json`，验证 `type=5/6` 回包随之变化、无需重启、默认集不回退 |
 
 ## 打开的 issue
@@ -77,7 +77,7 @@
 | ISSUE-0006 | 战勋记录页全 0；type=61 漏回包已有兜底 | needs-evidence：卡死已实测修复（13:13 的 23 条请求零漏包）；表审计已完成（7 tag / 1381 行 / is_show 差 5 已解释），仍缺「逐个点 7 个分组」的动作标注与真实进度来源 | 用户带动作标注复现 → 编码员 |
 | ISSUE-0007 | 整备室保存的皮肤设置不落库，重登回滚 | open：证据链完整，Kickoff 提示词已写在 issue 里 | 编码员 |
 | ISSUE-0008 | 主界面「火花之罪」活动入口点击无反应 | open：客户端零 RPC；14:14 对照组已实测（服务端两次登录下发集合一致、进程/配置未变，进的是第 23 期 3601），主线假设收敛为「`ActivityEntranceData` 按 f11 期数渲染、服务端只下发当前期 500xx」；`evidence/2026-12-12-1419/` + Kickoff 在 issue 内 | 编码员 + 用户确认是否加回往期 |
-| ISSUE-0009 | 点击后 UI 卡死（漏回包）需在分发层统一兜底 | **open / 优先**：14:23 `CS_LobbyFinishEvent` 未实现无回包；全量盘点 10 种 108 次漏回包、2 种 unimpl、`ActivityHandler` 无 default；落点 `PacketDispatcher.cs`，Kickoff 在 issue 内 | 编码员 |
+| ISSUE-0009 | 点击后 UI 卡死（漏回包）需在分发层统一兜底 | **deployed-pending-client-verify**：`fork/ai/issue-0009-unified-reply @ c71c856` 已审查编译部署（0 error / 77 warning、4 项隔离测试通过、两个 DLL 同时替换、服务 14:58:22 上线）；范围为「统一框架 + 精确注册」仅 1 条映射 + `ActivityHandler` default；`evidence/2026-12-12-1500/` | 用户重登实测 → 采集员采证 |
 | ISSUE-0010 | 全量活动可选池 + 主页展示活动由用户自选 | open：`ids` 已支持任意 catalog id（热生效），缺的是 `type=5` 硬编码改配置驱动；已交付 602 行活动清单 + 52 行推荐位清单；依赖 0009 兜底，Kickoff 在 issue 内 | 编码员（0009 之后） |
 
 ## 下一批候选（用户未定优先级）

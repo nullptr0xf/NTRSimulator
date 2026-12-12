@@ -1,0 +1,81 @@
+# 编译与隔离测试记录（2026-12-12）
+
+## 1. 干净 worktree 编译失败（环境 gotcha，非代码缺陷）
+
+在 `C:\Users\IKUN_DL\AppData\Local\Temp\ntr-issue0009-build` 用 `git worktree add --detach c71c856` 检出后：
+
+```
+dotnet build NTRSimulator.sln -c Release --nologo  -> exit=1, 393 errors, 31 warnings
+CS0246: 未能找到类型或命名空间名 "CS_GetNewbeeQuestV2" / "CS_LobbyTriggerEvent" / "LobbyMiniGameHandlerBase" ...
+CS0234: 命名空间 "NTRSimulator.Common" 中不存在类型或命名空间名 "Proto"
+```
+
+原因：Raphael.Tcp.Tools 2.0.1 的协议生成产物被 gitignore：
+`NTRSimulator.Common.Proto/tcp/GF2Deobfuscated.cs`（44,712,650 B）、`GF2DeobfuscatedTcp.cs`（553,772 B）、
+`GF2_deobfuscated.tcpstamp`，以及 `protos/GF2_deobfuscated.proto`、`table_protos/GF2_table_deobfuscated.proto`。
+干净检出没有这些本地产物，`NTRSimulator.Common.Proto.dll` 能编译但不含任何 `CS_*` 类型 → 下游 393 个错误。
+
+结论：Windows 全量构建必须在带本地协议产物的主仓库里做；worktree / CI 干净克隆不可直接编译。
+
+## 2. 主仓库全量 Release 编译：通过
+
+```
+cd C:\Users\IKUN_DL\Desktop\NTRSimulator   (detached c71c856)
+dotnet build NTRSimulator.sln -c Release --nologo
+exit=0      0 个错误 / 77 个警告     已用时间 00:00:52.27
+```
+
+77 个警告与既有基线一致（CS0612 / CS8600 / MSB3277 等），无新增 error。
+
+## 3. Windows 隔离测试：4 项通过
+
+```
+dotnet run --project scripts/tests/ActivityReplyCheck -c Release
+-> 4 loopback reply checks passed.    exit=0
+```
+
+测试内容（临时回环端口 + 真实分发器，不连库、不访问外网）：
+1. seq=41/42 两次 `CS_LobbyFinishEvent` 均收到 `SC_LobbyFinishEvent`，回包序号与请求序号一致、EventId 原值回显。
+2. seq=43 未知 `CS_PlanActivity { Type = 77 }` 收到 `SC_PlanActivity { Type = 77 }`，ActiveIds / NextIds / ActivityPlan 全空。
+3. seq=44 已知 `CS_PlanActivity { Type = 5 }` 仍是 `[50063, 500261, 50064]`，未被 default 分支改变。
+4. 无额外回包（`!client.GetStream().DataAvailable`）。
+
+## 4. 部署（同一次 Release 构建，两个 DLL 一起换）
+
+| 项 | 旧（线上基线） | 新（本次部署） |
+|---|---|---|
+| NTRSimulator.Common.dll | 161,280 B, md5 `965a4dce699978eccbb27c9576168e63` | 168,960 B, md5 `d39a5369f279cfb7b9b0a91f4ca5c8c9` |
+| NTRSimulator.GameServer.dll | 339,968 B, md5 `92dc3d46aa0de4299b7945930d414290` | 340,480 B, md5 `8efeee0f4d687c80016b9a8c594dec09` |
+
+- 旧 DLL 备份：`app/backup-2026-12-12-1450/`
+- 旧服务日志备份：`applog-pre-issue0009.txt`（12,560,000 B）
+- 源文件：`NTRSimulator.GameServer/bin/Release/net8.0/`（构建时间 14:49:47 / 14:50:33）
+- 配置与数据库保持不变；`activity.json` 仍 `mode=always, ids=[]`
+
+## 5. 启动 gotcha（start.cmd 在非交互会话不可用）
+
+按原方式执行 `start.cmd` 后台任务时失败：
+- `[launcher] PostgreSQL did not answer yet, retrying once...` → `[launcher] ERROR: PostgreSQL is not accepting connections`
+- stderr 大量 `ERROR: Input redirection is not supported, exiting the process immediately.`
+- 原因：脚本 `:waitdb` 里的 `timeout /t 1 /nobreak` 需要输入重定向；且 `pg_isready -q` / `pg_ctl -w` 不带 `-U`，
+  用默认 Windows 用户 `IKUN_DL` 探活，pglog 报 `致命错误: 角色 "IKUN_DL" 不存在` → 误判 PG 未就绪。
+- 停止该后台任务时，由它启动的 PG 被连带杀掉，导致第一次启动服务端 FTL：
+  `Npgsql.NpgsqlException: Failed to connect to 127.0.0.1:55432`（14:53:44）。
+
+实际采用方式：单独 `pg_ctl -D pgdata -l pglog.txt -o "-c listen_addresses=127.0.0.1 -c port=55432" -w -t 60 start`
+拉起 PG（pid 18968，postmaster.pid 状态 ready），随后按 start.cmd 的同一组环境变量直接运行
+`app\NTRSimulator.exe` 并用 `Tee-Object` 写 `applog.txt`。
+注意：`pg_ctl -w` 因上述默认用户问题会一直挂住不返回，其后台任务当前仍在，不要 kill 它，否则 PG 会被连带停止。
+
+## 6. 启动后健康检查：全绿
+
+```
+14:58:22 INF Activity schedule: mode=always, 13 activities, 13 open now
+14:58:22 INF GameServer listening on port 7001
+14:58:22 INF Now listening on: https://127.0.0.1:443 / https://127.0.0.1:80
+14:58:22 INF Application started. / Hosting environment: Production
+```
+
+- 443 / 80 / 7001 / 55432 全 LISTENING；`pg_isready` accepting connections
+- 启动日志尾部 0 个 FTL / error / exception；仅既有 `ASP.NET Core developer certificate is not trusted` 警告
+- 客户端尚未重登，`rpc-trace.jsonl` 仍停在 6505 行 / 14:29:19（部署前基线）
