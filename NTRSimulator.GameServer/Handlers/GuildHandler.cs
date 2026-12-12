@@ -53,7 +53,7 @@ namespace NTRSimulator.GameServer.Handlers
                             Data = new User
                             {
                                 Uid = 1,
-                                Name = "ntrsimulator",
+                                Name = "指挥官",
                                 Level = 60,
                                 Sex = Sex.Female,
                                 Birthday = 1221,

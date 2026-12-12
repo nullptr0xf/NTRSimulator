@@ -23,6 +23,7 @@
 - 签到 4/4
 - 道具兑换/商店（游戏内货币货架，不扣货币）
 - 角色升级 / 武器强化 / 位键升级回包
+- 玩家名固定显示「指挥官」：登录包 `User.name` 与公会成员列表同步改为中文名（16:04 部署）
 
 ## 观测设施（本轮新增）
 
@@ -48,6 +49,9 @@
 - **整备室皮肤设置不落库**：`CS_GunCostume` / `CS_GunCostumeParts` 只 echo，`SC_LobbyGetGunSetting` 硬编码默认皮肤（ISSUE-0007）
 - **「火花之罪」活动入口点不动**：客户端零 RPC，`SC_PlanActivity` type=5/6 下发集合不含 61801 / 50052 / 500156（ISSUE-0008）
 - `SC_SystemUnlocks` 仍是硬编码的 systemId 白名单，没有按表生成
+- **游戏内改名不可用**：`CS_ModName`(10116) / `SC_ModName`(10117) 有协议但没 handler，
+  客户端改名入口点了不发包或没回包。玩家名目前由服务端固定下发，`Accounts` 表也没有
+  `Name` 列 —— 要支持自定义名需加列 + 实现 handler（未排期）
 - **兜底框架已上线但注册面很窄**：ISSUE-0009 只在 `PacketDispatcher` 建了显式注册机制并注册 `CS_LobbyFinishEvent` 一条；其余未注册/未知包仍可能漏回包，历史 10 种/108 次统计不可作归零标准
 
 ## 待验证（等用户实测）

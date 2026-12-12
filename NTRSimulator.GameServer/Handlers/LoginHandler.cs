@@ -69,7 +69,9 @@ namespace NTRSimulator.GameServer.Handlers
                 User = new User
                 {
                     Uid = 1,
-                    Name = "ntrsimulator",
+                    // 玩家名由服务端决定：客户端没有可用的改名入口（CS_ModName 未实现），
+                    // 所以这里下发什么，界面就显示什么。
+                    Name = "指挥官",
                     Level = 60,
                     // PlayerLevelData 1..59 的升级需求累加 = 41712。客户端会用 exp 反算等级，
                     // 只给 level 不给 exp 时显示「指挥官等级 0」。
