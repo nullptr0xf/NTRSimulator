@@ -36,12 +36,16 @@ ASPNETCORE_ENVIRONMENT="Production"
 
 ## 2. 代码与分支
 
-- 基线分支：`ai/issue-0004-dorm-counters`（`a067efe`，含编码员的休息室计数器 `b899b0f` + 采集员的 `StageRecord` 兜底 `d8cbcbf` + 文档）。
+- 基线分支：`ai/issue-0004-dorm-counters`（`7178e99`，含编码员的休息室计数器 `b899b0f` + 采集员的 `StageRecord` 兜底 `d8cbcbf` + 采集员取证/issue 文档）。
 - 编码员新分支：`fork/ai/issue-0006-stage-record` @ `e73d955`，**只有只读取证脚本 + 合成表测试 + 文档，无 C# 改动**，
   已把 ISSUE-0006 状态改成 `needs-evidence`（不是「补数据完成」）。从 `3dbe5c9` 分叉，与基线不冲突。
 - 部署目录：`C:\Users\IKUN_DL\AppData\Local\NTRSimulator\app`（把 `bin/Release/net8.0/NTRSimulator.GameServer.dll` 拷过去再重启）。
 - 线上 DLL：md5 `92dc3d46aa0de4299b7945930d414290`，与基线一致。
 - 网络代理 `127.0.0.1:7897` 未开时 `git fetch/push` 会失败，需要用户先开代理（本轮已开）。
+- Git 推送已配成免交互（12-12 14:05）：全局 `credential.helper` 链为 `store` → `manager`，另设 `credential.interactive=never`；
+  `~/.git-credentials`（ACL 仅当前用户）存静态 PAT 供 `github.com` 直接命中，GCM 只作非 github host 的兜底。
+  根因是 GCM 2.9 即便有有效令牌仍强制走交互式授权，在 `GIT_TERMINAL_PROMPT=0` 的会话里会挂起或要求手动点。
+  实测 `git push fork` 3 秒完成、零交互；`gitee.com` 走 manager 兜底仍正常。
 
 ## 3. 未闭环 issue
 
