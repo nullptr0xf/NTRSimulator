@@ -120,7 +120,15 @@ namespace NTRSimulator.Common.Networking
         {
             ArgumentNullException.ThrowIfNull(messages);
 
-            BasePacket[] basePackets = BuildBasePackets(messages.Cast<IMessage>());
+            SendAutoEncrypted(sendSequence, messages.Cast<IMessage>());
+        }
+
+        internal void SendFallbackReply(ushort sequenceId, IMessage message)
+            => SendAutoEncrypted(sequenceId, [message]);
+
+        private void SendAutoEncrypted(ushort sequenceId, IEnumerable<IMessage> messages)
+        {
+            BasePacket[] basePackets = BuildBasePackets(messages);
             if (basePackets.Length == 0)
             {
                 return;
@@ -132,7 +140,7 @@ namespace NTRSimulator.Common.Networking
 
             ushort resolvedSequenceId = basePackets.Length == 1 && DeferredMsgIds.Contains(basePackets[0].MsgId)
                 ? (ushort)0
-                : sendSequence;
+                : sequenceId;
 
             Send(new MainMessage(resolvedSequenceId, encryptionByte, basePackets));
         }

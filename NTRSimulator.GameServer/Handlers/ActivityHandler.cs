@@ -43,6 +43,9 @@ namespace NTRSimulator.GameServer.Handlers
                         WillOpenPlans = { },
                     });
                     break;
+                default:
+                    connection.Send(new SC_PlanActivity { Type = request.Type });
+                    break;
             }
         }
 

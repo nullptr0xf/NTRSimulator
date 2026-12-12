@@ -1,5 +1,4 @@
-﻿using System.Collections.Concurrent;
-using System.Reflection;
+﻿using System.Reflection;
 using Google.Protobuf;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -12,9 +11,11 @@ namespace NTRSimulator.Common.Packets
     public sealed class PacketDispatcher(
             IServiceProvider rootProvider,
             PacketHandlerRegistry registry,
-            ILogger<PacketDispatcher> logger)
+            ILogger<PacketDispatcher> logger,
+            IEnumerable<PacketFallbackReply> fallbackReplies)
     {
-        private readonly ConcurrentDictionary<Type, MessageParser> _parsers = new(); // TODO: Parser cache
+        private readonly Dictionary<MsgId, PacketFallbackReply> _fallbackReplies =
+            fallbackReplies.ToDictionary(reply => reply.RequestId);
 
         public void Dispatch(Connection connection, MainMessage message)
         {
@@ -50,35 +51,30 @@ namespace NTRSimulator.Common.Packets
                     connection.Id, sequenceId, packet.RawMsgId,
                     packet.MsgId.ToString(), packet.Message?.Descriptor.Name, request);
 
-                object? result = entry.Method.Invoke(handler, new object?[] { request, connection });
-
-                // If the handler maps to a reply MsgId, frame its returned message and send it.
-                //if (entry.ReplyMsgId != MsgId.MsgNone && result is IMessage reply)
-                //{
-                //    connection.Send(new BasePacket(reply.ToByteArray()));
-                //}
+                entry.Method.Invoke(handler, new object?[] { request, connection });
             }
-            catch (TargetInvocationException ex) when (ex.InnerException is NotImplementedException notImplemented)
+            catch (Exception ex) when (ex is NotImplementedException
+                || ex is TargetInvocationException { InnerException: NotImplementedException })
             {
+                var actual = (ex as TargetInvocationException)?.InnerException ?? ex;
                 RpcTrace.Unimplemented(
                     connection.Id, sequenceId, packet.RawMsgId, packet.MsgId.ToString(),
                     packet.Message?.Descriptor.Name, packet.Message,
                     $"{entry.Type.Name}.{entry.Method.Name}");
 
-                logger.LogWarning(notImplemented,
+                logger.LogWarning(actual,
                     "Handler {Type}.{Method} was called for {MsgId} but is not implemented",
                     entry.Type.Name, entry.Method.Name, packet.MsgId);
-            }
-            catch (NotImplementedException ex)
-            {
-                RpcTrace.Unimplemented(
-                    connection.Id, sequenceId, packet.RawMsgId, packet.MsgId.ToString(),
-                    packet.Message?.Descriptor.Name, packet.Message,
-                    $"{entry.Type.Name}.{entry.Method.Name}");
 
-                logger.LogWarning(ex,
-                    "Handler {Type}.{Method} was called for {MsgId} but is not implemented",
-                    entry.Type.Name, entry.Method.Name, packet.MsgId);
+                // Do not mask a failure thrown by an implemented override after it has
+                // already sent a packet or changed state. Only generated base stubs opt in.
+                if (entry.Method.DeclaringType is { IsAbstract: true }
+                    && entry.RequestType is { } requestType
+                    && entry.Method.DeclaringType.Assembly == requestType.Assembly
+                    && packet.Message is { } request)
+                {
+                    TrySendFallback(connection, sequenceId, packet.MsgId, entry.ReplyMsgId, request);
+                }
             }
             catch (Exception ex)
             {
@@ -90,6 +86,33 @@ namespace NTRSimulator.Common.Packets
 
                 logger.LogError(actual, "Handler {Type}.{Method} failed for {MsgId}",
                     entry.Type.Name, entry.Method.Name, packet.MsgId);
+            }
+        }
+
+        private void TrySendFallback(Connection connection, ushort sequenceId, MsgId requestId,
+            MsgId declaredResponseId, IMessage request)
+        {
+            if (!_fallbackReplies.TryGetValue(requestId, out var fallback))
+                return;
+
+            try
+            {
+                var reply = fallback.CreateResponse(request);
+                if ((declaredResponseId != MsgId.MsgNone && declaredResponseId != fallback.ResponseId)
+                    || !MsgIdResolver.TryGetRawMsgId(reply, out ushort rawReplyId)
+                    || MsgIdResolver.GetMsgId(rawReplyId) != fallback.ResponseId)
+                {
+                    logger.LogWarning("Rejected mismatched fallback mapping for {RequestId}", requestId);
+                    return;
+                }
+
+                connection.SendFallbackReply(sequenceId, reply);
+                logger.LogInformation("Fallback reply {RequestId} -> {ResponseId}, seq {SequenceId}",
+                    requestId, fallback.ResponseId, sequenceId);
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Fallback reply failed for {RequestId}, seq {SequenceId}", requestId, sequenceId);
             }
         }
     }

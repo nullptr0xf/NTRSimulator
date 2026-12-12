@@ -37,6 +37,13 @@ namespace NTRSimulator.GameServer
             services.AddSingleton<Services.ActivityScheduleService>();
             services.AddHostedService<Services.ActivityScheduleWarmup>();
 
+            // The pinned schema has event_id on both sides. Acknowledge the same
+            // local lobby event without claiming rewards or updating player state.
+            services.AddSingleton(new PacketFallbackReply(
+                MsgId.MsgCsLobbyFinishEvent,
+                MsgId.MsgScLobbyFinishEvent,
+                request => new SC_LobbyFinishEvent { EventId = ((CS_LobbyFinishEvent)request).EventId }));
+
             services.AddSingleton<PacketDispatcher>();
             services.AddSingleton<ConnectionManager>();
 

@@ -1,7 +1,7 @@
 # 状态看板 / STATUS
 
 > 每次交接都要更新这张表。编码员 push 前改一次，采集员验证后再改一次。
-> 最后更新：2026-12-12 00:36 · 采集员（休息室三条成就路全部证伪；新增 ISSUE-0006：CS_StageRecord type=61 漏回包导致界面卡死，已加 default 兜底）
+> 最后更新：2026-12-12 · 编码员（ISSUE-0009 独立修复分支；等 Windows 验收）
 
 ## 基线
 
@@ -66,7 +66,8 @@
 | ISSUE-0003 | 普通送礼和经验写库；其他好感度功能未做 | in-progress | Windows 采集员验收，不直接合并 |
 | ISSUE-0004 | 休息室动作锁定；三条「成就态驱动」探针（计数器 / 编队 map / Achievement Rewards）全部证伪 | blocked：需先补齐成就体系 | 编码员（先做 ISSUE-0006） |
 | ISSUE-0005 | 主界面「指挥官等级 0」+ 体力 0/240（`User.Exp` 缺失、`ResourceEx[0]=0`） | fix-verified-server-side（登录包 level=60/exp=41712/240/240，等客户端重登截图） | 采集员验证 |
-| ISSUE-0006 | 战勋记录页全 0；退出后界面点不动（`CS_StageRecord` type=61 无回包 → UI 卡在等待态） | 卡死已修（default 兜底，`d8cbcbf` 已上线）；**全 0 待编码员补数据**，Kickoff 提示词已写在 issue 里 | 编码员 |
+| ISSUE-0006 | 战勋记录页进度全 0 | type=61 的漏回包此前已修；进度来源和逐组映射仍待验证 | Windows 采集员 + 编码员 |
+| ISSUE-0009 | 活动层点角色列表后按钮卡死 | in-progress：为大厅事件结束请求加精确回包，等待 Windows 编译及实测 | Windows 采集员 |
 
 ## 下一批候选（用户未定优先级）
 
