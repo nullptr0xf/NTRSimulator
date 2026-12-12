@@ -1,0 +1,13 @@
+collected : 2026-12-12 13:38:28 +08:00
+tag       : 火花之罪点击无反应
+host      : IKUN-PC / Windows_NT
+git       : ai/issue-0004-dorm-counters @ 03fdfff (clean)
+last      : 03fdfff 2026-12-12 docs(evidence): health check + stage-record table audit; add ISSUE-0007 costume persistence gap
+dll       : NTRSimulator.GameServer.dll  2026-12-12 00:37  332 KB
+dll       : NTRSimulator.Common.dll  2026-12-11 23:57  158 KB
+dll       : NTRSimulator.SDKServer.dll  2026-12-11 19:36  68 KB
+listening :
+  TCP    127.0.0.1:443          0.0.0.0:0              LISTENING       8424
+  TCP    127.0.0.1:7001         0.0.0.0:0              LISTENING       8424
+  TCP    127.0.0.1:55432        0.0.0.0:0              LISTENING       5936
+postgres  : 127.0.0.1:55432 - accepting connections

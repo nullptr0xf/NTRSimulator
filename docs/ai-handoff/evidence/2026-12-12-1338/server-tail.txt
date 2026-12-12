@@ -1,0 +1,1201 @@
+# applog.txt tail, last 1200 lines, decoded as utf-16le
+
+[13:18:49 INF] Sending packet payload bytes: 08 E3 94 C2 C5 A6 34
+[13:18:49 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:18:49 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 E3 94 C2 C5 A6 34
+[13:18:49 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052729955" }
+[13:19:19 INF] HTTP POST /index responded 200 in 0.1135 ms
+[13:19:19 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:19:19 INF] Received packet raw bytes: 79 27 00 00
+[13:19:19 INF] Received packet payload bytes: 
+[13:19:19 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:19:19 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:19:19 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:19:19 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:19:19 INF] Sending packet raw bytes: 7A 27 07 00 08 9B FF C3 C5 A6 34
+[13:19:19 INF] Sending packet payload bytes: 08 9B FF C3 C5 A6 34
+[13:19:19 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:19:19 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 9B FF C3 C5 A6 34
+[13:19:19 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052759963" }
+[13:19:48 INF] HTTP POST /dig_bak responded 200 in 0.0913 ms
+[13:19:49 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:19:49 INF] Received packet raw bytes: 79 27 00 00
+[13:19:49 INF] Received packet payload bytes: 
+[13:19:49 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:19:49 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:19:49 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:19:49 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:19:49 INF] Sending packet raw bytes: 7A 27 07 00 08 D0 E9 C5 C5 A6 34
+[13:19:49 INF] Sending packet payload bytes: 08 D0 E9 C5 C5 A6 34
+[13:19:49 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:19:49 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 D0 E9 C5 C5 A6 34
+[13:19:49 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052789968" }
+[13:19:52 INF] HTTP POST /dig_bak responded 200 in 0.0756 ms
+[13:19:57 INF] HTTP POST /dig_bak responded 200 in 0.1086 ms
+[13:20:10 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:20:10 INF] Received packet raw bytes: 61 2B 07 00 08 F0 07 10 85 98 43
+[13:20:10 INF] Received packet payload bytes: 08 F0 07 10 85 98 43
+[13:20:10 INF] Receiving sequenced main message seq 200 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:20:10 INF] Receiving main message bytes: C8 00 00 0B 00 61 2B 07 00 08 F0 07 10 85 98 43
+[13:20:10 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1008, "costumeId": 1100805 }
+[13:20:10 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:20:10 INF] Sending packet raw bytes: 62 2B 07 00 08 F0 07 10 85 98 43
+[13:20:10 INF] Sending packet payload bytes: 08 F0 07 10 85 98 43
+[13:20:10 INF] Sending sequenced main message seq 200 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:20:10 INF] Sending main message bytes: C8 00 00 0B 00 62 2B 07 00 08 F0 07 10 85 98 43
+[13:20:10 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1008, "costumeId": 1100805 }
+[13:20:18 INF] HTTP POST /dig_bak responded 200 in 0.1416 ms
+[13:20:19 INF] HTTP POST /index responded 200 in 0.0956 ms
+[13:20:19 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:20:19 INF] Received packet raw bytes: 79 27 00 00
+[13:20:19 INF] Received packet payload bytes: 
+[13:20:19 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:20:19 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:20:19 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:20:19 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:20:19 INF] Sending packet raw bytes: 7A 27 07 00 08 82 D4 C7 C5 A6 34
+[13:20:19 INF] Sending packet payload bytes: 08 82 D4 C7 C5 A6 34
+[13:20:19 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:20:19 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 82 D4 C7 C5 A6 34
+[13:20:19 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052819970" }
+[13:20:27 INF] HTTP POST /dig_bak responded 200 in 0.0893 ms
+[13:20:42 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:20:42 INF] Received packet raw bytes: 94 2B 0C 00 08 FE 07 10 F9 A2 43 18 B1 06 20 02
+[13:20:42 INF] Received packet payload bytes: 08 FE 07 10 F9 A2 43 18 B1 06 20 02
+[13:20:42 INF] Receiving sequenced main message seq 201 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:20:42 INF] Receiving main message bytes: C9 00 00 10 00 94 2B 0C 00 08 FE 07 10 F9 A2 43 18 B1 06 20 02
+[13:20:42 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1022, "costumeId": 1102201, "costumeParts": 817, "LLLFHFLGNCH": "Barrack" }
+[13:20:42 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:20:42 INF] Sending packet raw bytes: 95 2B 09 00 08 F9 A2 43 10 B1 06 18 02
+[13:20:42 INF] Sending packet payload bytes: 08 F9 A2 43 10 B1 06 18 02
+[13:20:42 INF] Sending sequenced main message seq 201 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:20:42 INF] Sending main message bytes: C9 00 00 0D 00 95 2B 09 00 08 F9 A2 43 10 B1 06 18 02
+[13:20:42 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1102201, "costumeParts": 817, "LLLFHFLGNCH": "Barrack" }
+[13:20:49 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:20:49 INF] Received packet raw bytes: 79 27 00 00
+[13:20:49 INF] Received packet payload bytes: 
+[13:20:49 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:20:49 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:20:49 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:20:49 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:20:49 INF] Sending packet raw bytes: 7A 27 07 00 08 B7 BE C9 C5 A6 34
+[13:20:49 INF] Sending packet payload bytes: 08 B7 BE C9 C5 A6 34
+[13:20:49 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:20:49 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 B7 BE C9 C5 A6 34
+[13:20:49 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052849975" }
+[13:20:55 INF] HTTP POST /dig_bak responded 200 in 0.0618 ms
+[13:21:11 INF] HTTP POST /dig_bak responded 200 in 0.0609 ms
+[13:21:15 INF] HTTP POST /dig_bak responded 200 in 0.0824 ms
+[13:21:19 INF] HTTP POST /index responded 200 in 0.0870 ms
+[13:21:19 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:21:19 INF] Received packet raw bytes: 79 27 00 00
+[13:21:19 INF] Received packet payload bytes: 
+[13:21:19 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:21:19 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:21:19 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:21:19 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:21:19 INF] Sending packet raw bytes: 7A 27 07 00 08 E8 A8 CB C5 A6 34
+[13:21:19 INF] Sending packet payload bytes: 08 E8 A8 CB C5 A6 34
+[13:21:19 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:21:19 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 E8 A8 CB C5 A6 34
+[13:21:19 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052879976" }
+[13:21:20 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:21:20 INF] Received packet raw bytes: 61 2B 07 00 08 FE 07 10 F9 A2 43
+[13:21:20 INF] Received packet payload bytes: 08 FE 07 10 F9 A2 43
+[13:21:20 INF] Receiving sequenced main message seq 202 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:21:20 INF] Receiving main message bytes: CA 00 00 0B 00 61 2B 07 00 08 FE 07 10 F9 A2 43
+[13:21:20 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1022, "costumeId": 1102201 }
+[13:21:20 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:21:20 INF] Sending packet raw bytes: 62 2B 07 00 08 FE 07 10 F9 A2 43
+[13:21:20 INF] Sending packet payload bytes: 08 FE 07 10 F9 A2 43
+[13:21:20 INF] Sending sequenced main message seq 202 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:21:20 INF] Sending main message bytes: CA 00 00 0B 00 62 2B 07 00 08 FE 07 10 F9 A2 43
+[13:21:20 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1022, "costumeId": 1102201 }
+[13:21:26 INF] HTTP POST /dig_bak responded 200 in 0.0645 ms
+[13:21:26 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:21:26 INF] Received packet raw bytes: 6E 2D 03 00 08 FE 07
+[13:21:26 INF] Received packet payload bytes: 08 FE 07
+[13:21:26 INF] Receiving sequenced main message seq 203 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:21:26 INF] Receiving main message bytes: CB 00 00 07 00 6E 2D 03 00 08 FE 07
+[13:21:26 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1022 }
+[13:21:26 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:21:26 INF] Sending packet raw bytes: 6F 2D 03 00 08 FE 07
+[13:21:26 INF] Sending packet payload bytes: 08 FE 07
+[13:21:26 INF] Sending sequenced main message seq 203 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:21:26 INF] Sending main message bytes: CB 00 00 07 00 6F 2D 03 00 08 FE 07
+[13:21:26 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1022 }
+[13:21:26 INF] Received sequenced packet raw msg id 29162, resolved msg id MsgCsLobbyGetGunSetting (29162), proto CS_LobbyGetGunSetting, translated proto class <missing>, payload length 0, raw length 4
+[13:21:26 INF] Received packet raw bytes: EA 71 00 00
+[13:21:26 INF] Received packet payload bytes: 
+[13:21:26 INF] Receiving sequenced main message seq 204 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:21:26 INF] Receiving main message bytes: CC 00 00 04 00 EA 71 00 00
+[13:21:26 INF] Receiving IMessage(s):
+MsgCsLobbyGetGunSetting: { }
+[13:21:26 INF] Sending sequenced packet raw msg id 29163, resolved msg id MsgScLobbyGetGunSetting (29163), proto SC_LobbyGetGunSetting, translated proto class <missing>, payload length 594, raw length 598
+[13:21:26 INF] Sending packet raw bytes: EB 71 52 02 0A 07 08 E9 07 10 C4 92 43 0A 07 08 F0 07 10 80 98 43 0A 07 08 F1 07 10 E4 98 43 0A 0D 08 F5 07 10 F4 9B 43 20 D6 B3 F3 D8 06 0A 0D 08 F7 07 10 BC 9D 43 20 D6 B3 F3 D8 06 0A 07 08 F9 07 10 84 9F 43 0A 0D 08 FD 07 10 94 A2 43 20 D6 B3 F3 D8 06 0A 07 08 FE 07 10 F8 A2 43 0A 0D 08 FF 07 10 DC A3 43 20 D6 B3 F3 D8 06 0A 07 08 80 08 10 C0 A4 43 0A 0D 08 81 08 10 A5 A5 43 20 D6 B3 F3 D8 06 0A 07 08 82 08 10 89 A6 43 0A 0D 08 83 08 10 EC A6 43 20 D6 B3 F3 D8 06 0A 07 08 84 08 10 D0 A7 43 0A 07 08 85 08 10 B4 A8 43 0A 07 08 88 08 10 E0 AA 43 0A 07 08 89 08 10 C4 AB 43 0A 07 08 8A 08 10 A9 AC 43 0A 07 08 8B 08 10 8C AD 43 0A 07 08 8C 08 10 F0 AD 43 0A 07 08 8D 08 10 D4 AE 43 0A 07 08 8E 08 10 B8 AF 43 0A 0A 08 8F 08 10 9D B0 43 18 91 02 0A 07 08 90 08 10 80 B1 43 0A 07 08 91 08 10 E4 B1 43 0A 07 08 92 08 10 C8 B2 43 0A 07 08 93 08 10 AC B3 43 0A 07 08 94 08 10 90 B4 43 0A 07 08 95 08 10 F4 B4 43 0A 07 08 97 08 10 BD B6 43 0A 07 08 98 08 10 A0 B7 43 0A 07 08 99 08 10 84 B8 43 0A 07 08 9A 08 10 E8 B8 43 0A 07 08 9B 08 10 CC B9 43 0A 0A 08 9C 08 10 B3 BA 43 18 91 02 0A 07 08 9D 08 10 94 BB 43 0A 0A 08 9E 08 10 F9 BB 43 18 91 02 0A 07 08 9F 08 10 DC BC 43 0A 07 08 A0 08 10 C0 BD 43 0A 07 08 A1 08 10 A4 BE 43 0A 07 08 A2 08 10 88 BF 43 0A 07 08 A3 08 10 EC BF 43 0A 07 08 A4 08 10 D0 C0 43 0A 07 08 A5 08 10 B4 C1 43 0A 07 08 A6 08 10 98 C2 43 0A 07 08 A7 08 10 FC C2 43 0A 07 08 A8 08 10 E0 C3 43 0A 07 08 A9 08 10 C4 C4 43 0A 07 08 AA 08 10 A8 C5 43 0A 07 08 AB 08 10 8C C6 43 0A 07 08 AC 08 10 F0 C6 43 0A 07 08 AD 08 10 D4 C7 43 0A 07 08 AE 08 10 B8 C8 43 0A 07 08 AF 08 10 9C C9 43 0A 07 08 B0 08 10 80 CA 43 0A 07 08 B1 08 10 E4 CA 43 0A 07 08 B2 08 10 C8 CB 43 0A 07 08 B3 08 10 AC CC 43 0A 07 08 B4 08 10 90 CD 43 0A 07 08 B5 08 10 F4 CD 43 0A 07 08 B6 08 10 D8 CE 43
+[13:21:26 INF] Sending packet payload bytes: 0A 07 08 E9 07 10 C4 92 43 0A 07 08 F0 07 10 80 98 43 0A 07 08 F1 07 10 E4 98 43 0A 0D 08 F5 07 10 F4 9B 43 20 D6 B3 F3 D8 06 0A 0D 08 F7 07 10 BC 9D 43 20 D6 B3 F3 D8 06 0A 07 08 F9 07 10 84 9F 43 0A 0D 08 FD 07 10 94 A2 43 20 D6 B3 F3 D8 06 0A 07 08 FE 07 10 F8 A2 43 0A 0D 08 FF 07 10 DC A3 43 20 D6 B3 F3 D8 06 0A 07 08 80 08 10 C0 A4 43 0A 0D 08 81 08 10 A5 A5 43 20 D6 B3 F3 D8 06 0A 07 08 82 08 10 89 A6 43 0A 0D 08 83 08 10 EC A6 43 20 D6 B3 F3 D8 06 0A 07 08 84 08 10 D0 A7 43 0A 07 08 85 08 10 B4 A8 43 0A 07 08 88 08 10 E0 AA 43 0A 07 08 89 08 10 C4 AB 43 0A 07 08 8A 08 10 A9 AC 43 0A 07 08 8B 08 10 8C AD 43 0A 07 08 8C 08 10 F0 AD 43 0A 07 08 8D 08 10 D4 AE 43 0A 07 08 8E 08 10 B8 AF 43 0A 0A 08 8F 08 10 9D B0 43 18 91 02 0A 07 08 90 08 10 80 B1 43 0A 07 08 91 08 10 E4 B1 43 0A 07 08 92 08 10 C8 B2 43 0A 07 08 93 08 10 AC B3 43 0A 07 08 94 08 10 90 B4 43 0A 07 08 95 08 10 F4 B4 43 0A 07 08 97 08 10 BD B6 43 0A 07 08 98 08 10 A0 B7 43 0A 07 08 99 08 10 84 B8 43 0A 07 08 9A 08 10 E8 B8 43 0A 07 08 9B 08 10 CC B9 43 0A 0A 08 9C 08 10 B3 BA 43 18 91 02 0A 07 08 9D 08 10 94 BB 43 0A 0A 08 9E 08 10 F9 BB 43 18 91 02 0A 07 08 9F 08 10 DC BC 43 0A 07 08 A0 08 10 C0 BD 43 0A 07 08 A1 08 10 A4 BE 43 0A 07 08 A2 08 10 88 BF 43 0A 07 08 A3 08 10 EC BF 43 0A 07 08 A4 08 10 D0 C0 43 0A 07 08 A5 08 10 B4 C1 43 0A 07 08 A6 08 10 98 C2 43 0A 07 08 A7 08 10 FC C2 43 0A 07 08 A8 08 10 E0 C3 43 0A 07 08 A9 08 10 C4 C4 43 0A 07 08 AA 08 10 A8 C5 43 0A 07 08 AB 08 10 8C C6 43 0A 07 08 AC 08 10 F0 C6 43 0A 07 08 AD 08 10 D4 C7 43 0A 07 08 AE 08 10 B8 C8 43 0A 07 08 AF 08 10 9C C9 43 0A 07 08 B0 08 10 80 CA 43 0A 07 08 B1 08 10 E4 CA 43 0A 07 08 B2 08 10 C8 CB 43 0A 07 08 B3 08 10 AC CC 43 0A 07 08 B4 08 10 90 CD 43 0A 07 08 B5 08 10 F4 CD 43 0A 07 08 B6 08 10 D8 CE 43
+[13:21:26 INF] Sending sequenced main message seq 204 with 1 packet(s), isEncrypted True, encryptedByte 2, total bytes 603
+[13:21:26 INF] Sending main message bytes: CC 00 00 56 02 EB 71 52 02 0A 07 08 E9 07 10 C4 92 43 0A 07 08 F0 07 10 80 98 43 0A 07 08 F1 07 10 E4 98 43 0A 0D 08 F5 07 10 F4 9B 43 20 D6 B3 F3 D8 06 0A 0D 08 F7 07 10 BC 9D 43 20 D6 B3 F3 D8 06 0A 07 08 F9 07 10 84 9F 43 0A 0D 08 FD 07 10 94 A2 43 20 D6 B3 F3 D8 06 0A 07 08 FE 07 10 F8 A2 43 0A 0D 08 FF 07 10 DC A3 43 20 D6 B3 F3 D8 06 0A 07 08 80 08 10 C0 A4 43 0A 0D 08 81 08 10 A5 A5 43 20 D6 B3 F3 D8 06 0A 07 08 82 08 10 89 A6 43 0A 0D 08 83 08 10 EC A6 43 20 D6 B3 F3 D8 06 0A 07 08 84 08 10 D0 A7 43 0A 07 08 85 08 10 B4 A8 43 0A 07 08 88 08 10 E0 AA 43 0A 07 08 89 08 10 C4 AB 43 0A 07 08 8A 08 10 A9 AC 43 0A 07 08 8B 08 10 8C AD 43 0A 07 08 8C 08 10 F0 AD 43 0A 07 08 8D 08 10 D4 AE 43 0A 07 08 8E 08 10 B8 AF 43 0A 0A 08 8F 08 10 9D B0 43 18 91 02 0A 07 08 90 08 10 80 B1 43 0A 07 08 91 08 10 E4 B1 43 0A 07 08 92 08 10 C8 B2 43 0A 07 08 93 08 10 AC B3 43 0A 07 08 94 08 10 90 B4 43 0A 07 08 95 08 10 F4 B4 43 0A 07 08 97 08 10 BD B6 43 0A 07 08 98 08 10 A0 B7 43 0A 07 08 99 08 10 84 B8 43 0A 07 08 9A 08 10 E8 B8 43 0A 07 08 9B 08 10 CC B9 43 0A 0A 08 9C 08 10 B3 BA 43 18 91 02 0A 07 08 9D 08 10 94 BB 43 0A 0A 08 9E 08 10 F9 BB 43 18 91 02 0A 07 08 9F 08 10 DC BC 43 0A 07 08 A0 08 10 C0 BD 43 0A 07 08 A1 08 10 A4 BE 43 0A 07 08 A2 08 10 88 BF 43 0A 07 08 A3 08 10 EC BF 43 0A 07 08 A4 08 10 D0 C0 43 0A 07 08 A5 08 10 B4 C1 43 0A 07 08 A6 08 10 98 C2 43 0A 07 08 A7 08 10 FC C2 43 0A 07 08 A8 08 10 E0 C3 43 0A 07 08 A9 08 10 C4 C4 43 0A 07 08 AA 08 10 A8 C5 43 0A 07 08 AB 08 10 8C C6 43 0A 07 08 AC 08 10 F0 C6 43 0A 07 08 AD 08 10 D4 C7 43 0A 07 08 AE 08 10 B8 C8 43 0A 07 08 AF 08 10 9C C9 43 0A 07 08 B0 08 10 80 CA 43 0A 07 08 B1 08 10 E4 CA 43 0A 07 08 B2 08 10 C8 CB 43 0A 07 08 B3 08 10 AC CC 43 0A 07 08 B4 08 10 90 CD 43 0A 07 08 B5 08 10 F4 CD 43 0A 07 08 B6 08 10 D8 CE 43
+[13:21:26 INF] Sending IMessage(s):
+MsgScLobbyGetGunSetting: { "guns": [ { "gunId": 1001, "costumeId": 1100100 }, { "gunId": 1008, "costumeId": 1100800 }, { "gunId": 1009, "costumeId": 1100900 }, { "gunId": 1013, "costumeId": 1101300, "PFPHNDEDJHN": "1797052886" }, { "gunId": 1015, "costumeId": 1101500, "PFPHNDEDJHN": "1797052886" }, { "gunId": 1017, "costumeId": 1101700 }, { "gunId": 1021, "costumeId": 1102100, "PFPHNDEDJHN": "1797052886" }, { "gunId": 1022, "costumeId": 1102200 }, { "gunId": 1023, "costumeId": 1102300, "PFPHNDEDJHN": "1797052886" }, { "gunId": 1024, "costumeId": 1102400 }, { "gunId": 1025, "costumeId": 1102501, "PFPHNDEDJHN": "1797052886" }, { "gunId": 1026, "costumeId": 1102601 }, { "gunId": 1027, "costumeId": 1102700, "PFPHNDEDJHN": "1797052886" }, { "gunId": 1028, "costumeId": 1102800 }, { "gunId": 1029, "costumeId": 1102900 }, { "gunId": 1032, "costumeId": 1103200 }, { "gunId": 1033, "costumeId": 1103300 }, { "gunId": 1034, "costumeId": 1103401 }, { "gunId": 1035, "costumeId": 1103500 }, { "gunId": 1036, "costumeId": 1103600 }, { "gunId": 1037, "costumeId": 1103700 }, { "gunId": 1038, "costumeId": 1103800 }, { "gunId": 1039, "costumeId": 1103901, "costumeParts": 273 }, { "gunId": 1040, "costumeId": 1104000 }, { "gunId": 1041, "costumeId": 1104100 }, { "gunId": 1042, "costumeId": 1104200 }, { "gunId": 1043, "costumeId": 1104300 }, { "gunId": 1044, "costumeId": 1104400 }, { "gunId": 1045, "costumeId": 1104500 }, { "gunId": 1047, "costumeId": 1104701 }, { "gunId": 1048, "costumeId": 1104800 }, { "gunId": 1049, "costumeId": 1104900 }, { "gunId": 1050, "costumeId": 1105000 }, { "gunId": 1051, "costumeId": 1105100 }, { "gunId": 1052, "costumeId": 1105203, "costumeParts": 273 }, { "gunId": 1053, "costumeId": 1105300 }, { "gunId": 1054, "costumeId": 1105401, "costumeParts": 273 }, { "gunId": 1055, "costumeId": 1105500 }, { "gunId": 1056, "costumeId": 1105600 }, { "gunId": 1057, "costumeId": 1105700 }, { "gunId": 1058, "costumeId": 1105800 }, { "gunId": 1059, "costumeId": 1105900 }, { "gunId": 1060, "costumeId": 1106000 }, { "gunId": 1061, "costumeId": 1106100 }, { "gunId": 1062, "costumeId": 1106200 }, { "gunId": 1063, "costumeId": 1106300 }, { "gunId": 1064, "costumeId": 1106400 }, { "gunId": 1065, "costumeId": 1106500 }, { "gunId": 1066, "costumeId": 1106600 }, { "gunId": 1067, "costumeId": 1106700 }, { "gunId": 1068, "costumeId": 1106800 }, { "gunId": 1069, "costumeId": 1106900 }, { "gunId": 1070, "costumeId": 1107000 }, { "gunId": 1071, "costumeId": 1107100 }, { "gunId": 1072, "costumeId": 1107200 }, { "gunId": 1073, "costumeId": 1107300 }, { "gunId": 1074, "costumeId": 1107400 }, { "gunId": 1075, "costumeId": 1107500 }, { "gunId": 1076, "costumeId": 1107600 }, { "gunId": 1077, "costumeId": 1107700 }, { "gunId": 1078, "costumeId": 1107800 } ] }
+[13:21:26 INF] HTTP POST /dig_bak responded 200 in 0.1243 ms
+[13:21:28 INF] HTTP POST /dig_bak responded 200 in 0.0774 ms
+[13:21:29 INF] HTTP POST /dig_bak responded 200 in 0.0605 ms
+[13:21:31 INF] HTTP POST /dig_bak responded 200 in 0.0607 ms
+[13:21:47 INF] HTTP POST /dig_bak responded 200 in 0.1487 ms
+[13:21:49 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:21:49 INF] Received packet raw bytes: 61 2B 07 00 08 80 08 10 C1 A4 43
+[13:21:49 INF] Received packet payload bytes: 08 80 08 10 C1 A4 43
+[13:21:49 INF] Receiving sequenced main message seq 205 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:21:49 INF] Receiving main message bytes: CD 00 00 0B 00 61 2B 07 00 08 80 08 10 C1 A4 43
+[13:21:49 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1024, "costumeId": 1102401 }
+[13:21:49 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:21:49 INF] Sending packet raw bytes: 62 2B 07 00 08 80 08 10 C1 A4 43
+[13:21:49 INF] Sending packet payload bytes: 08 80 08 10 C1 A4 43
+[13:21:49 INF] Sending sequenced main message seq 205 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:21:49 INF] Sending main message bytes: CD 00 00 0B 00 62 2B 07 00 08 80 08 10 C1 A4 43
+[13:21:49 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1024, "costumeId": 1102401 }
+[13:21:49 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:21:49 INF] Received packet raw bytes: 79 27 00 00
+[13:21:49 INF] Received packet payload bytes: 
+[13:21:49 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:21:49 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:21:49 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:21:49 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:21:49 INF] Sending packet raw bytes: 7A 27 07 00 08 9B 93 CD C5 A6 34
+[13:21:49 INF] Sending packet payload bytes: 08 9B 93 CD C5 A6 34
+[13:21:49 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:21:49 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 9B 93 CD C5 A6 34
+[13:21:49 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052909979" }
+[13:22:05 INF] HTTP POST /dig_bak responded 200 in 0.0751 ms
+[13:22:17 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:22:17 INF] Received packet raw bytes: 61 2B 07 00 08 F9 07 10 85 9F 43
+[13:22:17 INF] Received packet payload bytes: 08 F9 07 10 85 9F 43
+[13:22:17 INF] Receiving sequenced main message seq 206 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:22:17 INF] Receiving main message bytes: CE 00 00 0B 00 61 2B 07 00 08 F9 07 10 85 9F 43
+[13:22:17 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1017, "costumeId": 1101701 }
+[13:22:17 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:22:17 INF] Sending packet raw bytes: 62 2B 07 00 08 F9 07 10 85 9F 43
+[13:22:17 INF] Sending packet payload bytes: 08 F9 07 10 85 9F 43
+[13:22:17 INF] Sending sequenced main message seq 206 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:22:17 INF] Sending main message bytes: CE 00 00 0B 00 62 2B 07 00 08 F9 07 10 85 9F 43
+[13:22:17 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1017, "costumeId": 1101701 }
+[13:22:18 INF] HTTP POST /dig_bak responded 200 in 0.0746 ms
+[13:22:19 INF] HTTP POST /index responded 200 in 0.1095 ms
+[13:22:19 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:22:19 INF] Received packet raw bytes: 79 27 00 00
+[13:22:19 INF] Received packet payload bytes: 
+[13:22:19 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:22:19 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:22:19 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:22:19 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:22:19 INF] Sending packet raw bytes: 7A 27 07 00 08 D1 FD CE C5 A6 34
+[13:22:19 INF] Sending packet payload bytes: 08 D1 FD CE C5 A6 34
+[13:22:19 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:22:19 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 D1 FD CE C5 A6 34
+[13:22:19 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052939985" }
+[13:22:25 INF] HTTP POST /dig_bak responded 200 in 0.0944 ms
+[13:22:34 INF] HTTP POST /dig_bak responded 200 in 0.0585 ms
+[13:22:42 INF] HTTP POST /dig_bak responded 200 in 0.0707 ms
+[13:22:49 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:22:49 INF] Received packet raw bytes: 79 27 00 00
+[13:22:49 INF] Received packet payload bytes: 
+[13:22:49 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:22:49 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:22:49 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:22:49 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:22:49 INF] Sending packet raw bytes: 7A 27 07 00 08 83 E8 D0 C5 A6 34
+[13:22:49 INF] Sending packet payload bytes: 08 83 E8 D0 C5 A6 34
+[13:22:49 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:22:49 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 83 E8 D0 C5 A6 34
+[13:22:49 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052969987" }
+[13:22:52 INF] HTTP POST /dig_bak responded 200 in 0.0556 ms
+[13:23:01 INF] HTTP POST /dig_bak responded 200 in 0.0602 ms
+[13:23:06 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:23:06 INF] Received packet raw bytes: 61 2B 07 00 08 84 08 10 D1 A7 43
+[13:23:06 INF] Received packet payload bytes: 08 84 08 10 D1 A7 43
+[13:23:06 INF] Receiving sequenced main message seq 207 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:23:06 INF] Receiving main message bytes: CF 00 00 0B 00 61 2B 07 00 08 84 08 10 D1 A7 43
+[13:23:06 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1028, "costumeId": 1102801 }
+[13:23:06 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:23:06 INF] Sending packet raw bytes: 62 2B 07 00 08 84 08 10 D1 A7 43
+[13:23:06 INF] Sending packet payload bytes: 08 84 08 10 D1 A7 43
+[13:23:06 INF] Sending sequenced main message seq 207 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:23:06 INF] Sending main message bytes: CF 00 00 0B 00 62 2B 07 00 08 84 08 10 D1 A7 43
+[13:23:06 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1028, "costumeId": 1102801 }
+[13:23:10 INF] HTTP POST /dig_bak responded 200 in 0.0805 ms
+[13:23:17 INF] HTTP POST /dig_bak responded 200 in 0.0725 ms
+[13:23:19 INF] HTTP POST /index responded 200 in 0.0577 ms
+[13:23:19 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:23:19 INF] Received packet raw bytes: 79 27 00 00
+[13:23:19 INF] Received packet payload bytes: 
+[13:23:19 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:23:19 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:23:19 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:23:19 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:23:19 INF] Sending packet raw bytes: 7A 27 07 00 08 BD D2 D2 C5 A6 34
+[13:23:19 INF] Sending packet payload bytes: 08 BD D2 D2 C5 A6 34
+[13:23:19 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:23:19 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 BD D2 D2 C5 A6 34
+[13:23:19 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797052999997" }
+[13:23:29 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:23:29 INF] Received packet raw bytes: 94 2B 0C 00 08 97 08 10 BF B6 43 18 A3 42 20 02
+[13:23:29 INF] Received packet payload bytes: 08 97 08 10 BF B6 43 18 A3 42 20 02
+[13:23:29 INF] Receiving sequenced main message seq 208 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:23:29 INF] Receiving main message bytes: D0 00 00 10 00 94 2B 0C 00 08 97 08 10 BF B6 43 18 A3 42 20 02
+[13:23:29 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1047, "costumeId": 1104703, "costumeParts": 8483, "LLLFHFLGNCH": "Barrack" }
+[13:23:29 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:23:29 INF] Sending packet raw bytes: 95 2B 09 00 08 BF B6 43 10 A3 42 18 02
+[13:23:29 INF] Sending packet payload bytes: 08 BF B6 43 10 A3 42 18 02
+[13:23:29 INF] Sending sequenced main message seq 208 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:23:29 INF] Sending main message bytes: D0 00 00 0D 00 95 2B 09 00 08 BF B6 43 10 A3 42 18 02
+[13:23:29 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1104703, "costumeParts": 8483, "LLLFHFLGNCH": "Barrack" }
+[13:23:33 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:23:33 INF] Received packet raw bytes: 61 2B 07 00 08 97 08 10 BF B6 43
+[13:23:33 INF] Received packet payload bytes: 08 97 08 10 BF B6 43
+[13:23:33 INF] Receiving sequenced main message seq 209 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:23:33 INF] Receiving main message bytes: D1 00 00 0B 00 61 2B 07 00 08 97 08 10 BF B6 43
+[13:23:33 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1047, "costumeId": 1104703 }
+[13:23:33 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:23:33 INF] Sending packet raw bytes: 62 2B 07 00 08 97 08 10 BF B6 43
+[13:23:33 INF] Sending packet payload bytes: 08 97 08 10 BF B6 43
+[13:23:33 INF] Sending sequenced main message seq 209 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:23:33 INF] Sending main message bytes: D1 00 00 0B 00 62 2B 07 00 08 97 08 10 BF B6 43
+[13:23:33 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1047, "costumeId": 1104703 }
+[13:23:38 INF] HTTP POST /dig_bak responded 200 in 0.2905 ms
+[13:23:40 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:23:40 INF] Received packet raw bytes: 61 2B 07 00 08 9B 08 10 CD B9 43
+[13:23:40 INF] Received packet payload bytes: 08 9B 08 10 CD B9 43
+[13:23:40 INF] Receiving sequenced main message seq 210 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:23:40 INF] Receiving main message bytes: D2 00 00 0B 00 61 2B 07 00 08 9B 08 10 CD B9 43
+[13:23:40 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1051, "costumeId": 1105101 }
+[13:23:40 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:23:40 INF] Sending packet raw bytes: 62 2B 07 00 08 9B 08 10 CD B9 43
+[13:23:40 INF] Sending packet payload bytes: 08 9B 08 10 CD B9 43
+[13:23:40 INF] Sending sequenced main message seq 210 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:23:40 INF] Sending main message bytes: D2 00 00 0B 00 62 2B 07 00 08 9B 08 10 CD B9 43
+[13:23:40 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1051, "costumeId": 1105101 }
+[13:23:49 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:23:49 INF] Received packet raw bytes: 79 27 00 00
+[13:23:49 INF] Received packet payload bytes: 
+[13:23:49 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:23:49 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:23:49 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:23:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:23:50 INF] Sending packet raw bytes: 7A 27 07 00 08 EF BC D4 C5 A6 34
+[13:23:50 INF] Sending packet payload bytes: 08 EF BC D4 C5 A6 34
+[13:23:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:23:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 EF BC D4 C5 A6 34
+[13:23:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053029999" }
+[13:23:51 INF] HTTP POST /dig_bak responded 200 in 0.1841 ms
+[13:23:59 INF] HTTP POST /dig_bak responded 200 in 0.1997 ms
+[13:24:02 INF] HTTP POST /dig_bak responded 200 in 0.3692 ms
+[13:24:19 INF] HTTP POST /index responded 200 in 0.1386 ms
+[13:24:19 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:24:19 INF] Received packet raw bytes: 79 27 00 00
+[13:24:19 INF] Received packet payload bytes: 
+[13:24:19 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:24:19 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:24:19 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:24:19 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:24:19 INF] Sending packet raw bytes: 7A 27 07 00 08 9D A7 D6 C5 A6 34
+[13:24:19 INF] Sending packet payload bytes: 08 9D A7 D6 C5 A6 34
+[13:24:19 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:24:19 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 9D A7 D6 C5 A6 34
+[13:24:19 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053059997" }
+[13:24:21 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:24:21 INF] Received packet raw bytes: 94 2B 0C 00 08 FF 07 10 DD A3 43 18 A2 04 20 02
+[13:24:21 INF] Received packet payload bytes: 08 FF 07 10 DD A3 43 18 A2 04 20 02
+[13:24:21 INF] Receiving sequenced main message seq 211 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:24:21 INF] Receiving main message bytes: D3 00 00 10 00 94 2B 0C 00 08 FF 07 10 DD A3 43 18 A2 04 20 02
+[13:24:21 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1023, "costumeId": 1102301, "costumeParts": 546, "LLLFHFLGNCH": "Barrack" }
+[13:24:21 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:24:21 INF] Sending packet raw bytes: 95 2B 09 00 08 DD A3 43 10 A2 04 18 02
+[13:24:21 INF] Sending packet payload bytes: 08 DD A3 43 10 A2 04 18 02
+[13:24:21 INF] Sending sequenced main message seq 211 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:24:21 INF] Sending main message bytes: D3 00 00 0D 00 95 2B 09 00 08 DD A3 43 10 A2 04 18 02
+[13:24:21 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1102301, "costumeParts": 546, "LLLFHFLGNCH": "Barrack" }
+[13:24:24 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:24:24 INF] Received packet raw bytes: 61 2B 07 00 08 FF 07 10 DD A3 43
+[13:24:24 INF] Received packet payload bytes: 08 FF 07 10 DD A3 43
+[13:24:24 INF] Receiving sequenced main message seq 212 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:24:24 INF] Receiving main message bytes: D4 00 00 0B 00 61 2B 07 00 08 FF 07 10 DD A3 43
+[13:24:24 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1023, "costumeId": 1102301 }
+[13:24:24 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:24:24 INF] Sending packet raw bytes: 62 2B 07 00 08 FF 07 10 DD A3 43
+[13:24:24 INF] Sending packet payload bytes: 08 FF 07 10 DD A3 43
+[13:24:24 INF] Sending sequenced main message seq 212 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:24:24 INF] Sending main message bytes: D4 00 00 0B 00 62 2B 07 00 08 FF 07 10 DD A3 43
+[13:24:24 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1023, "costumeId": 1102301 }
+[13:24:29 INF] HTTP POST /dig_bak responded 200 in 0.1162 ms
+[13:24:34 INF] HTTP POST /dig_bak responded 200 in 0.0772 ms
+[13:24:42 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:24:42 INF] Received packet raw bytes: 94 2B 0C 00 08 9E 08 10 F9 BB 43 18 B3 02 20 02
+[13:24:42 INF] Received packet payload bytes: 08 9E 08 10 F9 BB 43 18 B3 02 20 02
+[13:24:42 INF] Receiving sequenced main message seq 213 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:24:42 INF] Receiving main message bytes: D5 00 00 10 00 94 2B 0C 00 08 9E 08 10 F9 BB 43 18 B3 02 20 02
+[13:24:42 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1054, "costumeId": 1105401, "costumeParts": 307, "LLLFHFLGNCH": "Barrack" }
+[13:24:42 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:24:42 INF] Sending packet raw bytes: 95 2B 09 00 08 F9 BB 43 10 B3 02 18 02
+[13:24:42 INF] Sending packet payload bytes: 08 F9 BB 43 10 B3 02 18 02
+[13:24:42 INF] Sending sequenced main message seq 213 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:24:42 INF] Sending main message bytes: D5 00 00 0D 00 95 2B 09 00 08 F9 BB 43 10 B3 02 18 02
+[13:24:42 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1105401, "costumeParts": 307, "LLLFHFLGNCH": "Barrack" }
+[13:24:49 INF] HTTP POST /dig_bak responded 200 in 0.0545 ms
+[13:24:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:24:50 INF] Received packet raw bytes: 79 27 00 00
+[13:24:50 INF] Received packet payload bytes: 
+[13:24:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:24:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:24:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:24:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:24:50 INF] Sending packet raw bytes: 7A 27 07 00 08 D7 91 D8 C5 A6 34
+[13:24:50 INF] Sending packet payload bytes: 08 D7 91 D8 C5 A6 34
+[13:24:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:24:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 D7 91 D8 C5 A6 34
+[13:24:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053090007" }
+[13:24:53 INF] HTTP POST /dig_bak responded 200 in 0.0699 ms
+[13:25:05 INF] HTTP POST /dig_bak responded 200 in 0.0681 ms
+[13:25:10 INF] HTTP POST /dig_bak responded 200 in 0.0534 ms
+[13:25:19 INF] HTTP POST /index responded 200 in 0.0705 ms
+[13:25:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:25:20 INF] Received packet raw bytes: 79 27 00 00
+[13:25:20 INF] Received packet payload bytes: 
+[13:25:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:25:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:25:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:25:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:25:20 INF] Sending packet raw bytes: 7A 27 07 00 08 8A FC D9 C5 A6 34
+[13:25:20 INF] Sending packet payload bytes: 08 8A FC D9 C5 A6 34
+[13:25:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:25:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 8A FC D9 C5 A6 34
+[13:25:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053120010" }
+[13:25:24 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:25:24 INF] Received packet raw bytes: 94 2B 0C 00 08 8F 08 10 9D B0 43 18 91 04 20 02
+[13:25:24 INF] Received packet payload bytes: 08 8F 08 10 9D B0 43 18 91 04 20 02
+[13:25:24 INF] Receiving sequenced main message seq 214 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:25:24 INF] Receiving main message bytes: D6 00 00 10 00 94 2B 0C 00 08 8F 08 10 9D B0 43 18 91 04 20 02
+[13:25:24 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1039, "costumeId": 1103901, "costumeParts": 529, "LLLFHFLGNCH": "Barrack" }
+[13:25:24 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:25:24 INF] Sending packet raw bytes: 95 2B 09 00 08 9D B0 43 10 91 04 18 02
+[13:25:24 INF] Sending packet payload bytes: 08 9D B0 43 10 91 04 18 02
+[13:25:24 INF] Sending sequenced main message seq 214 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:25:24 INF] Sending main message bytes: D6 00 00 0D 00 95 2B 09 00 08 9D B0 43 10 91 04 18 02
+[13:25:24 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1103901, "costumeParts": 529, "LLLFHFLGNCH": "Barrack" }
+[13:25:26 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:25:26 INF] Received packet raw bytes: 61 2B 07 00 08 8F 08 10 9D B0 43
+[13:25:26 INF] Received packet payload bytes: 08 8F 08 10 9D B0 43
+[13:25:26 INF] Receiving sequenced main message seq 215 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:25:26 INF] Receiving main message bytes: D7 00 00 0B 00 61 2B 07 00 08 8F 08 10 9D B0 43
+[13:25:26 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1039, "costumeId": 1103901 }
+[13:25:26 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:25:26 INF] Sending packet raw bytes: 62 2B 07 00 08 8F 08 10 9D B0 43
+[13:25:26 INF] Sending packet payload bytes: 08 8F 08 10 9D B0 43
+[13:25:26 INF] Sending sequenced main message seq 215 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:25:26 INF] Sending main message bytes: D7 00 00 0B 00 62 2B 07 00 08 8F 08 10 9D B0 43
+[13:25:26 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1039, "costumeId": 1103901 }
+[13:25:31 INF] HTTP POST /dig_bak responded 200 in 0.0579 ms
+[13:25:37 INF] HTTP POST /dig_bak responded 200 in 0.0787 ms
+[13:25:42 INF] HTTP POST /dig_bak responded 200 in 0.1095 ms
+[13:25:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:25:50 INF] Received packet raw bytes: 79 27 00 00
+[13:25:50 INF] Received packet payload bytes: 
+[13:25:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:25:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:25:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:25:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:25:50 INF] Sending packet raw bytes: 7A 27 07 00 08 BA E6 DB C5 A6 34
+[13:25:50 INF] Sending packet payload bytes: 08 BA E6 DB C5 A6 34
+[13:25:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:25:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 BA E6 DB C5 A6 34
+[13:25:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053150010" }
+[13:25:53 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:25:53 INF] Received packet raw bytes: 94 2B 0C 00 08 A1 08 10 A6 BE 43 18 92 04 20 02
+[13:25:53 INF] Received packet payload bytes: 08 A1 08 10 A6 BE 43 18 92 04 20 02
+[13:25:53 INF] Receiving sequenced main message seq 216 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:25:53 INF] Receiving main message bytes: D8 00 00 10 00 94 2B 0C 00 08 A1 08 10 A6 BE 43 18 92 04 20 02
+[13:25:53 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1057, "costumeId": 1105702, "costumeParts": 530, "LLLFHFLGNCH": "Barrack" }
+[13:25:53 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:25:53 INF] Sending packet raw bytes: 95 2B 09 00 08 A6 BE 43 10 92 04 18 02
+[13:25:53 INF] Sending packet payload bytes: 08 A6 BE 43 10 92 04 18 02
+[13:25:53 INF] Sending sequenced main message seq 216 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:25:53 INF] Sending main message bytes: D8 00 00 0D 00 95 2B 09 00 08 A6 BE 43 10 92 04 18 02
+[13:25:53 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1105702, "costumeParts": 530, "LLLFHFLGNCH": "Barrack" }
+[13:25:58 INF] HTTP POST /dig_bak responded 200 in 0.0575 ms
+[13:26:10 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:26:10 INF] Received packet raw bytes: 94 2B 0C 00 08 A1 08 10 A5 BE 43 18 B3 04 20 02
+[13:26:10 INF] Received packet payload bytes: 08 A1 08 10 A5 BE 43 18 B3 04 20 02
+[13:26:10 INF] Receiving sequenced main message seq 217 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:26:10 INF] Receiving main message bytes: D9 00 00 10 00 94 2B 0C 00 08 A1 08 10 A5 BE 43 18 B3 04 20 02
+[13:26:10 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1057, "costumeId": 1105701, "costumeParts": 563, "LLLFHFLGNCH": "Barrack" }
+[13:26:10 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:26:10 INF] Sending packet raw bytes: 95 2B 09 00 08 A5 BE 43 10 B3 04 18 02
+[13:26:10 INF] Sending packet payload bytes: 08 A5 BE 43 10 B3 04 18 02
+[13:26:10 INF] Sending sequenced main message seq 217 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:26:10 INF] Sending main message bytes: D9 00 00 0D 00 95 2B 09 00 08 A5 BE 43 10 B3 04 18 02
+[13:26:10 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1105701, "costumeParts": 563, "LLLFHFLGNCH": "Barrack" }
+[13:26:16 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:26:16 INF] Received packet raw bytes: 94 2B 0C 00 08 A1 08 10 A5 BE 43 18 93 02 20 02
+[13:26:16 INF] Received packet payload bytes: 08 A1 08 10 A5 BE 43 18 93 02 20 02
+[13:26:16 INF] Receiving sequenced main message seq 218 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:26:16 INF] Receiving main message bytes: DA 00 00 10 00 94 2B 0C 00 08 A1 08 10 A5 BE 43 18 93 02 20 02
+[13:26:16 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1057, "costumeId": 1105701, "costumeParts": 275, "LLLFHFLGNCH": "Barrack" }
+[13:26:16 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:26:16 INF] Sending packet raw bytes: 95 2B 09 00 08 A5 BE 43 10 93 02 18 02
+[13:26:16 INF] Sending packet payload bytes: 08 A5 BE 43 10 93 02 18 02
+[13:26:16 INF] Sending sequenced main message seq 218 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:26:16 INF] Sending main message bytes: DA 00 00 0D 00 95 2B 09 00 08 A5 BE 43 10 93 02 18 02
+[13:26:16 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1105701, "costumeParts": 275, "LLLFHFLGNCH": "Barrack" }
+[13:26:19 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:26:19 INF] Received packet raw bytes: 61 2B 07 00 08 A1 08 10 A5 BE 43
+[13:26:19 INF] Received packet payload bytes: 08 A1 08 10 A5 BE 43
+[13:26:19 INF] Receiving sequenced main message seq 219 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:26:19 INF] Receiving main message bytes: DB 00 00 0B 00 61 2B 07 00 08 A1 08 10 A5 BE 43
+[13:26:19 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1057, "costumeId": 1105701 }
+[13:26:19 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:26:19 INF] Sending packet raw bytes: 62 2B 07 00 08 A1 08 10 A5 BE 43
+[13:26:19 INF] Sending packet payload bytes: 08 A1 08 10 A5 BE 43
+[13:26:19 INF] Sending sequenced main message seq 219 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:26:19 INF] Sending main message bytes: DB 00 00 0B 00 62 2B 07 00 08 A1 08 10 A5 BE 43
+[13:26:19 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1057, "costumeId": 1105701 }
+[13:26:19 INF] HTTP POST /index responded 200 in 0.1110 ms
+[13:26:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:26:20 INF] Received packet raw bytes: 79 27 00 00
+[13:26:20 INF] Received packet payload bytes: 
+[13:26:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:26:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:26:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:26:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:26:20 INF] Sending packet raw bytes: 7A 27 07 00 08 F2 D0 DD C5 A6 34
+[13:26:20 INF] Sending packet payload bytes: 08 F2 D0 DD C5 A6 34
+[13:26:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:26:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 F2 D0 DD C5 A6 34
+[13:26:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053180018" }
+[13:26:27 INF] HTTP POST /dig_bak responded 200 in 0.0678 ms
+[13:26:30 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:26:30 INF] Received packet raw bytes: 61 2B 07 00 08 83 08 10 ED A6 43
+[13:26:30 INF] Received packet payload bytes: 08 83 08 10 ED A6 43
+[13:26:30 INF] Receiving sequenced main message seq 220 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:26:30 INF] Receiving main message bytes: DC 00 00 0B 00 61 2B 07 00 08 83 08 10 ED A6 43
+[13:26:30 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1027, "costumeId": 1102701 }
+[13:26:30 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:26:30 INF] Sending packet raw bytes: 62 2B 07 00 08 83 08 10 ED A6 43
+[13:26:30 INF] Sending packet payload bytes: 08 83 08 10 ED A6 43
+[13:26:30 INF] Sending sequenced main message seq 220 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:26:30 INF] Sending main message bytes: DC 00 00 0B 00 62 2B 07 00 08 83 08 10 ED A6 43
+[13:26:30 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1027, "costumeId": 1102701 }
+[13:26:34 INF] HTTP POST /dig_bak responded 200 in 0.0670 ms
+[13:26:40 INF] HTTP POST /dig_bak responded 200 in 0.0539 ms
+[13:26:46 INF] HTTP POST /dig_bak responded 200 in 0.0542 ms
+[13:26:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:26:50 INF] Received packet raw bytes: 79 27 00 00
+[13:26:50 INF] Received packet payload bytes: 
+[13:26:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:26:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:26:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:26:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:26:50 INF] Sending packet raw bytes: 7A 27 07 00 08 AD BB DF C5 A6 34
+[13:26:50 INF] Sending packet payload bytes: 08 AD BB DF C5 A6 34
+[13:26:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:26:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 AD BB DF C5 A6 34
+[13:26:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053210029" }
+[13:26:53 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:26:53 INF] Received packet raw bytes: 94 2B 0C 00 08 9F 08 10 DE BC 43 18 92 02 20 02
+[13:26:53 INF] Received packet payload bytes: 08 9F 08 10 DE BC 43 18 92 02 20 02
+[13:26:53 INF] Receiving sequenced main message seq 221 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:26:53 INF] Receiving main message bytes: DD 00 00 10 00 94 2B 0C 00 08 9F 08 10 DE BC 43 18 92 02 20 02
+[13:26:53 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1055, "costumeId": 1105502, "costumeParts": 274, "LLLFHFLGNCH": "Barrack" }
+[13:26:53 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:26:53 INF] Sending packet raw bytes: 95 2B 09 00 08 DE BC 43 10 92 02 18 02
+[13:26:53 INF] Sending packet payload bytes: 08 DE BC 43 10 92 02 18 02
+[13:26:53 INF] Sending sequenced main message seq 221 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:26:53 INF] Sending main message bytes: DD 00 00 0D 00 95 2B 09 00 08 DE BC 43 10 92 02 18 02
+[13:26:53 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1105502, "costumeParts": 274, "LLLFHFLGNCH": "Barrack" }
+[13:26:58 INF] HTTP POST /dig_bak responded 200 in 0.1028 ms
+[13:27:00 INF] Received sequenced packet raw msg id 11105, resolved msg id MsgCsGunCostume (11105), proto CS_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:27:00 INF] Received packet raw bytes: 61 2B 07 00 08 A3 08 10 ED BF 43
+[13:27:00 INF] Received packet payload bytes: 08 A3 08 10 ED BF 43
+[13:27:00 INF] Receiving sequenced main message seq 222 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:27:00 INF] Receiving main message bytes: DE 00 00 0B 00 61 2B 07 00 08 A3 08 10 ED BF 43
+[13:27:00 INF] Receiving IMessage(s):
+MsgCsGunCostume: { "gunId": 1059, "costumeId": 1105901 }
+[13:27:00 INF] Sending sequenced packet raw msg id 11106, resolved msg id MsgScGunCostume (11106), proto SC_GunCostume, translated proto class <missing>, payload length 7, raw length 11
+[13:27:00 INF] Sending packet raw bytes: 62 2B 07 00 08 A3 08 10 ED BF 43
+[13:27:00 INF] Sending packet payload bytes: 08 A3 08 10 ED BF 43
+[13:27:00 INF] Sending sequenced main message seq 222 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:27:00 INF] Sending main message bytes: DE 00 00 0B 00 62 2B 07 00 08 A3 08 10 ED BF 43
+[13:27:00 INF] Sending IMessage(s):
+MsgScGunCostume: { "gunId": 1059, "costumeId": 1105901 }
+[13:27:05 INF] HTTP POST /dig_bak responded 200 in 0.0590 ms
+[13:27:07 INF] HTTP POST /dig_bak responded 200 in 0.0661 ms
+[13:27:11 INF] Received sequenced packet raw msg id 11156, resolved msg id MsgCsGunCostumeParts (11156), proto CS_GunCostumeParts, translated proto class <missing>, payload length 12, raw length 16
+[13:27:11 INF] Received packet raw bytes: 94 2B 0C 00 08 AF 08 10 9D C9 43 18 B1 06 20 02
+[13:27:11 INF] Received packet payload bytes: 08 AF 08 10 9D C9 43 18 B1 06 20 02
+[13:27:11 INF] Receiving sequenced main message seq 223 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 21
+[13:27:11 INF] Receiving main message bytes: DF 00 00 10 00 94 2B 0C 00 08 AF 08 10 9D C9 43 18 B1 06 20 02
+[13:27:11 INF] Receiving IMessage(s):
+MsgCsGunCostumeParts: { "gunId": 1071, "costumeId": 1107101, "costumeParts": 817, "LLLFHFLGNCH": "Barrack" }
+[13:27:11 INF] Sending sequenced packet raw msg id 11157, resolved msg id MsgScGunCostumeParts (11157), proto SC_GunCostumeParts, translated proto class <missing>, payload length 9, raw length 13
+[13:27:11 INF] Sending packet raw bytes: 95 2B 09 00 08 9D C9 43 10 B1 06 18 02
+[13:27:11 INF] Sending packet payload bytes: 08 9D C9 43 10 B1 06 18 02
+[13:27:11 INF] Sending sequenced main message seq 223 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 18
+[13:27:11 INF] Sending main message bytes: DF 00 00 0D 00 95 2B 09 00 08 9D C9 43 10 B1 06 18 02
+[13:27:11 INF] Sending IMessage(s):
+MsgScGunCostumeParts: { "costumeId": 1107101, "costumeParts": 817, "LLLFHFLGNCH": "Barrack" }
+[13:27:19 INF] HTTP POST /index responded 200 in 0.0551 ms
+[13:27:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:27:20 INF] Received packet raw bytes: 79 27 00 00
+[13:27:20 INF] Received packet payload bytes: 
+[13:27:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:27:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:27:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:27:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:27:20 INF] Sending packet raw bytes: 7A 27 07 00 08 93 A6 E1 C5 A6 34
+[13:27:20 INF] Sending packet payload bytes: 08 93 A6 E1 C5 A6 34
+[13:27:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:27:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 93 A6 E1 C5 A6 34
+[13:27:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053240083" }
+[13:27:32 INF] HTTP POST /dig_bak responded 200 in 0.1546 ms
+[13:27:33 INF] HTTP POST /dig_bak responded 200 in 0.0753 ms
+[13:27:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:27:50 INF] Received packet raw bytes: 79 27 00 00
+[13:27:50 INF] Received packet payload bytes: 
+[13:27:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:27:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:27:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:27:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:27:50 INF] Sending packet raw bytes: 7A 27 07 00 08 98 90 E3 C5 A6 34
+[13:27:50 INF] Sending packet payload bytes: 08 98 90 E3 C5 A6 34
+[13:27:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:27:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 98 90 E3 C5 A6 34
+[13:27:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053270040" }
+[13:27:51 INF] HTTP POST /dig_bak responded 200 in 0.0791 ms
+[13:27:57 INF] HTTP POST /dig_bak responded 200 in 0.0650 ms
+[13:28:12 INF] HTTP POST /dig_bak responded 200 in 0.0785 ms
+[13:28:15 INF] HTTP POST /dig_bak responded 200 in 0.0715 ms
+[13:28:19 INF] HTTP POST /dig_bak responded 200 in 0.0661 ms
+[13:28:19 INF] HTTP POST /index responded 200 in 0.0585 ms
+[13:28:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:28:20 INF] Received packet raw bytes: 79 27 00 00
+[13:28:20 INF] Received packet payload bytes: 
+[13:28:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:28:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:28:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:28:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:28:20 INF] Sending packet raw bytes: 7A 27 07 00 08 CA FA E4 C5 A6 34
+[13:28:20 INF] Sending packet payload bytes: 08 CA FA E4 C5 A6 34
+[13:28:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:28:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 CA FA E4 C5 A6 34
+[13:28:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053300042" }
+[13:28:25 INF] HTTP POST /dig_bak responded 200 in 0.0536 ms
+[13:28:25 INF] HTTP POST /dig_bak responded 200 in 0.0525 ms
+[13:28:25 INF] HTTP POST /dig_bak responded 200 in 0.0637 ms
+[13:28:27 INF] HTTP POST /dig_bak responded 200 in 0.0519 ms
+[13:28:27 INF] Received sequenced packet raw msg id 11402, resolved msg id MsgCsTutorialFinish (11402), proto CS_TutorialFinish, translated proto class <missing>, payload length 4, raw length 8
+[13:28:27 INF] Received packet raw bytes: 8A 2C 04 00 12 02 DD 16
+[13:28:27 INF] Received packet payload bytes: 12 02 DD 16
+[13:28:27 INF] Receiving sequenced main message seq 224 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 13
+[13:28:27 INF] Receiving main message bytes: E0 00 00 08 00 8A 2C 04 00 12 02 DD 16
+[13:28:27 INF] Receiving IMessage(s):
+MsgCsTutorialFinish: { "groupIds": [ 2909 ] }
+[13:28:27 INF] Sending sequenced packet raw msg id 11403, resolved msg id MsgScTutorialFinish (11403), proto SC_TutorialFinish, translated proto class <missing>, payload length 3, raw length 7
+[13:28:27 INF] Sending packet raw bytes: 8B 2C 03 00 08 DD 16
+[13:28:27 INF] Sending packet payload bytes: 08 DD 16
+[13:28:27 INF] Sending sequenced main message seq 224 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:28:27 INF] Sending main message bytes: E0 00 00 07 00 8B 2C 03 00 08 DD 16
+[13:28:27 INF] Sending IMessage(s):
+MsgScTutorialFinish: { "groupId": 2909 }
+[13:28:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:28:50 INF] Received packet raw bytes: 79 27 00 00
+[13:28:50 INF] Received packet payload bytes: 
+[13:28:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:28:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:28:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:28:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:28:50 INF] Sending packet raw bytes: 7A 27 07 00 08 FF E4 E6 C5 A6 34
+[13:28:50 INF] Sending packet payload bytes: 08 FF E4 E6 C5 A6 34
+[13:28:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:28:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 FF E4 E6 C5 A6 34
+[13:28:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053330047" }
+[13:29:00 INF] HTTP POST /dig_bak responded 200 in 0.0637 ms
+[13:29:04 INF] HTTP POST /dig_bak responded 200 in 0.0612 ms
+[13:29:16 INF] HTTP POST /dig_bak responded 200 in 0.0572 ms
+[13:29:16 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:29:16 INF] Received packet raw bytes: 6E 2D 03 00 08 AF 08
+[13:29:16 INF] Received packet payload bytes: 08 AF 08
+[13:29:16 INF] Receiving sequenced main message seq 225 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:29:16 INF] Receiving main message bytes: E1 00 00 07 00 6E 2D 03 00 08 AF 08
+[13:29:16 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1071 }
+[13:29:16 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:29:16 INF] Sending packet raw bytes: 6F 2D 03 00 08 AF 08
+[13:29:16 INF] Sending packet payload bytes: 08 AF 08
+[13:29:16 INF] Sending sequenced main message seq 225 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:29:16 INF] Sending main message bytes: E1 00 00 07 00 6F 2D 03 00 08 AF 08
+[13:29:16 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1071 }
+[13:29:16 INF] Received sequenced packet raw msg id 29162, resolved msg id MsgCsLobbyGetGunSetting (29162), proto CS_LobbyGetGunSetting, translated proto class <missing>, payload length 0, raw length 4
+[13:29:16 INF] Received packet raw bytes: EA 71 00 00
+[13:29:16 INF] Received packet payload bytes: 
+[13:29:16 INF] Receiving sequenced main message seq 226 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:29:16 INF] Receiving main message bytes: E2 00 00 04 00 EA 71 00 00
+[13:29:16 INF] Receiving IMessage(s):
+MsgCsLobbyGetGunSetting: { }
+[13:29:16 INF] Sending sequenced packet raw msg id 29163, resolved msg id MsgScLobbyGetGunSetting (29163), proto SC_LobbyGetGunSetting, translated proto class <missing>, payload length 594, raw length 598
+[13:29:16 INF] Sending packet raw bytes: EB 71 52 02 0A 07 08 E9 07 10 C4 92 43 0A 07 08 F0 07 10 80 98 43 0A 07 08 F1 07 10 E4 98 43 0A 0D 08 F5 07 10 F4 9B 43 20 AC B7 F3 D8 06 0A 0D 08 F7 07 10 BC 9D 43 20 AC B7 F3 D8 06 0A 07 08 F9 07 10 84 9F 43 0A 0D 08 FD 07 10 94 A2 43 20 AC B7 F3 D8 06 0A 07 08 FE 07 10 F8 A2 43 0A 0D 08 FF 07 10 DC A3 43 20 AC B7 F3 D8 06 0A 07 08 80 08 10 C0 A4 43 0A 0D 08 81 08 10 A5 A5 43 20 AC B7 F3 D8 06 0A 07 08 82 08 10 89 A6 43 0A 0D 08 83 08 10 EC A6 43 20 AC B7 F3 D8 06 0A 07 08 84 08 10 D0 A7 43 0A 07 08 85 08 10 B4 A8 43 0A 07 08 88 08 10 E0 AA 43 0A 07 08 89 08 10 C4 AB 43 0A 07 08 8A 08 10 A9 AC 43 0A 07 08 8B 08 10 8C AD 43 0A 07 08 8C 08 10 F0 AD 43 0A 07 08 8D 08 10 D4 AE 43 0A 07 08 8E 08 10 B8 AF 43 0A 0A 08 8F 08 10 9D B0 43 18 91 02 0A 07 08 90 08 10 80 B1 43 0A 07 08 91 08 10 E4 B1 43 0A 07 08 92 08 10 C8 B2 43 0A 07 08 93 08 10 AC B3 43 0A 07 08 94 08 10 90 B4 43 0A 07 08 95 08 10 F4 B4 43 0A 07 08 97 08 10 BD B6 43 0A 07 08 98 08 10 A0 B7 43 0A 07 08 99 08 10 84 B8 43 0A 07 08 9A 08 10 E8 B8 43 0A 07 08 9B 08 10 CC B9 43 0A 0A 08 9C 08 10 B3 BA 43 18 91 02 0A 07 08 9D 08 10 94 BB 43 0A 0A 08 9E 08 10 F9 BB 43 18 91 02 0A 07 08 9F 08 10 DC BC 43 0A 07 08 A0 08 10 C0 BD 43 0A 07 08 A1 08 10 A4 BE 43 0A 07 08 A2 08 10 88 BF 43 0A 07 08 A3 08 10 EC BF 43 0A 07 08 A4 08 10 D0 C0 43 0A 07 08 A5 08 10 B4 C1 43 0A 07 08 A6 08 10 98 C2 43 0A 07 08 A7 08 10 FC C2 43 0A 07 08 A8 08 10 E0 C3 43 0A 07 08 A9 08 10 C4 C4 43 0A 07 08 AA 08 10 A8 C5 43 0A 07 08 AB 08 10 8C C6 43 0A 07 08 AC 08 10 F0 C6 43 0A 07 08 AD 08 10 D4 C7 43 0A 07 08 AE 08 10 B8 C8 43 0A 07 08 AF 08 10 9C C9 43 0A 07 08 B0 08 10 80 CA 43 0A 07 08 B1 08 10 E4 CA 43 0A 07 08 B2 08 10 C8 CB 43 0A 07 08 B3 08 10 AC CC 43 0A 07 08 B4 08 10 90 CD 43 0A 07 08 B5 08 10 F4 CD 43 0A 07 08 B6 08 10 D8 CE 43
+[13:29:16 INF] Sending packet payload bytes: 0A 07 08 E9 07 10 C4 92 43 0A 07 08 F0 07 10 80 98 43 0A 07 08 F1 07 10 E4 98 43 0A 0D 08 F5 07 10 F4 9B 43 20 AC B7 F3 D8 06 0A 0D 08 F7 07 10 BC 9D 43 20 AC B7 F3 D8 06 0A 07 08 F9 07 10 84 9F 43 0A 0D 08 FD 07 10 94 A2 43 20 AC B7 F3 D8 06 0A 07 08 FE 07 10 F8 A2 43 0A 0D 08 FF 07 10 DC A3 43 20 AC B7 F3 D8 06 0A 07 08 80 08 10 C0 A4 43 0A 0D 08 81 08 10 A5 A5 43 20 AC B7 F3 D8 06 0A 07 08 82 08 10 89 A6 43 0A 0D 08 83 08 10 EC A6 43 20 AC B7 F3 D8 06 0A 07 08 84 08 10 D0 A7 43 0A 07 08 85 08 10 B4 A8 43 0A 07 08 88 08 10 E0 AA 43 0A 07 08 89 08 10 C4 AB 43 0A 07 08 8A 08 10 A9 AC 43 0A 07 08 8B 08 10 8C AD 43 0A 07 08 8C 08 10 F0 AD 43 0A 07 08 8D 08 10 D4 AE 43 0A 07 08 8E 08 10 B8 AF 43 0A 0A 08 8F 08 10 9D B0 43 18 91 02 0A 07 08 90 08 10 80 B1 43 0A 07 08 91 08 10 E4 B1 43 0A 07 08 92 08 10 C8 B2 43 0A 07 08 93 08 10 AC B3 43 0A 07 08 94 08 10 90 B4 43 0A 07 08 95 08 10 F4 B4 43 0A 07 08 97 08 10 BD B6 43 0A 07 08 98 08 10 A0 B7 43 0A 07 08 99 08 10 84 B8 43 0A 07 08 9A 08 10 E8 B8 43 0A 07 08 9B 08 10 CC B9 43 0A 0A 08 9C 08 10 B3 BA 43 18 91 02 0A 07 08 9D 08 10 94 BB 43 0A 0A 08 9E 08 10 F9 BB 43 18 91 02 0A 07 08 9F 08 10 DC BC 43 0A 07 08 A0 08 10 C0 BD 43 0A 07 08 A1 08 10 A4 BE 43 0A 07 08 A2 08 10 88 BF 43 0A 07 08 A3 08 10 EC BF 43 0A 07 08 A4 08 10 D0 C0 43 0A 07 08 A5 08 10 B4 C1 43 0A 07 08 A6 08 10 98 C2 43 0A 07 08 A7 08 10 FC C2 43 0A 07 08 A8 08 10 E0 C3 43 0A 07 08 A9 08 10 C4 C4 43 0A 07 08 AA 08 10 A8 C5 43 0A 07 08 AB 08 10 8C C6 43 0A 07 08 AC 08 10 F0 C6 43 0A 07 08 AD 08 10 D4 C7 43 0A 07 08 AE 08 10 B8 C8 43 0A 07 08 AF 08 10 9C C9 43 0A 07 08 B0 08 10 80 CA 43 0A 07 08 B1 08 10 E4 CA 43 0A 07 08 B2 08 10 C8 CB 43 0A 07 08 B3 08 10 AC CC 43 0A 07 08 B4 08 10 90 CD 43 0A 07 08 B5 08 10 F4 CD 43 0A 07 08 B6 08 10 D8 CE 43
+[13:29:16 INF] Sending sequenced main message seq 226 with 1 packet(s), isEncrypted True, encryptedByte 2, total bytes 603
+[13:29:16 INF] Sending main message bytes: E2 00 00 56 02 EB 71 52 02 0A 07 08 E9 07 10 C4 92 43 0A 07 08 F0 07 10 80 98 43 0A 07 08 F1 07 10 E4 98 43 0A 0D 08 F5 07 10 F4 9B 43 20 AC B7 F3 D8 06 0A 0D 08 F7 07 10 BC 9D 43 20 AC B7 F3 D8 06 0A 07 08 F9 07 10 84 9F 43 0A 0D 08 FD 07 10 94 A2 43 20 AC B7 F3 D8 06 0A 07 08 FE 07 10 F8 A2 43 0A 0D 08 FF 07 10 DC A3 43 20 AC B7 F3 D8 06 0A 07 08 80 08 10 C0 A4 43 0A 0D 08 81 08 10 A5 A5 43 20 AC B7 F3 D8 06 0A 07 08 82 08 10 89 A6 43 0A 0D 08 83 08 10 EC A6 43 20 AC B7 F3 D8 06 0A 07 08 84 08 10 D0 A7 43 0A 07 08 85 08 10 B4 A8 43 0A 07 08 88 08 10 E0 AA 43 0A 07 08 89 08 10 C4 AB 43 0A 07 08 8A 08 10 A9 AC 43 0A 07 08 8B 08 10 8C AD 43 0A 07 08 8C 08 10 F0 AD 43 0A 07 08 8D 08 10 D4 AE 43 0A 07 08 8E 08 10 B8 AF 43 0A 0A 08 8F 08 10 9D B0 43 18 91 02 0A 07 08 90 08 10 80 B1 43 0A 07 08 91 08 10 E4 B1 43 0A 07 08 92 08 10 C8 B2 43 0A 07 08 93 08 10 AC B3 43 0A 07 08 94 08 10 90 B4 43 0A 07 08 95 08 10 F4 B4 43 0A 07 08 97 08 10 BD B6 43 0A 07 08 98 08 10 A0 B7 43 0A 07 08 99 08 10 84 B8 43 0A 07 08 9A 08 10 E8 B8 43 0A 07 08 9B 08 10 CC B9 43 0A 0A 08 9C 08 10 B3 BA 43 18 91 02 0A 07 08 9D 08 10 94 BB 43 0A 0A 08 9E 08 10 F9 BB 43 18 91 02 0A 07 08 9F 08 10 DC BC 43 0A 07 08 A0 08 10 C0 BD 43 0A 07 08 A1 08 10 A4 BE 43 0A 07 08 A2 08 10 88 BF 43 0A 07 08 A3 08 10 EC BF 43 0A 07 08 A4 08 10 D0 C0 43 0A 07 08 A5 08 10 B4 C1 43 0A 07 08 A6 08 10 98 C2 43 0A 07 08 A7 08 10 FC C2 43 0A 07 08 A8 08 10 E0 C3 43 0A 07 08 A9 08 10 C4 C4 43 0A 07 08 AA 08 10 A8 C5 43 0A 07 08 AB 08 10 8C C6 43 0A 07 08 AC 08 10 F0 C6 43 0A 07 08 AD 08 10 D4 C7 43 0A 07 08 AE 08 10 B8 C8 43 0A 07 08 AF 08 10 9C C9 43 0A 07 08 B0 08 10 80 CA 43 0A 07 08 B1 08 10 E4 CA 43 0A 07 08 B2 08 10 C8 CB 43 0A 07 08 B3 08 10 AC CC 43 0A 07 08 B4 08 10 90 CD 43 0A 07 08 B5 08 10 F4 CD 43 0A 07 08 B6 08 10 D8 CE 43
+[13:29:16 INF] Sending IMessage(s):
+MsgScLobbyGetGunSetting: { "guns": [ { "gunId": 1001, "costumeId": 1100100 }, { "gunId": 1008, "costumeId": 1100800 }, { "gunId": 1009, "costumeId": 1100900 }, { "gunId": 1013, "costumeId": 1101300, "PFPHNDEDJHN": "1797053356" }, { "gunId": 1015, "costumeId": 1101500, "PFPHNDEDJHN": "1797053356" }, { "gunId": 1017, "costumeId": 1101700 }, { "gunId": 1021, "costumeId": 1102100, "PFPHNDEDJHN": "1797053356" }, { "gunId": 1022, "costumeId": 1102200 }, { "gunId": 1023, "costumeId": 1102300, "PFPHNDEDJHN": "1797053356" }, { "gunId": 1024, "costumeId": 1102400 }, { "gunId": 1025, "costumeId": 1102501, "PFPHNDEDJHN": "1797053356" }, { "gunId": 1026, "costumeId": 1102601 }, { "gunId": 1027, "costumeId": 1102700, "PFPHNDEDJHN": "1797053356" }, { "gunId": 1028, "costumeId": 1102800 }, { "gunId": 1029, "costumeId": 1102900 }, { "gunId": 1032, "costumeId": 1103200 }, { "gunId": 1033, "costumeId": 1103300 }, { "gunId": 1034, "costumeId": 1103401 }, { "gunId": 1035, "costumeId": 1103500 }, { "gunId": 1036, "costumeId": 1103600 }, { "gunId": 1037, "costumeId": 1103700 }, { "gunId": 1038, "costumeId": 1103800 }, { "gunId": 1039, "costumeId": 1103901, "costumeParts": 273 }, { "gunId": 1040, "costumeId": 1104000 }, { "gunId": 1041, "costumeId": 1104100 }, { "gunId": 1042, "costumeId": 1104200 }, { "gunId": 1043, "costumeId": 1104300 }, { "gunId": 1044, "costumeId": 1104400 }, { "gunId": 1045, "costumeId": 1104500 }, { "gunId": 1047, "costumeId": 1104701 }, { "gunId": 1048, "costumeId": 1104800 }, { "gunId": 1049, "costumeId": 1104900 }, { "gunId": 1050, "costumeId": 1105000 }, { "gunId": 1051, "costumeId": 1105100 }, { "gunId": 1052, "costumeId": 1105203, "costumeParts": 273 }, { "gunId": 1053, "costumeId": 1105300 }, { "gunId": 1054, "costumeId": 1105401, "costumeParts": 273 }, { "gunId": 1055, "costumeId": 1105500 }, { "gunId": 1056, "costumeId": 1105600 }, { "gunId": 1057, "costumeId": 1105700 }, { "gunId": 1058, "costumeId": 1105800 }, { "gunId": 1059, "costumeId": 1105900 }, { "gunId": 1060, "costumeId": 1106000 }, { "gunId": 1061, "costumeId": 1106100 }, { "gunId": 1062, "costumeId": 1106200 }, { "gunId": 1063, "costumeId": 1106300 }, { "gunId": 1064, "costumeId": 1106400 }, { "gunId": 1065, "costumeId": 1106500 }, { "gunId": 1066, "costumeId": 1106600 }, { "gunId": 1067, "costumeId": 1106700 }, { "gunId": 1068, "costumeId": 1106800 }, { "gunId": 1069, "costumeId": 1106900 }, { "gunId": 1070, "costumeId": 1107000 }, { "gunId": 1071, "costumeId": 1107100 }, { "gunId": 1072, "costumeId": 1107200 }, { "gunId": 1073, "costumeId": 1107300 }, { "gunId": 1074, "costumeId": 1107400 }, { "gunId": 1075, "costumeId": 1107500 }, { "gunId": 1076, "costumeId": 1107600 }, { "gunId": 1077, "costumeId": 1107700 }, { "gunId": 1078, "costumeId": 1107800 } ] }
+[13:29:17 INF] HTTP POST /dig_bak responded 200 in 0.0552 ms
+[13:29:19 INF] HTTP POST /index responded 200 in 0.0671 ms
+[13:29:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:29:20 INF] Received packet raw bytes: 79 27 00 00
+[13:29:20 INF] Received packet payload bytes: 
+[13:29:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:29:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:29:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:29:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:29:20 INF] Sending packet raw bytes: 7A 27 07 00 08 AE CF E8 C5 A6 34
+[13:29:20 INF] Sending packet payload bytes: 08 AE CF E8 C5 A6 34
+[13:29:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:29:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 AE CF E8 C5 A6 34
+[13:29:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053360046" }
+[13:29:25 INF] HTTP POST /dig_bak responded 200 in 0.0659 ms
+[13:29:26 INF] Received sequenced packet raw msg id 29138, resolved msg id MsgCsLobbyGunCostumeParts (29138), proto CS_LobbyGunCostumeParts, translated proto class <missing>, payload length 10, raw length 14
+[13:29:26 INF] Received packet raw bytes: D2 71 0A 00 08 AF 08 10 9D C9 43 18 91 02
+[13:29:26 INF] Received packet payload bytes: 08 AF 08 10 9D C9 43 18 91 02
+[13:29:26 INF] Receiving sequenced main message seq 227 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 19
+[13:29:26 INF] Receiving main message bytes: E3 00 00 0E 00 D2 71 0A 00 08 AF 08 10 9D C9 43 18 91 02
+[13:29:26 INF] Receiving IMessage(s):
+MsgCsLobbyGunCostumeParts: { "gunId": 1071, "costumeId": 1107101, "costumeParts": 273 }
+[13:29:26 INF] Sending sequenced packet raw msg id 29139, resolved msg id MsgScLobbyGunCostumeParts (29139), proto SC_LobbyGunCostumeParts, translated proto class <missing>, payload length 0, raw length 4
+[13:29:26 INF] Sending packet raw bytes: D3 71 00 00
+[13:29:26 INF] Sending packet payload bytes: 
+[13:29:26 INF] Sending sequenced main message seq 227 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:29:26 INF] Sending main message bytes: E3 00 00 04 00 D3 71 00 00
+[13:29:26 INF] Sending IMessage(s):
+MsgScLobbyGunCostumeParts: { }
+[13:29:29 INF] Received sequenced packet raw msg id 11620, resolved msg id MsgCsDormSkinChange (11620), proto CS_DormSkinChange, translated proto class <missing>, payload length 7, raw length 11
+[13:29:29 INF] Received packet raw bytes: 64 2D 07 00 08 AF 08 10 9D C9 43
+[13:29:29 INF] Received packet payload bytes: 08 AF 08 10 9D C9 43
+[13:29:29 INF] Receiving sequenced main message seq 228 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:29:29 INF] Receiving main message bytes: E4 00 00 0B 00 64 2D 07 00 08 AF 08 10 9D C9 43
+[13:29:29 INF] Receiving IMessage(s):
+MsgCsDormSkinChange: { "gunId": 1071, "costumeId": 1107101 }
+[13:29:29 INF] Sending sequenced packet raw msg id 11621, resolved msg id MsgScDormSkinChange (11621), proto SC_DormSkinChange, translated proto class <missing>, payload length 7, raw length 11
+[13:29:29 INF] Sending packet raw bytes: 65 2D 07 00 08 AF 08 10 9D C9 43
+[13:29:29 INF] Sending packet payload bytes: 08 AF 08 10 9D C9 43
+[13:29:29 INF] Sending sequenced main message seq 228 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:29:29 INF] Sending main message bytes: E4 00 00 0B 00 65 2D 07 00 08 AF 08 10 9D C9 43
+[13:29:29 INF] Sending IMessage(s):
+MsgScDormSkinChange: { "gunId": 1071, "costumeId": 1107101 }
+[13:29:37 INF] HTTP POST /dig_bak responded 200 in 0.0602 ms
+[13:29:43 INF] HTTP POST /dig_bak responded 200 in 0.0676 ms
+[13:29:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:29:50 INF] Received packet raw bytes: 79 27 00 00
+[13:29:50 INF] Received packet payload bytes: 
+[13:29:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:29:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:29:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:29:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:29:50 INF] Sending packet raw bytes: 7A 27 07 00 08 E8 B9 EA C5 A6 34
+[13:29:50 INF] Sending packet payload bytes: 08 E8 B9 EA C5 A6 34
+[13:29:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:29:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 E8 B9 EA C5 A6 34
+[13:29:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053390056" }
+[13:30:05 INF] HTTP POST /dig_bak responded 200 in 0.0689 ms
+[13:30:07 INF] HTTP POST /dig_bak responded 200 in 0.0761 ms
+[13:30:07 INF] HTTP POST /dig_bak responded 200 in 0.0761 ms
+[13:30:16 INF] HTTP POST /dig_bak responded 200 in 0.0604 ms
+[13:30:16 INF] HTTP POST /dig_bak responded 200 in 0.0854 ms
+[13:30:19 INF] HTTP POST /index responded 200 in 0.0500 ms
+[13:30:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:30:20 INF] Received packet raw bytes: 79 27 00 00
+[13:30:20 INF] Received packet payload bytes: 
+[13:30:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:30:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:30:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:30:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:30:20 INF] Sending packet raw bytes: 7A 27 07 00 08 A1 A4 EC C5 A6 34
+[13:30:20 INF] Sending packet payload bytes: 08 A1 A4 EC C5 A6 34
+[13:30:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:30:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 A1 A4 EC C5 A6 34
+[13:30:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053420065" }
+[13:30:24 INF] HTTP POST /dig_bak responded 200 in 0.0609 ms
+[13:30:25 INF] HTTP POST /dig_bak responded 200 in 0.0855 ms
+[13:30:25 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:25 INF] Received packet raw bytes: 6E 2D 03 00 08 B6 08
+[13:30:25 INF] Received packet payload bytes: 08 B6 08
+[13:30:25 INF] Receiving sequenced main message seq 229 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:25 INF] Receiving main message bytes: E5 00 00 07 00 6E 2D 03 00 08 B6 08
+[13:30:25 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1078 }
+[13:30:25 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:25 INF] Sending packet raw bytes: 6F 2D 03 00 08 B6 08
+[13:30:25 INF] Sending packet payload bytes: 08 B6 08
+[13:30:25 INF] Sending sequenced main message seq 229 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:25 INF] Sending main message bytes: E5 00 00 07 00 6F 2D 03 00 08 B6 08
+[13:30:25 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1078 }
+[13:30:29 INF] HTTP POST /dig_bak responded 200 in 0.2335 ms
+[13:30:30 INF] HTTP POST /dig_bak responded 200 in 0.0535 ms
+[13:30:30 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:30 INF] Received packet raw bytes: 6E 2D 03 00 08 C1 08
+[13:30:30 INF] Received packet payload bytes: 08 C1 08
+[13:30:30 INF] Receiving sequenced main message seq 230 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:30 INF] Receiving main message bytes: E6 00 00 07 00 6E 2D 03 00 08 C1 08
+[13:30:30 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1089 }
+[13:30:30 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:30 INF] Sending packet raw bytes: 6F 2D 03 00 08 C1 08
+[13:30:30 INF] Sending packet payload bytes: 08 C1 08
+[13:30:30 INF] Sending sequenced main message seq 230 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:30 INF] Sending main message bytes: E6 00 00 07 00 6F 2D 03 00 08 C1 08
+[13:30:30 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1089 }
+[13:30:40 INF] HTTP POST /dig_bak responded 200 in 0.0542 ms
+[13:30:41 INF] HTTP POST /dig_bak responded 200 in 0.0611 ms
+[13:30:41 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:41 INF] Received packet raw bytes: 6E 2D 03 00 08 8F 08
+[13:30:41 INF] Received packet payload bytes: 08 8F 08
+[13:30:41 INF] Receiving sequenced main message seq 231 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:41 INF] Receiving main message bytes: E7 00 00 07 00 6E 2D 03 00 08 8F 08
+[13:30:41 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1039 }
+[13:30:41 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:41 INF] Sending packet raw bytes: 6F 2D 03 00 08 8F 08
+[13:30:41 INF] Sending packet payload bytes: 08 8F 08
+[13:30:41 INF] Sending sequenced main message seq 231 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:41 INF] Sending main message bytes: E7 00 00 07 00 6F 2D 03 00 08 8F 08
+[13:30:41 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1039 }
+[13:30:47 INF] HTTP POST /dig_bak responded 200 in 0.0546 ms
+[13:30:48 INF] HTTP POST /dig_bak responded 200 in 0.0583 ms
+[13:30:48 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:48 INF] Received packet raw bytes: 6E 2D 03 00 08 80 08
+[13:30:48 INF] Received packet payload bytes: 08 80 08
+[13:30:48 INF] Receiving sequenced main message seq 232 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:48 INF] Receiving main message bytes: E8 00 00 07 00 6E 2D 03 00 08 80 08
+[13:30:48 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1024 }
+[13:30:48 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:48 INF] Sending packet raw bytes: 6F 2D 03 00 08 80 08
+[13:30:48 INF] Sending packet payload bytes: 08 80 08
+[13:30:48 INF] Sending sequenced main message seq 232 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:48 INF] Sending main message bytes: E8 00 00 07 00 6F 2D 03 00 08 80 08
+[13:30:48 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1024 }
+[13:30:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:30:50 INF] Received packet raw bytes: 79 27 00 00
+[13:30:50 INF] Received packet payload bytes: 
+[13:30:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:30:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:30:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:30:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:30:50 INF] Sending packet raw bytes: 7A 27 07 00 08 D5 8E EE C5 A6 34
+[13:30:50 INF] Sending packet payload bytes: 08 D5 8E EE C5 A6 34
+[13:30:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:30:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 D5 8E EE C5 A6 34
+[13:30:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053450069" }
+[13:30:51 INF] HTTP POST /dig_bak responded 200 in 0.0707 ms
+[13:30:52 INF] HTTP POST /dig_bak responded 200 in 0.0662 ms
+[13:30:52 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:52 INF] Received packet raw bytes: 6E 2D 03 00 08 82 08
+[13:30:52 INF] Received packet payload bytes: 08 82 08
+[13:30:52 INF] Receiving sequenced main message seq 233 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:52 INF] Receiving main message bytes: E9 00 00 07 00 6E 2D 03 00 08 82 08
+[13:30:52 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1026 }
+[13:30:52 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:52 INF] Sending packet raw bytes: 6F 2D 03 00 08 82 08
+[13:30:52 INF] Sending packet payload bytes: 08 82 08
+[13:30:52 INF] Sending sequenced main message seq 233 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:52 INF] Sending main message bytes: E9 00 00 07 00 6F 2D 03 00 08 82 08
+[13:30:52 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1026 }
+[13:30:58 INF] HTTP POST /dig_bak responded 200 in 0.0715 ms
+[13:30:59 INF] HTTP POST /dig_bak responded 200 in 0.0638 ms
+[13:30:59 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:59 INF] Received packet raw bytes: 6E 2D 03 00 08 F1 07
+[13:30:59 INF] Received packet payload bytes: 08 F1 07
+[13:30:59 INF] Receiving sequenced main message seq 234 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:59 INF] Receiving main message bytes: EA 00 00 07 00 6E 2D 03 00 08 F1 07
+[13:30:59 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1009 }
+[13:30:59 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:30:59 INF] Sending packet raw bytes: 6F 2D 03 00 08 F1 07
+[13:30:59 INF] Sending packet payload bytes: 08 F1 07
+[13:30:59 INF] Sending sequenced main message seq 234 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:30:59 INF] Sending main message bytes: EA 00 00 07 00 6F 2D 03 00 08 F1 07
+[13:30:59 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1009 }
+[13:31:02 INF] HTTP POST /dig_bak responded 200 in 0.0787 ms
+[13:31:03 INF] HTTP POST /dig_bak responded 200 in 0.0665 ms
+[13:31:16 INF] HTTP POST /dig_bak responded 200 in 0.0834 ms
+[13:31:19 INF] HTTP POST /index responded 200 in 0.0581 ms
+[13:31:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:31:20 INF] Received packet raw bytes: 79 27 00 00
+[13:31:20 INF] Received packet payload bytes: 
+[13:31:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:31:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:31:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:31:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:31:20 INF] Sending packet raw bytes: 7A 27 07 00 08 8C F9 EF C5 A6 34
+[13:31:20 INF] Sending packet payload bytes: 08 8C F9 EF C5 A6 34
+[13:31:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:31:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 8C F9 EF C5 A6 34
+[13:31:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053480076" }
+[13:31:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:31:50 INF] Received packet raw bytes: 79 27 00 00
+[13:31:50 INF] Received packet payload bytes: 
+[13:31:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:31:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:31:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:31:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:31:50 INF] Sending packet raw bytes: 7A 27 07 00 08 C6 E3 F1 C5 A6 34
+[13:31:50 INF] Sending packet payload bytes: 08 C6 E3 F1 C5 A6 34
+[13:31:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:31:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 C6 E3 F1 C5 A6 34
+[13:31:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053510086" }
+[13:31:54 INF] HTTP POST /dig_bak responded 200 in 0.0594 ms
+[13:31:54 INF] HTTP POST /dig_bak responded 200 in 0.0544 ms
+[13:31:54 INF] HTTP POST /dig_bak responded 200 in 0.0770 ms
+[13:31:54 INF] HTTP POST /dig_bak responded 200 in 0.0678 ms
+[13:31:54 INF] Received sequenced packet raw msg id 10415, resolved msg id MsgCsClientDataUpload (10415), proto CS_ClientDataUpload, translated proto class <missing>, payload length 871, raw length 875
+[13:31:54 INF] Received packet raw bytes: AF 28 67 03 0A E4 06 0A D9 01 FF AC E2 04 FF FF FF FF 0F FF FF FF FF 0F FF FF FF FF 0F FF FF FF 03 00 00 80 80 80 80 0E FF 06 00 00 FC 9F 80 78 80 FF 7F 00 80 E0 FF FF 0F 80 80 F8 07 F8 BF 80 80 08 FF FF FF FF 0F A3 C0 FF FF 0F BF 80 F0 FF 0F 8F 80 FC 1F C0 FF 83 FE 0F FF FF 8F F8 0F FF FF FF C0 0F FF FF 3F FE FF FF FF 07 80 F0 FF FF 0F FF 01 FD FF FF FF 0F 80 F0 FF FF 0F FF 80 E0 FF 0F FF FF FF FF 0F 3F 80 F0 FF FF 0F FF FF FF 3F 80 FF 87 FC 0F FF FF FF C1 0F 8F F8 80 C0 0F FF FF FF 01 F8 FF FF FF 0F FF FF 0F F0 FF FF FF 03 80 80 FE FF 0F FF 9F 90 F0 0F FF FF FF 0F E0 FF FF 3F FE FF FF 87 0C FF FF FF 81 0F FC FF FF FF 0F 83 80 BF E0 0F FF FF FF 1F C0 FF FF 7F FC FF FF 0F 32 0D 08 05 10 FF FF FF FF FF FF FF FF FF 01 32 0D 08 06 10 FF FF FF FF FF FF FF FF FF 01 32 02 08 07 38 FF FF FF FF FF FF FF FF FF 01 40 01 48 01 52 04 08 0A 10 2D 52 02 08 1A 52 02 08 0B 52 04 08 24 10 01 52 02 08 2D 52 02 08 30 52 04 08 33 10 01 52 04 08 23 10 02 52 04 08 21 10 01 52 02 08 35 62 4B 00 09 9C 08 F4 B5 06 C0 82 14 F0 A4 2D 88 F2 64 E8 C4 3F F0 A9 BC 32 00 C0 9D D8 10 01 09 A8 08 A2 BF 06 E8 A3 06 E5 F1 4E 80 E0 D7 FF FF FF FF FF FF 01 85 FF A8 04 96 AE A5 01 00 BE F9 EF 0C 02 08 00 00 00 00 00 00 00 00 01 72 B1 01 9C 08 C0 84 3D 80 98 F6 53 8A EC AF FA FF FF FF FF FF 01 00 80 92 F6 FF FF FF FF FF FF 01 E4 DC 0E A7 8A 98 01 C0 99 BB A5 01 A0 F7 87 54 00 80 B4 89 13 CF C5 F9 FF FF FF FF FF FF 01 8E DD 51 C7 CB 49 C6 84 3D A0 98 F6 53 01 8E E6 C4 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 9C 08 C0 84 3D 00 DD DC A5 06 00 D1 9C FF FF FF FF FF FF FF 01 E9 B6 52 B9 81 E7 FE FF FF FF FF FF 01 F6 B5 DC 05 A7 DF 11 00 80 B4 89 13 81 D1 FE FF FF FF FF FF FF 01 83 96 51 BE 8C B7 FF FF FF FF FF FF 01 C3 84 3D 00 00 8E E6 C4 09 02 A8 01 B2 08 D0 01 01 DA 01 0F 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 EA 01 0D 0A 09 4C 6F 62 62 79 52 6F 6F 6D 10 09 EA 01 12 0A 0E 4C 6F 62 62 79 49 6E 74 65 72 54 79 70 65 10 55 EA 01 10 0A 0B 4C 6F 62 62 79 4F 75 74 66 69 74 10 93 02 EA 01 12 0A 0E 48 61 6E 64 6D 61 64 65 43 6F 6E 66 69 67 10 01 EA 01 11 0A 0D 4C 6F 62 62 79 48 61 6E 64 6D 61 64 65 10 16 EA 01 10 0A 0C 4C 6F 62 62 79 41 73 6D 72 47 75 6E 10 02 EA 01 0D 0A 09 4C 6F 62 62 79 50 61 72 74 10 3B EA 01 11 0A 0D 4C 6F 62 62 79 43 6F 6F 6B 42 75 66 66 10 4E EA 01 11 0A 0D 4C 6F 62 62 79 43 61 66 65 42 75 66 66 10 49 EA 01 19 0A 15 4C 6F 62 62 79 4D 69 6E 69 67 61 6D 65 47 61 6D 65 54 79 70 65 10 03 EA 01 12 0A 0E 4C 6F 62 62 79 41 73 6D 72 53 63 65 6E 65 10 01 EA 01 12 0A 0E 4C 6F 62 62 79 44 75 61 6C 49 6E 74 65 72 10 07 EA 01 16 0A 12 4D 61 70 5F 4C 6F 62 62 79 49 6E 74 65 72 54 79 70 65 10 55
+[13:31:54 INF] Received packet payload bytes: 0A E4 06 0A D9 01 FF AC E2 04 FF FF FF FF 0F FF FF FF FF 0F FF FF FF FF 0F FF FF FF 03 00 00 80 80 80 80 0E FF 06 00 00 FC 9F 80 78 80 FF 7F 00 80 E0 FF FF 0F 80 80 F8 07 F8 BF 80 80 08 FF FF FF FF 0F A3 C0 FF FF 0F BF 80 F0 FF 0F 8F 80 FC 1F C0 FF 83 FE 0F FF FF 8F F8 0F FF FF FF C0 0F FF FF 3F FE FF FF FF 07 80 F0 FF FF 0F FF 01 FD FF FF FF 0F 80 F0 FF FF 0F FF 80 E0 FF 0F FF FF FF FF 0F 3F 80 F0 FF FF 0F FF FF FF 3F 80 FF 87 FC 0F FF FF FF C1 0F 8F F8 80 C0 0F FF FF FF 01 F8 FF FF FF 0F FF FF 0F F0 FF FF FF 03 80 80 FE FF 0F FF 9F 90 F0 0F FF FF FF 0F E0 FF FF 3F FE FF FF 87 0C FF FF FF 81 0F FC FF FF FF 0F 83 80 BF E0 0F FF FF FF 1F C0 FF FF 7F FC FF FF 0F 32 0D 08 05 10 FF FF FF FF FF FF FF FF FF 01 32 0D 08 06 10 FF FF FF FF FF FF FF FF FF 01 32 02 08 07 38 FF FF FF FF FF FF FF FF FF 01 40 01 48 01 52 04 08 0A 10 2D 52 02 08 1A 52 02 08 0B 52 04 08 24 10 01 52 02 08 2D 52 02 08 30 52 04 08 33 10 01 52 04 08 23 10 02 52 04 08 21 10 01 52 02 08 35 62 4B 00 09 9C 08 F4 B5 06 C0 82 14 F0 A4 2D 88 F2 64 E8 C4 3F F0 A9 BC 32 00 C0 9D D8 10 01 09 A8 08 A2 BF 06 E8 A3 06 E5 F1 4E 80 E0 D7 FF FF FF FF FF FF 01 85 FF A8 04 96 AE A5 01 00 BE F9 EF 0C 02 08 00 00 00 00 00 00 00 00 01 72 B1 01 9C 08 C0 84 3D 80 98 F6 53 8A EC AF FA FF FF FF FF FF 01 00 80 92 F6 FF FF FF FF FF FF 01 E4 DC 0E A7 8A 98 01 C0 99 BB A5 01 A0 F7 87 54 00 80 B4 89 13 CF C5 F9 FF FF FF FF FF FF 01 8E DD 51 C7 CB 49 C6 84 3D A0 98 F6 53 01 8E E6 C4 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 9C 08 C0 84 3D 00 DD DC A5 06 00 D1 9C FF FF FF FF FF FF FF 01 E9 B6 52 B9 81 E7 FE FF FF FF FF FF 01 F6 B5 DC 05 A7 DF 11 00 80 B4 89 13 81 D1 FE FF FF FF FF FF FF 01 83 96 51 BE 8C B7 FF FF FF FF FF FF 01 C3 84 3D 00 00 8E E6 C4 09 02 A8 01 B2 08 D0 01 01 DA 01 0F 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 EA 01 0D 0A 09 4C 6F 62 62 79 52 6F 6F 6D 10 09 EA 01 12 0A 0E 4C 6F 62 62 79 49 6E 74 65 72 54 79 70 65 10 55 EA 01 10 0A 0B 4C 6F 62 62 79 4F 75 74 66 69 74 10 93 02 EA 01 12 0A 0E 48 61 6E 64 6D 61 64 65 43 6F 6E 66 69 67 10 01 EA 01 11 0A 0D 4C 6F 62 62 79 48 61 6E 64 6D 61 64 65 10 16 EA 01 10 0A 0C 4C 6F 62 62 79 41 73 6D 72 47 75 6E 10 02 EA 01 0D 0A 09 4C 6F 62 62 79 50 61 72 74 10 3B EA 01 11 0A 0D 4C 6F 62 62 79 43 6F 6F 6B 42 75 66 66 10 4E EA 01 11 0A 0D 4C 6F 62 62 79 43 61 66 65 42 75 66 66 10 49 EA 01 19 0A 15 4C 6F 62 62 79 4D 69 6E 69 67 61 6D 65 47 61 6D 65 54 79 70 65 10 03 EA 01 12 0A 0E 4C 6F 62 62 79 41 73 6D 72 53 63 65 6E 65 10 01 EA 01 12 0A 0E 4C 6F 62 62 79 44 75 61 6C 49 6E 74 65 72 10 07 EA 01 16 0A 12 4D 61 70 5F 4C 6F 62 62 79 49 6E 74 65 72 54 79 70 65 10 55
+[13:31:54 INF] Receiving sequenced main message seq 235 with 1 packet(s), isEncrypted True, encryptedByte 3, total bytes 880
+[13:31:54 INF] Receiving main message bytes: EB 00 00 6B 03 AF 28 67 03 0A E4 06 0A D9 01 FF AC E2 04 FF FF FF FF 0F FF FF FF FF 0F FF FF FF FF 0F FF FF FF 03 00 00 80 80 80 80 0E FF 06 00 00 FC 9F 80 78 80 FF 7F 00 80 E0 FF FF 0F 80 80 F8 07 F8 BF 80 80 08 FF FF FF FF 0F A3 C0 FF FF 0F BF 80 F0 FF 0F 8F 80 FC 1F C0 FF 83 FE 0F FF FF 8F F8 0F FF FF FF C0 0F FF FF 3F FE FF FF FF 07 80 F0 FF FF 0F FF 01 FD FF FF FF 0F 80 F0 FF FF 0F FF 80 E0 FF 0F FF FF FF FF 0F 3F 80 F0 FF FF 0F FF FF FF 3F 80 FF 87 FC 0F FF FF FF C1 0F 8F F8 80 C0 0F FF FF FF 01 F8 FF FF FF 0F FF FF 0F F0 FF FF FF 03 80 80 FE FF 0F FF 9F 90 F0 0F FF FF FF 0F E0 FF FF 3F FE FF FF 87 0C FF FF FF 81 0F FC FF FF FF 0F 83 80 BF E0 0F FF FF FF 1F C0 FF FF 7F FC FF FF 0F 32 0D 08 05 10 FF FF FF FF FF FF FF FF FF 01 32 0D 08 06 10 FF FF FF FF FF FF FF FF FF 01 32 02 08 07 38 FF FF FF FF FF FF FF FF FF 01 40 01 48 01 52 04 08 0A 10 2D 52 02 08 1A 52 02 08 0B 52 04 08 24 10 01 52 02 08 2D 52 02 08 30 52 04 08 33 10 01 52 04 08 23 10 02 52 04 08 21 10 01 52 02 08 35 62 4B 00 09 9C 08 F4 B5 06 C0 82 14 F0 A4 2D 88 F2 64 E8 C4 3F F0 A9 BC 32 00 C0 9D D8 10 01 09 A8 08 A2 BF 06 E8 A3 06 E5 F1 4E 80 E0 D7 FF FF FF FF FF FF 01 85 FF A8 04 96 AE A5 01 00 BE F9 EF 0C 02 08 00 00 00 00 00 00 00 00 01 72 B1 01 9C 08 C0 84 3D 80 98 F6 53 8A EC AF FA FF FF FF FF FF 01 00 80 92 F6 FF FF FF FF FF FF 01 E4 DC 0E A7 8A 98 01 C0 99 BB A5 01 A0 F7 87 54 00 80 B4 89 13 CF C5 F9 FF FF FF FF FF FF 01 8E DD 51 C7 CB 49 C6 84 3D A0 98 F6 53 01 8E E6 C4 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 9C 08 C0 84 3D 00 DD DC A5 06 00 D1 9C FF FF FF FF FF FF FF 01 E9 B6 52 B9 81 E7 FE FF FF FF FF FF 01 F6 B5 DC 05 A7 DF 11 00 80 B4 89 13 81 D1 FE FF FF FF FF FF FF 01 83 96 51 BE 8C B7 FF FF FF FF FF FF 01 C3 84 3D 00 00 8E E6 C4 09 02 A8 01 B2 08 D0 01 01 DA 01 0F 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 EA 01 0D 0A 09 4C 6F 62 62 79 52 6F 6F 6D 10 09 EA 01 12 0A 0E 4C 6F 62 62 79 49 6E 74 65 72 54 79 70 65 10 55 EA 01 10 0A 0B 4C 6F 62 62 79 4F 75 74 66 69 74 10 93 02 EA 01 12 0A 0E 48 61 6E 64 6D 61 64 65 43 6F 6E 66 69 67 10 01 EA 01 11 0A 0D 4C 6F 62 62 79 48 61 6E 64 6D 61 64 65 10 16 EA 01 10 0A 0C 4C 6F 62 62 79 41 73 6D 72 47 75 6E 10 02 EA 01 0D 0A 09 4C 6F 62 62 79 50 61 72 74 10 3B EA 01 11 0A 0D 4C 6F 62 62 79 43 6F 6F 6B 42 75 66 66 10 4E EA 01 11 0A 0D 4C 6F 62 62 79 43 61 66 65 42 75 66 66 10 49 EA 01 19 0A 15 4C 6F 62 62 79 4D 69 6E 69 67 61 6D 65 47 61 6D 65 54 79 70 65 10 03 EA 01 12 0A 0E 4C 6F 62 62 79 41 73 6D 72 53 63 65 6E 65 10 01 EA 01 12 0A 0E 4C 6F 62 62 79 44 75 61 6C 49 6E 74 65 72 10 07 EA 01 16 0A 12 4D 61 70 5F 4C 6F 62 62 79 49 6E 74 65 72 54 79 70 65 10 55
+[13:31:54 INF] Receiving IMessage(s):
+MsgCsClientDataUpload: { "data": "CtkB/6ziBP////8P/////w//////D////wMAAICAgIAO/wYAAPyfgHiA/38AgOD//w+AgPgH+L+AgAj/////D6PA//8Pv4Dw/w+PgPwfwP+D/g///4/4D////8AP//8//v///weA8P//D/8B/f///w+A8P//D/+A4P8P/////w8/gPD//w////8/gP+H/A/////BD4/4gMAP////Afj///8P//8P8P///wOAgP7/D/+fkPAP////D+D//z/+//+HDP///4EP/P///w+DgL/gD////x/A//9//P//DzINCAUQ////////////ATINCAYQ////////////ATICCAc4////////////AUABSAFSBAgKEC1SAggaUgIIC1IECCQQAVICCC1SAggwUgQIMxABUgQIIxACUgQIIRABUgIINWJLAAmcCPS1BsCCFPCkLYjyZOjEP/CpvDIAwJ3YEAEJqAiivwboowbl8U6A4Nf///////8Bhf+oBJaupQEAvvnvDAIIAAAAAAAAAAABcrEBnAjAhD2AmPZTiuyv+v//////AQCAkvb///////8B5NwOp4qYAcCZu6UBoPeHVACAtIkTz8X5////////AY7dUcfLScaEPaCY9lMBjubECQAAAAAAAAAAAAAAAAAAAAAAAACcCMCEPQDd3KUGANGc/////////wHptlK5gef+//////8B9rXcBaffEQCAtIkTgdH+////////AYOWUb6Mt////////wHDhD0AAI7mxAkCqAGyCNABAdoBDwIAAAAAAAAAAAAAAAAAAOoBDQoJTG9iYnlSb29tEAnqARIKDkxvYmJ5SW50ZXJUeXBlEFXqARAKC0xvYmJ5T3V0Zml0EJMC6gESCg5IYW5kbWFkZUNvbmZpZxAB6gERCg1Mb2JieUhhbmRtYWRlEBbqARAKDExvYmJ5QXNtckd1bhAC6gENCglMb2JieVBhcnQQO+oBEQoNTG9iYnlDb29rQnVmZhBO6gERCg1Mb2JieUNhZmVCdWZmEEnqARkKFUxvYmJ5TWluaWdhbWVHYW1lVHlwZRAD6gESCg5Mb2JieUFzbXJTY2VuZRAB6gESCg5Mb2JieUR1YWxJbnRlchAH6gEWChJNYXBfTG9iYnlJbnRlclR5cGUQVQ==" }
+[13:32:05 INF] HTTP POST /dig_bak responded 200 in 0.0561 ms
+[13:32:08 INF] HTTP POST /dig_bak responded 200 in 0.1189 ms
+[13:32:08 INF] HTTP POST /dig_bak responded 200 in 0.0758 ms
+[13:32:19 INF] HTTP POST /index responded 200 in 0.0643 ms
+[13:32:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:32:20 INF] Received packet raw bytes: 79 27 00 00
+[13:32:20 INF] Received packet payload bytes: 
+[13:32:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:32:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:32:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:32:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:32:20 INF] Sending packet raw bytes: 7A 27 07 00 08 86 CE F3 C5 A6 34
+[13:32:20 INF] Sending packet payload bytes: 08 86 CE F3 C5 A6 34
+[13:32:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:32:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 86 CE F3 C5 A6 34
+[13:32:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053540102" }
+[13:32:32 INF] HTTP POST /dig_bak responded 200 in 0.0694 ms
+[13:32:33 INF] HTTP POST /dig_bak responded 200 in 0.1336 ms
+[13:32:33 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:32:33 INF] Received packet raw bytes: 6E 2D 03 00 08 F9 07
+[13:32:33 INF] Received packet payload bytes: 08 F9 07
+[13:32:33 INF] Receiving sequenced main message seq 236 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:32:33 INF] Receiving main message bytes: EC 00 00 07 00 6E 2D 03 00 08 F9 07
+[13:32:33 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1017 }
+[13:32:33 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:32:33 INF] Sending packet raw bytes: 6F 2D 03 00 08 F9 07
+[13:32:33 INF] Sending packet payload bytes: 08 F9 07
+[13:32:33 INF] Sending sequenced main message seq 236 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:32:33 INF] Sending main message bytes: EC 00 00 07 00 6F 2D 03 00 08 F9 07
+[13:32:33 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1017 }
+[13:32:42 INF] HTTP POST /dig_bak responded 200 in 0.1592 ms
+[13:32:43 INF] HTTP POST /dig_bak responded 200 in 0.1798 ms
+[13:32:43 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:32:43 INF] Received packet raw bytes: 6E 2D 03 00 08 95 08
+[13:32:43 INF] Received packet payload bytes: 08 95 08
+[13:32:43 INF] Receiving sequenced main message seq 237 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:32:43 INF] Receiving main message bytes: ED 00 00 07 00 6E 2D 03 00 08 95 08
+[13:32:43 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1045 }
+[13:32:43 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:32:43 INF] Sending packet raw bytes: 6F 2D 03 00 08 95 08
+[13:32:43 INF] Sending packet payload bytes: 08 95 08
+[13:32:43 INF] Sending sequenced main message seq 237 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:32:43 INF] Sending main message bytes: ED 00 00 07 00 6F 2D 03 00 08 95 08
+[13:32:43 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1045 }
+[13:32:44 INF] HTTP POST /dig_bak responded 200 in 0.2239 ms
+[13:32:45 INF] HTTP POST /dig_bak responded 200 in 0.0555 ms
+[13:32:45 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:32:45 INF] Received packet raw bytes: 6E 2D 03 00 08 92 08
+[13:32:45 INF] Received packet payload bytes: 08 92 08
+[13:32:45 INF] Receiving sequenced main message seq 238 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:32:45 INF] Receiving main message bytes: EE 00 00 07 00 6E 2D 03 00 08 92 08
+[13:32:45 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1042 }
+[13:32:45 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:32:45 INF] Sending packet raw bytes: 6F 2D 03 00 08 92 08
+[13:32:45 INF] Sending packet payload bytes: 08 92 08
+[13:32:45 INF] Sending sequenced main message seq 238 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:32:45 INF] Sending main message bytes: EE 00 00 07 00 6F 2D 03 00 08 92 08
+[13:32:45 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1042 }
+[13:32:46 INF] HTTP POST /dig_bak responded 200 in 0.0629 ms
+[13:32:48 INF] HTTP POST /dig_bak responded 200 in 0.1561 ms
+[13:32:48 INF] Received sequenced packet raw msg id 11630, resolved msg id MsgCsEnterDorm (11630), proto CS_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:32:48 INF] Received packet raw bytes: 6E 2D 03 00 08 9B 08
+[13:32:48 INF] Received packet payload bytes: 08 9B 08
+[13:32:48 INF] Receiving sequenced main message seq 239 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:32:48 INF] Receiving main message bytes: EF 00 00 07 00 6E 2D 03 00 08 9B 08
+[13:32:48 INF] Receiving IMessage(s):
+MsgCsEnterDorm: { "gunId": 1051 }
+[13:32:48 INF] Sending sequenced packet raw msg id 11631, resolved msg id MsgScEnterDorm (11631), proto SC_EnterDorm, translated proto class <missing>, payload length 3, raw length 7
+[13:32:48 INF] Sending packet raw bytes: 6F 2D 03 00 08 9B 08
+[13:32:48 INF] Sending packet payload bytes: 08 9B 08
+[13:32:48 INF] Sending sequenced main message seq 239 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 12
+[13:32:48 INF] Sending main message bytes: EF 00 00 07 00 6F 2D 03 00 08 9B 08
+[13:32:48 INF] Sending IMessage(s):
+MsgScEnterDorm: { "gunId": 1051 }
+[13:32:50 INF] HTTP POST /dig_bak responded 200 in 0.0618 ms
+[13:32:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:32:50 INF] Received packet raw bytes: 79 27 00 00
+[13:32:50 INF] Received packet payload bytes: 
+[13:32:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:32:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:32:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:32:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:32:50 INF] Sending packet raw bytes: 7A 27 07 00 08 B2 B8 F5 C5 A6 34
+[13:32:50 INF] Sending packet payload bytes: 08 B2 B8 F5 C5 A6 34
+[13:32:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:32:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 B2 B8 F5 C5 A6 34
+[13:32:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053570098" }
+[13:32:51 INF] Received sequenced packet raw msg id 29138, resolved msg id MsgCsLobbyGunCostumeParts (29138), proto CS_LobbyGunCostumeParts, translated proto class <missing>, payload length 7, raw length 11
+[13:32:51 INF] Received packet raw bytes: D2 71 07 00 08 9B 08 10 CD B9 43
+[13:32:51 INF] Received packet payload bytes: 08 9B 08 10 CD B9 43
+[13:32:51 INF] Receiving sequenced main message seq 240 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:32:51 INF] Receiving main message bytes: F0 00 00 0B 00 D2 71 07 00 08 9B 08 10 CD B9 43
+[13:32:51 INF] Receiving IMessage(s):
+MsgCsLobbyGunCostumeParts: { "gunId": 1051, "costumeId": 1105101 }
+[13:32:51 INF] Sending sequenced packet raw msg id 29139, resolved msg id MsgScLobbyGunCostumeParts (29139), proto SC_LobbyGunCostumeParts, translated proto class <missing>, payload length 0, raw length 4
+[13:32:51 INF] Sending packet raw bytes: D3 71 00 00
+[13:32:51 INF] Sending packet payload bytes: 
+[13:32:51 INF] Sending sequenced main message seq 240 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:32:51 INF] Sending main message bytes: F0 00 00 04 00 D3 71 00 00
+[13:32:51 INF] Sending IMessage(s):
+MsgScLobbyGunCostumeParts: { }
+[13:32:54 INF] Received sequenced packet raw msg id 11620, resolved msg id MsgCsDormSkinChange (11620), proto CS_DormSkinChange, translated proto class <missing>, payload length 7, raw length 11
+[13:32:54 INF] Received packet raw bytes: 64 2D 07 00 08 9B 08 10 CD B9 43
+[13:32:54 INF] Received packet payload bytes: 08 9B 08 10 CD B9 43
+[13:32:54 INF] Receiving sequenced main message seq 241 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:32:54 INF] Receiving main message bytes: F1 00 00 0B 00 64 2D 07 00 08 9B 08 10 CD B9 43
+[13:32:54 INF] Receiving IMessage(s):
+MsgCsDormSkinChange: { "gunId": 1051, "costumeId": 1105101 }
+[13:32:54 INF] Sending sequenced packet raw msg id 11621, resolved msg id MsgScDormSkinChange (11621), proto SC_DormSkinChange, translated proto class <missing>, payload length 7, raw length 11
+[13:32:54 INF] Sending packet raw bytes: 65 2D 07 00 08 9B 08 10 CD B9 43
+[13:32:54 INF] Sending packet payload bytes: 08 9B 08 10 CD B9 43
+[13:32:54 INF] Sending sequenced main message seq 241 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:32:54 INF] Sending main message bytes: F1 00 00 0B 00 65 2D 07 00 08 9B 08 10 CD B9 43
+[13:32:54 INF] Sending IMessage(s):
+MsgScDormSkinChange: { "gunId": 1051, "costumeId": 1105101 }
+[13:33:04 INF] HTTP POST /dig_bak responded 200 in 0.0595 ms
+[13:33:19 INF] HTTP POST /index responded 200 in 0.0513 ms
+[13:33:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:33:20 INF] Received packet raw bytes: 79 27 00 00
+[13:33:20 INF] Received packet payload bytes: 
+[13:33:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:33:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:33:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:33:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:33:20 INF] Sending packet raw bytes: 7A 27 07 00 08 E6 A2 F7 C5 A6 34
+[13:33:20 INF] Sending packet payload bytes: 08 E6 A2 F7 C5 A6 34
+[13:33:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:33:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 E6 A2 F7 C5 A6 34
+[13:33:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053600102" }
+[13:33:22 INF] HTTP POST /dig_bak responded 200 in 0.0542 ms
+[13:33:24 INF] HTTP POST /dig_bak responded 200 in 0.0562 ms
+[13:33:27 INF] HTTP POST /dig_bak responded 200 in 0.0713 ms
+[13:33:32 INF] HTTP GET /gf2/game_notice_list responded 200 in 0.4422 ms
+[13:33:32 INF] HTTP GET /banner responded 200 in 0.2399 ms
+[13:33:32 INF] HttpGet: website/platform/1786011644363.png
+[13:33:32 INF] HTTP GET /website/platform/1786011644363.png responded 200 in 0.2077 ms
+[13:33:32 INF] HttpGet: website/platform/1786011539480.png
+[13:33:32 INF] HTTP GET /website/platform/1786011539480.png responded 200 in 0.2301 ms
+[13:33:32 INF] HttpGet: website/platform/1786011907866.png
+[13:33:32 INF] HTTP GET /website/platform/1786011907866.png responded 200 in 0.1311 ms
+[13:33:32 INF] HttpGet: website/platform/1786011802695.png
+[13:33:32 INF] HTTP GET /website/platform/1786011802695.png responded 200 in 0.1021 ms
+[13:33:32 INF] HttpGet: website/platform/1786011736541.png
+[13:33:32 INF] HTTP GET /website/platform/1786011736541.png responded 200 in 0.1519 ms
+[13:33:32 INF] HTTP POST /dig_bak responded 200 in 0.0561 ms
+[13:33:37 INF] HTTP POST /dig_bak responded 200 in 0.0868 ms
+[13:33:38 INF] HTTP GET /gf2/game_notice_list responded 200 in 0.3509 ms
+[13:33:38 INF] HTTP GET /banner responded 200 in 0.1684 ms
+[13:33:38 INF] HTTP POST /dig_bak responded 200 in 0.0673 ms
+[13:33:38 INF] HTTP POST /dig_bak responded 200 in 0.0466 ms
+[13:33:38 INF] HTTP POST /dig_bak responded 200 in 0.0548 ms
+[13:33:43 INF] Received sequenced packet raw msg id 12700, resolved msg id MsgCsGunWeaponModGetContinuouslyPolarization (12700), proto CS_GunWeaponModGetContinuouslyPolarization, translated proto class <missing>, payload length 0, raw length 4
+[13:33:43 INF] Received packet raw bytes: 9C 31 00 00
+[13:33:43 INF] Received packet payload bytes: 
+[13:33:43 INF] Receiving sequenced main message seq 242 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:33:43 INF] Receiving main message bytes: F2 00 00 04 00 9C 31 00 00
+[13:33:43 INF] Receiving IMessage(s):
+MsgCsGunWeaponModGetContinuouslyPolarization: { }
+[13:33:43 INF] Sending sequenced packet raw msg id 12701, resolved msg id MsgScGunWeaponModGetContinuouslyPolarization (12701), proto SC_GunWeaponModGetContinuouslyPolarization, translated proto class <missing>, payload length 2, raw length 6
+[13:33:43 INF] Sending packet raw bytes: 9D 31 02 00 0A 00
+[13:33:43 INF] Sending packet payload bytes: 0A 00
+[13:33:43 INF] Sending sequenced main message seq 242 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 11
+[13:33:43 INF] Sending main message bytes: F2 00 00 06 00 9D 31 02 00 0A 00
+[13:33:43 INF] Sending IMessage(s):
+MsgScGunWeaponModGetContinuouslyPolarization: { "NHJFCEMIPEO": { } }
+[13:33:43 INF] HTTP GET /gf2/game_notice_list responded 200 in 0.1749 ms
+[13:33:43 INF] HTTP GET /banner responded 200 in 0.1160 ms
+[13:33:43 INF] HttpGet: website/platform/1786011644363.png
+[13:33:43 INF] HTTP GET /website/platform/1786011644363.png responded 200 in 0.1212 ms
+[13:33:43 INF] HttpGet: website/platform/1786011539480.png
+[13:33:43 INF] HTTP GET /website/platform/1786011539480.png responded 200 in 0.1055 ms
+[13:33:43 INF] HttpGet: website/platform/1786011907866.png
+[13:33:43 INF] HTTP GET /website/platform/1786011907866.png responded 200 in 0.0901 ms
+[13:33:43 INF] HttpGet: website/platform/1786011802695.png
+[13:33:43 INF] HTTP GET /website/platform/1786011802695.png responded 200 in 0.0575 ms
+[13:33:43 INF] HttpGet: website/platform/1786011736541.png
+[13:33:43 INF] HTTP GET /website/platform/1786011736541.png responded 200 in 0.0581 ms
+[13:33:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:33:50 INF] Received packet raw bytes: 79 27 00 00
+[13:33:50 INF] Received packet payload bytes: 
+[13:33:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:33:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:33:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:33:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:33:50 INF] Sending packet raw bytes: 7A 27 07 00 08 9B 8D F9 C5 A6 34
+[13:33:50 INF] Sending packet payload bytes: 08 9B 8D F9 C5 A6 34
+[13:33:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:33:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 9B 8D F9 C5 A6 34
+[13:33:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053630107" }
+[13:34:19 INF] HTTP POST /index responded 200 in 0.0654 ms
+[13:34:20 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:34:20 INF] Received packet raw bytes: 79 27 00 00
+[13:34:20 INF] Received packet payload bytes: 
+[13:34:20 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:34:20 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:34:20 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:34:20 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:34:20 INF] Sending packet raw bytes: 7A 27 07 00 08 D5 F7 FA C5 A6 34
+[13:34:20 INF] Sending packet payload bytes: 08 D5 F7 FA C5 A6 34
+[13:34:20 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:34:20 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 D5 F7 FA C5 A6 34
+[13:34:20 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053660117" }
+[13:34:50 INF] Received unsequenced packet raw msg id 10105, resolved msg id MsgCsSync (10105), proto CS_Sync, translated proto class <missing>, payload length 0, raw length 4
+[13:34:50 INF] Received packet raw bytes: 79 27 00 00
+[13:34:50 INF] Received packet payload bytes: 
+[13:34:50 INF] Receiving unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 9
+[13:34:50 INF] Receiving main message bytes: 00 00 00 04 00 79 27 00 00
+[13:34:50 INF] Receiving IMessage(s):
+MsgCsSync: { }
+[13:34:50 INF] Sending unsequenced packet raw msg id 10106, resolved msg id MsgScSync (10106), proto SC_Sync, translated proto class <missing>, payload length 7, raw length 11
+[13:34:50 INF] Sending packet raw bytes: 7A 27 07 00 08 8F E2 FC C5 A6 34
+[13:34:50 INF] Sending packet payload bytes: 08 8F E2 FC C5 A6 34
+[13:34:50 INF] Sending unsequenced main message seq 0 with 1 packet(s), isEncrypted False, encryptedByte 0, total bytes 16
+[13:34:50 INF] Sending main message bytes: 00 00 00 0B 00 7A 27 07 00 08 8F E2 FC C5 A6 34
+[13:34:50 INF] Sending IMessage(s):
+MsgScSync: { "timestamp": "1797053690127" }
+[13:34:54 INF] HTTP GET /flexible_config responded 200 in 3.1875 ms
+[13:34:54 INF] 127.0.0.1:53457 disconnected

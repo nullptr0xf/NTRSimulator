@@ -1,7 +1,7 @@
 # SESSION-BRIEF · 新会话接手说明
 
 > 用途：对话太长时换新会话，用这份文件在 60 秒内恢复上下文。
-> 最后更新：2026-12-12 13:24（采集员做完环境体检 + 战勋表审计 + 皮肤落库取证后的真实状态）
+> 最后更新：2026-12-12 13:40（新增 ISSUE-0008「火花之罪」入口点不动后的真实状态）
 
 ## 0. 你是谁 / 项目是什么
 
@@ -53,6 +53,7 @@ ASPNETCORE_ENVIRONMENT="Production"
 | ISSUE-0005 | 指挥官等级 0 / 体力 0 | 服务端已修（`User.Exp=41712`、`ResourceEx[0]=240`），登录包已验证 |
 | ISSUE-0006 | 战勋页全 0 + 退出后界面点不动 | 卡死已实测修复（13:13 的 23 条 `CS_StageRecord` 零漏包）；表审计完成（7 tag / 1381 行，tag6 的 5 条 `is_show=1` 解释 1381 vs 1376）；`needs-evidence`，缺用户带动作标注的逐组切换复现 |
 | ISSUE-0007 | 整备室皮肤设置不落库，重登回滚 | open，证据链完整；`CS_GunCostume`/`CS_GunCostumeParts` 只 echo，`SC_LobbyGetGunSetting` 硬编码默认；Kickoff 提示词在 issue 内 |
+| ISSUE-0008 | 主界面「火花之罪」活动入口点击无反应 | open，**客户端零 RPC**（不是漏回包）；已逆向出 `61801`（活动）/ `2201`（入口）/ `50052`,`500142`（章节 id）/ 文本 id `12774`；`SC_PlanActivity` type=5/6 下发集合不含它们；Kickoff 在 issue 内 |
 
 ## 4. 已经踩过、不要重复的坑
 
@@ -66,6 +67,9 @@ ASPNETCORE_ENVIRONMENT="Production"
 - `Guns.CostumeId` / `CostumeParts` 是「当前装备态」列，但没有任何 handler 写它；五张 `*Skins/Costumes` 表是「已拥有清单」，别混用。
   `BackgroundHandler` → `Services/BackgroundService.cs` 是唯一现成的落库+读回参照（ISSUE-0007）。
 - `SC_LobbyGetGunSetting`（`LobbyHandler.cs:1139`）的 70 条皮肤是硬编码，改落库时必须一起改。
+- 活动入口点不动时先分清「客户端没发 RPC」还是「发了没回包」：前者查 `SC_PlanActivity` 下发集合与
+  `ActivityEntranceData`/`ActivityListData` 的 id 映射，后者才查 handler 的 default（ISSUE-0008 vs ISSUE-0006）。
+  `activity.json` 的 `ids` 可指向 `activity_catalog.csv` 任意活动 ID，改完不用重启。
 
 ## 5. 常用工具
 
@@ -85,6 +89,7 @@ ASPNETCORE_ENVIRONMENT="Production"
 1. 环境已在线，无需再起服务；基线 Release 编译已验 0 error。
 2. 让用户按 ISSUE-0006 补「逐组切换战勋页」的动作标注复现（先只打开页，再依次点 7 组，报点了哪组/时间），
    采集员据此建立「分组 → type」映射；这是 ISSUE-0006 从 `needs-evidence` 继续推进的唯一卡点。
-3. ISSUE-0007 的 Kickoff 提示词已写入 issue，交给编码员（基于 `ai/issue-0004-dorm-counters`，别从 main 切）；
-   收到推送后 `git fetch` → 审查 diff → `dotnet build -c Release` → 部署 → 让用户重登实测 → 采证回填。
+3. 让用户补一次 ISSUE-0008 的对照动作：同一次登录里分别点「新手考核」「循迹追演」，报能不能进/时间。
+4. ISSUE-0007 / 0008 的 Kickoff 提示词都已写入各自 issue，可交给编码员（都基于 `ai/issue-0004-dorm-counters`，
+   别从 main 切）；收到推送后 `git fetch` → 审查 diff → `dotnet build -c Release` → 部署 → 让用户重登实测 → 采证回填。
 4. ISSUE-0004 只有在成就体系补齐后再动，别再拿客户端试错。
