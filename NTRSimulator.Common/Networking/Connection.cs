@@ -126,6 +126,23 @@ namespace NTRSimulator.Common.Networking
         internal void SendFallbackReply(ushort sequenceId, IMessage message)
             => SendAutoEncrypted(sequenceId, [message]);
 
+        /// <summary>
+        /// Replies to a raw msg id that has no protobuf mapping in this build.
+        /// Only for reviewed schema-gap acknowledgements: the client gets its matching
+        /// sequence back so a UI that is waiting for a reply can finish loading.
+        /// The payload is written verbatim, so an empty array means "empty SC message".
+        /// </summary>
+        internal void SendRawReply(ushort sequenceId, ushort rawMsgId, byte[] payload)
+        {
+            ArgumentNullException.ThrowIfNull(payload);
+
+            BasePacket packet = BasePacket.FromIMessageBytes(rawMsgId, payload);
+            ushort bodyLength = checked((ushort)(BasePacketHeader.HeaderLength + packet.Header.IMessageLength));
+            byte encryptionByte = MainMessageHeader.ComputeEncryptionByte(bodyLength);
+
+            Send(new MainMessage(sequenceId, encryptionByte, [packet]));
+        }
+
         private void SendAutoEncrypted(ushort sequenceId, IEnumerable<IMessage> messages)
         {
             BasePacket[] basePackets = BuildBasePackets(messages);

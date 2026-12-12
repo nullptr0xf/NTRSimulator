@@ -1,0 +1,19 @@
+# 采集元数据 / meta.txt
+
+采集时间：2026-12-12 13:19–13:24 (+08)
+采集员：本机 AI（采集/操作角色）
+仓库 HEAD：a067efe (ai/issue-0004-dorm-counters)
+已 fetch 到编码员分支：fork/ai/issue-0006-stage-record @ e73d955（未合并、未部署）
+被测版本（线上运行）：app/NTRSimulator.GameServer.dll md5 92dc3d46aa0de4299b7945930d414290
+进程启动：NTRSimulator.exe pid 8424 @ 13:13:08；postgres pid 5936 @ 13:13:03
+表版本：Resources/Tables/version.txt = 1214807
+运行目录：C:\Users\IKUN_DL\AppData\Local\NTRSimulator\app
+日志源：app/rpc-trace.jsonl（5840+ 行，UTF-8 JSONL）；applog.txt 为 UTF-16 带空格（非 GBK，iconv -f GBK 会出乱码，已纠正）
+数据库：postgresql://ntr_admin@127.0.0.1:55432/ntrsimulator，13 张表
+
+## 本目录文件
+
+- stage-record-audit.json：scripts/stage-record-evidence.py 的聚合输出（只读，无表文件、无账号、无包体）
+- stage-record-today.txt：13:13 登录后 23 条 CS_StageRecord 与回包对照
+- costume-rpc-samples.txt：12-12 整备室皮肤相关 RPC 原始摘录（rpc-trace 行）
+- summary.md：解读与结论

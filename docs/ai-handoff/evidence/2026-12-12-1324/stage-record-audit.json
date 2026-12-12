@@ -1,0 +1,186 @@
+{
+  "table_version": "1214807",
+  "challenge_tag_rows": 7,
+  "challenge_rows": 1381,
+  "stage_ids": 5308,
+  "groups": [
+    {
+      "tag": 1,
+      "has_tag_row": true,
+      "unique_challenge_ids": 26,
+      "is_show_counts": {
+        "0": 26
+      },
+      "challenge_ids_also_in_stage_data": 0,
+      "challenge_id_overlap_with_stage_handler_samples": {},
+      "index_ids": 26,
+      "index_only": 0,
+      "rows_only": 0
+    },
+    {
+      "tag": 2,
+      "has_tag_row": true,
+      "unique_challenge_ids": 161,
+      "is_show_counts": {
+        "0": 161
+      },
+      "challenge_ids_also_in_stage_data": 29,
+      "challenge_id_overlap_with_stage_handler_samples": {},
+      "index_ids": 161,
+      "index_only": 0,
+      "rows_only": 0
+    },
+    {
+      "tag": 3,
+      "has_tag_row": true,
+      "unique_challenge_ids": 509,
+      "is_show_counts": {
+        "0": 509
+      },
+      "challenge_ids_also_in_stage_data": 26,
+      "challenge_id_overlap_with_stage_handler_samples": {
+        "11": 2,
+        "12": 2,
+        "13": 1
+      },
+      "index_ids": 509,
+      "index_only": 0,
+      "rows_only": 0
+    },
+    {
+      "tag": 4,
+      "has_tag_row": true,
+      "unique_challenge_ids": 56,
+      "is_show_counts": {
+        "0": 56
+      },
+      "challenge_ids_also_in_stage_data": 17,
+      "challenge_id_overlap_with_stage_handler_samples": {
+        "14": 6
+      },
+      "index_ids": 56,
+      "index_only": 0,
+      "rows_only": 0
+    },
+    {
+      "tag": 5,
+      "has_tag_row": true,
+      "unique_challenge_ids": 340,
+      "is_show_counts": {
+        "0": 340
+      },
+      "challenge_ids_also_in_stage_data": 0,
+      "challenge_id_overlap_with_stage_handler_samples": {},
+      "index_ids": 340,
+      "index_only": 0,
+      "rows_only": 0
+    },
+    {
+      "tag": 6,
+      "has_tag_row": true,
+      "unique_challenge_ids": 23,
+      "is_show_counts": {
+        "0": 18,
+        "1": 5
+      },
+      "challenge_ids_also_in_stage_data": 9,
+      "challenge_id_overlap_with_stage_handler_samples": {
+        "14": 9
+      },
+      "index_ids": 23,
+      "index_only": 0,
+      "rows_only": 0
+    },
+    {
+      "tag": 7,
+      "has_tag_row": true,
+      "unique_challenge_ids": 266,
+      "is_show_counts": {
+        "0": 266
+      },
+      "challenge_ids_also_in_stage_data": 21,
+      "challenge_id_overlap_with_stage_handler_samples": {},
+      "index_ids": 266,
+      "index_only": 0,
+      "rows_only": 0
+    }
+  ],
+  "legacy_sample_types": {
+    "11": {
+      "ids": 12,
+      "ids_in_stage_data": 12
+    },
+    "12": {
+      "ids": 3,
+      "ids_in_stage_data": 3
+    },
+    "13": {
+      "ids": 1,
+      "ids_in_stage_data": 1
+    },
+    "14": {
+      "ids": 608,
+      "ids_in_stage_data": 608
+    },
+    "20": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "21": {
+      "ids": 1,
+      "ids_in_stage_data": 1
+    },
+    "22": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "26": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "31": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "32": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "33": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "36": {
+      "ids": 40,
+      "ids_in_stage_data": 40
+    },
+    "41": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "50": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "52": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "54": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "59": {
+      "ids": 1,
+      "ids_in_stage_data": 1
+    },
+    "63": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    },
+    "64": {
+      "ids": 0,
+      "ids_in_stage_data": 0
+    }
+  }
+}

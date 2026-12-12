@@ -17,6 +17,20 @@ namespace NTRSimulator.Common.Packets
         private readonly Dictionary<MsgId, PacketFallbackReply> _fallbackReplies =
             fallbackReplies.ToDictionary(reply => reply.RequestId);
 
+        /// <summary>
+        /// Reviewed schema gaps: the client sends a request whose msg id this build has no
+        /// protobuf mapping for, so the packet is dropped and the UI waits forever. Each
+        /// entry acknowledges with the client's own CS/SC pair (even request -> odd reply,
+        /// the layout every other lobby pair follows) and an empty payload.
+        /// Evidence: docs/ai-handoff/evidence/2026-12-12-1532.
+        /// </summary>
+        private static readonly Dictionary<ushort, ushort> SchemaGapAcks = new()
+        {
+            [29054] = 29055,
+            [29760] = 29761,
+            [29780] = 29781,
+        };
+
         public void Dispatch(Connection connection, MainMessage message)
         {
             foreach (BasePacket packet in message.Packets)
@@ -29,6 +43,15 @@ namespace NTRSimulator.Common.Packets
         {
             if (!packet.IsResolved)
             {
+                if (SchemaGapAcks.TryGetValue(packet.RawMsgId, out ushort ackRawMsgId))
+                {
+                    connection.SendRawReply(sequenceId, ackRawMsgId, []);
+                    logger.LogWarning(
+                        "Raw msg id {RawMsgId} has no protobuf mapping; acknowledged with empty {AckRawMsgId} on seq {SequenceId}",
+                        packet.RawMsgId, ackRawMsgId, sequenceId);
+                    return;
+                }
+
                 logger.LogWarning(
                     "Raw msg id {RawMsgId} has no protobuf mapping in this build; packet dropped",
                     packet.RawMsgId);

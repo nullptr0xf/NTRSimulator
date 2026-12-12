@@ -1,0 +1,449 @@
+# rpc-trace 15:31:30 - 15:31:47  (session conn 127.0.0.1:58311)
+# seq holes = packets dropped before tracing (no protobuf mapping)
+
+12-12 15:31:18.118  in   seq=  1  raw=10001  MsgCsLogin
+12-12 15:31:18.429  out  seq=  0  raw=10129  MsgScRecordStatisticUpdate
+12-12 15:31:18.455  out  seq=  1  raw=12531  MsgScActivityBackDailyRefresh
+12-12 15:31:18.462  out  seq=  1  raw=10002  MsgScLogin
+12-12 15:31:18.464  out  seq=  1  raw=11201  MsgScResource
+12-12 15:31:18.464  out  seq=  1  raw=10106  MsgScSync
+12-12 15:31:18.464  out  seq=  1  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:18.464  out  seq=  1  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:18.465  out  seq=  1  raw=10102  MsgScRecord
+12-12 15:31:18.466  out  seq=  1  raw=20029  MsgScDarkZoneStep1RoomBasicInfo
+12-12 15:31:18.466  out  seq=  1  raw=23017  MsgScHotfixNoticeSync
+12-12 15:31:18.470  out  seq=  1  raw=20071  MsgScGetGamePlayStatus
+12-12 15:31:18.471  out  seq=  1  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:18.472  out  seq=  1  raw=20071  MsgScGetGamePlayStatus
+12-12 15:31:18.473  out  seq=  1  raw=11728  MsgScMomentFetch
+12-12 15:31:18.814  in   seq=  2  raw=10151  MsgCsGetPrefaceRecord
+12-12 15:31:18.816  out  seq=  2  raw=10152  MsgScGetPrefaceRecord
+12-12 15:31:18.881  in   seq=  3  raw=10320  MsgCsStageRecord
+12-12 15:31:18.905  out  seq=  3  raw=10321  MsgScStageRecord
+12-12 15:31:18.906  in   seq=  4  raw=10320  MsgCsStageRecord
+12-12 15:31:18.907  out  seq=  4  raw=10321  MsgScStageRecord
+12-12 15:31:18.978  in   seq=  5  raw=10417  MsgCsClientDataGet
+12-12 15:31:18.982  out  seq=  5  raw=10418  MsgScClientDataGet
+12-12 15:31:18.983  in   seq=  6  raw=10910  MsgCsTimers
+12-12 15:31:18.985  out  seq=  6  raw=10912  MsgScTimers
+12-12 15:31:18.986  in   seq=  7  raw=10900  MsgCsAdjutantInfo
+12-12 15:31:18.988  out  seq=  7  raw=10902  MsgScAdjutantInfo
+12-12 15:31:19.000  in   seq=  8  raw=11060  MsgCsGunWeaponMods
+12-12 15:31:19.061  out  seq=  8  raw=11061  MsgScGunWeaponMods
+12-12 15:31:19.065  in   seq=  9  raw=11020  MsgCsGunWeapons
+12-12 15:31:19.103  out  seq=  9  raw=11021  MsgScGunWeapons
+12-12 15:31:19.107  in   seq= 10  raw=11137  MsgCsPublicTalentSkillItems
+12-12 15:31:19.118  out  seq= 10  raw=11138  MsgScPublicTalentSkillItems
+12-12 15:31:19.140  in   seq= 11  raw=11195  MsgCsGetDelTalentSkillItems
+12-12 15:31:19.141  out  seq= 11  raw=11196  MsgScGetDelTalentSkillItems
+12-12 15:31:19.143  in   seq= 12  raw=11100  MsgCsGuns
+12-12 15:31:19.160  out  seq= 12  raw=11101  MsgScGuns
+12-12 15:31:19.165  in   seq= 13  raw=20065  MsgCsPlayerCounterSync
+12-12 15:31:19.222  out  seq= 13  raw=20038  MsgScPlayerCounterSync
+12-12 15:31:19.228  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.228  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.228  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.228  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.228  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.228  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.228  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.229  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.229  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.229  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.230  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.230  out  seq= 13  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:19.240  out  seq= 13  raw=10833  MsgScCountSection
+12-12 15:31:19.247  out  seq= 13  raw=10833  MsgScCountSection
+12-12 15:31:19.249  out  seq= 13  raw=10833  MsgScCountSection
+12-12 15:31:19.252  out  seq= 13  raw=10833  MsgScCountSection
+12-12 15:31:19.253  out  seq= 13  raw=10833  MsgScCountSection
+12-12 15:31:19.267  out  seq= 13  raw=10833  MsgScCountSection
+12-12 15:31:19.268  in   seq= 14  raw=10800  MsgCsQuestCount
+12-12 15:31:19.271  out  seq= 14  raw=10801  MsgScQuestCount
+12-12 15:31:19.272  in   seq= 15  raw=10410  MsgCsSystemUnlocks
+12-12 15:31:19.276  out  seq= 15  raw=10411  MsgScSystemUnlocks
+12-12 15:31:19.278  in   seq= 16  raw=10330  MsgCsChapters
+12-12 15:31:19.281  out  seq= 16  raw=10331  MsgScChapters
+12-12 15:31:19.282  in   seq= 17  raw=10898  MsgCsGetBgm
+12-12 15:31:19.283  out  seq= 17  raw=10899  MsgScGetBgm
+12-12 15:31:19.284  in   seq= 18  raw=29140  MsgCsGetLobbyBgm
+12-12 15:31:19.285  out  seq= 18  raw=29141  MsgScGetLobbyBgm
+12-12 15:31:19.287  in   seq= 19  raw=10907  MsgCsBackgroundInfo
+12-12 15:31:19.287  out  seq= 19  raw=10908  MsgScBackgroundInfo
+12-12 15:31:19.288  in   seq= 20  raw=11876  MsgCsSimCombatTutorialInfoV2
+12-12 15:31:19.290  out  seq= 20  raw=11877  MsgScSimCombatTutorialInfoV2
+12-12 15:31:19.291  in   seq= 21  raw=10450  MsgCsPlan
+12-12 15:31:19.293  out  seq= 21  raw=10451  MsgScPlan
+12-12 15:31:19.294  in   seq= 22  raw=11800  MsgCsSimCombatInfo
+12-12 15:31:19.295  out  seq= 22  raw=11801  MsgScSimCombatInfo
+12-12 15:31:19.296  in   seq= 23  raw=10450  MsgCsPlan
+12-12 15:31:19.297  out  seq= 23  raw=10451  MsgScPlan
+12-12 15:31:19.298  in   seq= 24  raw=10450  MsgCsPlan
+12-12 15:31:19.298  out  seq= 24  raw=10451  MsgScPlan
+12-12 15:31:19.299  in   seq= 25  raw=11400  MsgCsTutorialInfo
+12-12 15:31:19.307  out  seq= 25  raw=11401  MsgScTutorialInfo
+12-12 15:31:19.311  in   seq= 26  raw=11210  MsgCsItems
+12-12 15:31:19.878  out  seq= 26  raw=11211  MsgScItems
+12-12 15:31:19.897  out  seq= 26  raw=11211  MsgScItems
+12-12 15:31:19.920  in   seq= 27  raw=29412  MsgCsLobbyHandmadeGiftInfo
+12-12 15:31:19.921  out  seq= 27  raw=29413  MsgScLobbyHandmadeGiftInfo
+12-12 15:31:19.923  in   seq= 28  raw=29460  MsgCsGetLobbyHandmadeCommonGift
+12-12 15:31:19.924  out  seq= 28  raw=29461  MsgScGetLobbyHandmadeCommonGift
+12-12 15:31:19.925  in   seq= 29  raw=10358  MsgCsDifficultInfo
+12-12 15:31:19.927  out  seq= 29  raw=10359  MsgScDifficultInfo
+12-12 15:31:19.928  in   seq= 30  raw=10320  MsgCsStageRecord
+12-12 15:31:19.929  out  seq= 30  raw=10321  MsgScStageRecord
+12-12 15:31:19.930  in   seq= 31  raw=10320  MsgCsStageRecord
+12-12 15:31:19.932  out  seq= 31  raw=10321  MsgScStageRecord
+12-12 15:31:19.936  in   seq= 32  raw=10320  MsgCsStageRecord
+12-12 15:31:19.936  out  seq= 32  raw=10321  MsgScStageRecord
+12-12 15:31:19.938  in   seq= 33  raw=11890  MsgCsSimCombatMythicInfo
+12-12 15:31:19.940  out  seq= 33  raw=11891  MsgScSimCombatMythicInfo
+12-12 15:31:19.941  in   seq= 34  raw=25002  MsgCsSimCombatMythicHardInfo
+12-12 15:31:19.943  out  seq= 34  raw=25003  MsgScSimCombatMythicHardInfo
+12-12 15:31:19.944  in   seq= 35  raw=11183  MsgCsGetAutoDismantleRulesInfo
+12-12 15:31:19.946  out  seq= 35  raw=11184  MsgScGetAutoDismantleRulesInfo
+12-12 15:31:19.947  in   seq= 36  raw=11895  MsgCsSimCombatResourceInfo
+12-12 15:31:19.948  out  seq= 36  raw=11896  MsgScSimCombatResourceInfo
+12-12 15:31:19.949  in   seq= 37  raw=10925  MsgCsGetAvgInfo
+12-12 15:31:19.950  out  seq= 37  raw=10926  MsgScGetAvgInfo
+12-12 15:31:19.952  in   seq= 38  raw=10130  MsgCsIndex
+12-12 15:31:20.744  out  seq= 38  raw=10131  MsgScIndex
+12-12 15:31:20.754  in   seq= 39  raw=11408  MsgCsPptInfo
+12-12 15:31:20.756  out  seq= 39  raw=11409  MsgScPptInfo
+12-12 15:31:20.757  in   seq= 40  raw=21904  MsgCsGuildInfo
+12-12 15:31:20.760  out  seq= 40  raw=21905  MsgScGuildInfo
+12-12 15:31:20.762  in   seq= 41  raw=21952  MsgCsGetGuildBattleMissionInfo
+12-12 15:31:20.763  in   seq= 42  raw=21916  MsgCsGuildMemberList
+12-12 15:31:20.767  out  seq= 42  raw=21917  MsgScGuildMemberList
+12-12 15:31:20.769  in   seq= 43  raw=10491  MsgCsGetGmConfig
+12-12 15:31:20.772  out  seq= 43  raw=10492  MsgScGetGmConfig
+12-12 15:31:20.773  in   seq= 44  raw=10500  MsgCsStore
+12-12 15:31:20.782  out  seq= 44  raw=10501  MsgScStore
+12-12 15:31:20.785  in   seq= 45  raw=29500  MsgCsDishBagInfo
+12-12 15:31:20.787  out  seq= 45  raw=29501  MsgScDishBagInfo
+12-12 15:31:20.788  in   seq= 46  raw=10450  MsgCsPlan
+12-12 15:31:20.789  out  seq= 46  raw=10451  MsgScPlan
+12-12 15:31:20.790  in   seq= 47  raw=10450  MsgCsPlan
+12-12 15:31:20.791  out  seq= 47  raw=10451  MsgScPlan
+12-12 15:31:20.792  in   seq= 48  raw=10450  MsgCsPlan
+12-12 15:31:20.793  in   seq= 49  raw=10439  MsgCsGetGachaCumulativeInfo
+12-12 15:31:20.795  out  seq= 49  raw=10440  MsgScGetGachaCumulativeInfo
+12-12 15:31:20.797  in   seq= 51  raw=12200  MsgCsRecordRoom
+12-12 15:31:20.801  out  seq= 51  raw=12201  MsgScRecordRoom
+12-12 15:31:20.803  in   seq= 52  raw=11920  MsgCsSimCombatWeekInfo
+12-12 15:31:20.812  out  seq= 52  raw=11921  MsgScSimCombatWeekInfo
+12-12 15:31:20.817  in   seq= 54  raw=10320  MsgCsStageRecord
+12-12 15:31:20.818  out  seq= 54  raw=10321  MsgScStageRecord
+12-12 15:31:20.819  in   seq= 55  raw=11505  MsgCsNrtPvpInfo
+12-12 15:31:20.821  in   seq= 56  raw=11171  MsgCsGetGunRemouldingPluginLockPlan
+12-12 15:31:20.839  out  seq= 56  raw=11172  MsgScGetGunRemouldingPluginLockPlan
+12-12 15:31:20.841  in   seq= 57  raw=10130  MsgCsIndex
+12-12 15:31:21.462  out  seq= 57  raw=10131  MsgScIndex
+12-12 15:31:21.470  in   seq= 58  raw=12200  MsgCsRecordRoom
+12-12 15:31:21.471  out  seq= 58  raw=12201  MsgScRecordRoom
+12-12 15:31:21.473  in   seq= 59  raw=10200  MsgCsMails
+12-12 15:31:21.503  out  seq= 59  raw=10201  MsgScMails
+12-12 15:31:21.512  in   seq= 60  raw=10600  MsgCsFriends
+12-12 15:31:21.520  out  seq= 60  raw=10601  MsgScFriends
+12-12 15:31:21.522  in   seq= 61  raw=10606  MsgCsFriendApplyList
+12-12 15:31:21.524  out  seq= 61  raw=10607  MsgScFriendApplyList
+12-12 15:31:21.525  in   seq= 62  raw=10808  MsgCsGetDailyCheckIn
+12-12 15:31:21.526  out  seq= 62  raw=10809  MsgScGetDailyCheckIn
+12-12 15:31:21.527  in   seq= 63  raw=20080  MsgCsSimCombatUniteInfo
+12-12 15:31:21.529  out  seq= 63  raw=20081  MsgScSimCombatUniteInfo
+12-12 15:31:21.530  in   seq= 64  raw=10320  MsgCsStageRecord
+12-12 15:31:21.530  out  seq= 64  raw=10321  MsgScStageRecord
+12-12 15:31:21.543  in   seq= 65  raw=11146  MsgCsGetGunWeaponModLockPlan
+12-12 15:31:21.546  out  seq= 65  raw=11147  MsgScGetGunWeaponModLockPlan
+12-12 15:31:21.548  in   seq= 66  raw=21200  MsgCsGetControlFightInfo
+12-12 15:31:21.549  out  seq= 66  raw=21201  MsgScGetControlFightInfo
+12-12 15:31:21.551  in   seq= 67  raw=23095  MsgCsRougeAllPlans
+12-12 15:31:21.551  out  seq= 67  raw=23096  MsgScRougeAllPlans
+12-12 15:31:21.552  in   seq= 68  raw=22000  MsgCsControlRoomInfo
+12-12 15:31:21.555  out  seq= 68  raw=22001  MsgScControlRoomInfo
+12-12 15:31:21.556  in   seq= 69  raw=22024  MsgCsHandmadeData
+12-12 15:31:21.557  out  seq= 69  raw=22025  MsgScHandmadeData
+12-12 15:31:21.558  in   seq= 70  raw=11162  MsgCsGunRemouldingPlugins
+12-12 15:31:21.561  out  seq= 70  raw=11163  MsgScGunRemouldingPlugins
+12-12 15:31:21.563  in   seq= 71  raw=23200  MsgCsGetCustomFormation
+12-12 15:31:21.564  out  seq= 71  raw=23201  MsgScGetCustomFormation
+12-12 15:31:21.565  in   seq= 72  raw=29040  MsgCsLobbyMiniGameInfo
+12-12 15:31:21.567  out  seq= 72  raw=29041  MsgScLobbyMiniGameInfo
+12-12 15:31:21.568  in   seq= 73  raw=29125  MsgCsLobbyGetCafeInfo
+12-12 15:31:21.569  out  seq= 73  raw=29126  MsgScLobbyGetCafeInfo
+12-12 15:31:21.570  in   seq= 74  raw=29504  MsgCsLobbyCookingInfo
+12-12 15:31:21.572  out  seq= 74  raw=29505  MsgScLobbyCookingInfo
+12-12 15:31:21.572  in   seq= 75  raw=29102  MsgCsLobbyBuffInfo
+12-12 15:31:21.574  out  seq= 75  raw=29103  MsgScLobbyBuffInfo
+12-12 15:31:21.574  in   seq= 76  raw=29109  MsgCsLobbyAsmrInfo
+12-12 15:31:21.575  out  seq= 76  raw=29110  MsgScLobbyAsmrInfo
+12-12 15:31:21.576  in   seq= 77  raw=29024  MsgCsLobbyGetQuestInfo
+12-12 15:31:21.577  out  seq= 77  raw=29025  MsgScLobbyGetQuestInfo
+12-12 15:31:21.577  in   seq= 78  raw=29150  MsgCsLobbyTutorialInfo
+12-12 15:31:21.578  out  seq= 78  raw=29151  MsgScLobbyTutorialInfo
+12-12 15:31:21.579  in   seq= 79  raw=29444  MsgCsLobbyPlantInfo
+12-12 15:31:21.581  out  seq= 79  raw=29445  MsgScLobbyPlantInfo
+12-12 15:31:21.582  in   seq= 80  raw=22061  MsgCsSupportChip
+12-12 15:31:21.583  in   seq= 81  raw=22070  MsgCsGetSupportChipLockPlan
+12-12 15:31:21.585  out  seq= 81  raw=22071  MsgScGetSupportChipLockPlan
+12-12 15:31:21.586  in   seq= 82  raw=22043  MsgCsSupportRoomInfo
+12-12 15:31:21.591  out  seq= 82  raw=22044  MsgScSupportRoomInfo
+12-12 15:31:21.592  in   seq= 83  raw=22057  MsgCsSupportTeams
+12-12 15:31:21.593  out  seq= 83  raw=22058  MsgScSupportTeams
+12-12 15:31:21.594  in   seq= 84  raw=10456  MsgCsPlanActivity
+12-12 15:31:21.597  out  seq= 84  raw=10457  MsgScPlanActivity
+12-12 15:31:21.599  in   seq= 86  raw=10837  MsgCsGetActivityCheckIn
+12-12 15:31:21.601  out  seq= 86  raw=10838  MsgScGetActivityCheckIn
+12-12 15:31:21.602  in   seq= 87  raw=10841  MsgCsGetActivityCheckInAnniversary
+12-12 15:31:21.603  out  seq= 87  raw=10842  MsgScGetActivityCheckInAnniversary
+12-12 15:31:21.604  in   seq= 88  raw=12518  MsgCsActivityGetMedium
+12-12 15:31:21.606  out  seq= 88  raw=12519  MsgScActivityGetMedium
+12-12 15:31:21.608  in   seq= 89  raw=12508  MsgCsGetActivityAmo
+12-12 15:31:21.609  out  seq= 89  raw=12509  MsgScGetActivityAmo
+12-12 15:31:21.610  in   seq= 90  raw=12529  MsgCsActivityBackInfo
+12-12 15:31:21.611  out  seq= 90  raw=12530  MsgScActivityBackInfo
+12-12 15:31:21.612  in   seq= 91  raw=12564  MsgCsTreasureData
+12-12 15:31:21.613  out  seq= 91  raw=12565  MsgScTreasureData
+12-12 15:31:21.614  in   seq= 92  raw=10320  MsgCsStageRecord
+12-12 15:31:21.616  out  seq= 92  raw=10321  MsgScStageRecord
+12-12 15:31:21.617  in   seq= 93  raw=12554  MsgCsGetActivityDailyFood
+12-12 15:31:21.618  out  seq= 93  raw=12555  MsgScGetActivityDailyFood
+12-12 15:31:21.619  in   seq= 94  raw=12545  MsgCsGetCollectionInfo
+12-12 15:31:21.620  out  seq= 94  raw=12546  MsgScGetCollectionInfo
+12-12 15:31:21.621  in   seq= 95  raw=10320  MsgCsStageRecord
+12-12 15:31:21.622  out  seq= 95  raw=10321  MsgScStageRecord
+12-12 15:31:21.623  in   seq= 96  raw=12566  MsgCsGetDispatchInfo
+12-12 15:31:21.624  out  seq= 96  raw=12567  MsgScGetDispatchInfo
+12-12 15:31:21.625  in   seq= 97  raw=21420  MsgCsGetRubyShopInfo
+12-12 15:31:21.626  out  seq= 97  raw=21421  MsgScGetRubyShopInfo
+12-12 15:31:21.627  in   seq= 98  raw=22310  MsgCsGetActivityConversion
+12-12 15:31:21.628  out  seq= 98  raw=22311  MsgScGetActivityConversion
+12-12 15:31:21.629  in   seq= 99  raw=12588  MsgCsActivitySkinBargainInfo
+12-12 15:31:21.630  out  seq= 99  raw=12589  MsgScActivitySkinBargainInfo
+12-12 15:31:21.631  in   seq=100  raw=22320  MsgCsActivityLotteryInfo
+12-12 15:31:21.632  out  seq=100  raw=22321  MsgScActivityLotteryInfo
+12-12 15:31:21.633  in   seq=101  raw=10157  MsgCsCareInfo
+12-12 15:31:21.634  out  seq=101  raw=10158  MsgScCareInfo
+12-12 15:31:21.635  in   seq=102  raw=29004  MsgCsLobbyGetEventInfo
+12-12 15:31:21.637  out  seq=102  raw=29005  MsgScLobbyGetEventInfo
+12-12 15:31:21.638  in   seq=103  raw=29015  MsgCsLobbyGetBuildInfo
+12-12 15:31:21.644  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.647  out  seq=103  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:21.648  out  seq=103  raw=29016  MsgScLobbyGetBuildInfo
+12-12 15:31:21.649  in   seq=104  raw=29158  MsgCsLobbyGetSchemeV2
+12-12 15:31:21.653  out  seq=104  raw=29159  MsgScLobbyGetSchemeV2
+12-12 15:31:21.654  in   seq=105  raw=29504  MsgCsLobbyCookingInfo
+12-12 15:31:21.654  out  seq=105  raw=29505  MsgScLobbyCookingInfo
+12-12 15:31:21.655  in   seq=106  raw=29102  MsgCsLobbyBuffInfo
+12-12 15:31:21.655  out  seq=106  raw=29103  MsgScLobbyBuffInfo
+12-12 15:31:21.656  in   seq=108  raw=29109  MsgCsLobbyAsmrInfo
+12-12 15:31:21.657  out  seq=108  raw=29110  MsgScLobbyAsmrInfo
+12-12 15:31:21.657  in   seq=109  raw=29024  MsgCsLobbyGetQuestInfo
+12-12 15:31:21.658  out  seq=109  raw=29025  MsgScLobbyGetQuestInfo
+12-12 15:31:21.658  in   seq=110  raw=29150  MsgCsLobbyTutorialInfo
+12-12 15:31:21.659  out  seq=110  raw=29151  MsgScLobbyTutorialInfo
+12-12 15:31:21.660  in   seq=111  raw=23156  MsgCsOutfitCollectionInfo
+12-12 15:31:21.661  out  seq=111  raw=23157  MsgScOutfitCollectionInfo
+12-12 15:31:21.662  in   seq=112  raw=29300  MsgCsLobbyPartyInfo
+12-12 15:31:21.666  out  seq=112  raw=29301  MsgScLobbyPartyInfo
+12-12 15:31:21.667  in   seq=113  raw=22035  MsgCsGetAllOldScheme
+12-12 15:31:21.669  out  seq=113  raw=22036  MsgScGetAllOldScheme
+12-12 15:31:21.670  in   seq=114  raw=29402  MsgCsGetLobbyShareCodeIdx
+12-12 15:31:21.672  out  seq=114  raw=29403  MsgScGetLobbyShareCodeIdx
+12-12 15:31:21.672  in   seq=115  raw=29471  MsgCsGetLobbySchemeBriefV3
+12-12 15:31:21.674  out  seq=115  raw=29472  MsgScGetLobbySchemeBriefV3
+12-12 15:31:21.675  in   seq=116  raw=21999  MsgCsControlRoomScheme
+12-12 15:31:21.676  out  seq=116  raw=21998  MsgScControlRoomScheme
+12-12 15:31:21.677  in   seq=117  raw=29900  MsgCsRedDotInfo
+12-12 15:31:21.678  out  seq=117  raw=29901  MsgScRedDotInfo
+12-12 15:31:21.680  in   seq=119  raw=11096  MsgCsGunWeaponSkinItems
+12-12 15:31:21.691  out  seq=119  raw=11097  MsgScGunWeaponSkinItems
+12-12 15:31:21.693  in   seq=120  raw=21912  MsgCsGuildApplyList
+12-12 15:31:21.694  in   seq=122  raw=12300  MsgCsGetBattlepassInfo
+12-12 15:31:21.696  out  seq=122  raw=12301  MsgScGetBattlepassInfo
+12-12 15:31:21.880  in   seq=123  raw=11096  MsgCsGunWeaponSkinItems
+12-12 15:31:21.887  out  seq=123  raw=11097  MsgScGunWeaponSkinItems
+12-12 15:31:21.952  in   seq=124  raw=11708  MsgCsChatFriendList
+12-12 15:31:21.953  out  seq=124  raw=11709  MsgScChatFriendList
+12-12 15:31:21.954  in   seq=125  raw=23101  MsgCsGetRougeInfo
+12-12 15:31:21.957  out  seq=125  raw=23102  MsgScGetRougeInfo
+12-12 15:31:21.958  in   seq=126  raw=23101  MsgCsGetRougeInfo
+12-12 15:31:21.958  out  seq=126  raw=23102  MsgScGetRougeInfo
+12-12 15:31:21.959  in   seq=127  raw=24100  MsgCsRougeSeasonInfo
+12-12 15:31:21.961  out  seq=127  raw=24101  MsgScRougeSeasonInfo
+12-12 15:31:21.962  in   seq=128  raw=10320  MsgCsStageRecord
+12-12 15:31:21.962  out  seq=128  raw=10321  MsgScStageRecord
+12-12 15:31:21.962  in   seq=129  raw=12564  MsgCsTreasureData
+12-12 15:31:21.963  out  seq=129  raw=12565  MsgScTreasureData
+12-12 15:31:21.963  in   seq=130  raw=12518  MsgCsActivityGetMedium
+12-12 15:31:21.963  out  seq=130  raw=12519  MsgScActivityGetMedium
+12-12 15:31:21.964  in   seq=131  raw=12529  MsgCsActivityBackInfo
+12-12 15:31:21.964  out  seq=131  raw=12530  MsgScActivityBackInfo
+12-12 15:31:22.127  in   seq=132  raw=29189  MsgCsLobbyMessageBoardInfo
+12-12 15:31:22.130  out  seq=132  raw=29190  MsgScLobbyMessageBoardInfo
+12-12 15:31:22.620  in   seq=133  raw=23105  MsgCsGetRougeMapInfo
+12-12 15:31:22.622  out  seq=133  raw=23106  MsgScGetRougeMapInfo
+12-12 15:31:22.622  in   seq=134  raw=23105  MsgCsGetRougeMapInfo
+12-12 15:31:22.623  out  seq=134  raw=23106  MsgScGetRougeMapInfo
+12-12 15:31:22.624  in   seq=135  raw=24102  MsgCsRougeGameInfo
+12-12 15:31:22.625  out  seq=135  raw=24103  MsgScRougeGameInfo
+12-12 15:31:23.026  in   seq=136  raw=10420  MsgCsAssistant
+12-12 15:31:23.027  out  seq=136  raw=10421  MsgScAssistant
+12-12 15:31:23.028  in   seq=137  raw=10456  MsgCsPlanActivity
+12-12 15:31:23.029  out  seq=137  raw=10457  MsgScPlanActivity
+12-12 15:31:23.030  in   seq=138  raw=10456  MsgCsPlanActivity
+12-12 15:31:23.030  out  seq=138  raw=10457  MsgScPlanActivity
+12-12 15:31:23.031  in   seq=139  raw=10456  MsgCsPlanActivity
+12-12 15:31:23.031  out  seq=139  raw=10457  MsgScPlanActivity
+12-12 15:31:23.032  in   seq=140  raw=12106  MsgCsDarkZoneStorage
+12-12 15:31:23.035  out  seq=140  raw=12107  MsgScDarkZoneStorage
+12-12 15:31:23.037  in   seq=141  raw=12145  MsgCsDarkZoneQuestModeInfo
+12-12 15:31:23.038  out  seq=141  raw=12146  MsgScDarkZoneQuestModeInfo
+12-12 15:31:23.039  in   seq=142  raw=10369  MsgCsDarkZoneWishExp
+12-12 15:31:23.040  out  seq=142  raw=10370  MsgScDarkZoneWishExp
+12-12 15:31:23.041  in   seq=143  raw=11626  MsgCsDormInfo
+12-12 15:31:23.044  out  seq=143  raw=11627  MsgScDormInfo
+12-12 15:31:23.045  in   seq=144  raw=10931  MsgCsGetDormFormationInfo
+12-12 15:31:23.047  out  seq=144  raw=10932  MsgScGetDormFormationInfo
+12-12 15:31:23.048  in   seq=145  raw=10929  MsgCsGetCharacterDailyInfo
+12-12 15:31:23.048  out  seq=145  raw=10930  MsgScGetCharacterDailyInfo
+12-12 15:31:23.049  in   seq=146  raw=21904  MsgCsGuildInfo
+12-12 15:31:23.050  out  seq=146  raw=21905  MsgScGuildInfo
+12-12 15:31:23.051  in   seq=147  raw=21934  MsgCsGetGuildSupplyList
+12-12 15:31:23.051  in   seq=148  raw=21916  MsgCsGuildMemberList
+12-12 15:31:23.052  out  seq=148  raw=21917  MsgScGuildMemberList
+12-12 15:31:23.053  in   seq=149  raw=22061  MsgCsSupportChip
+12-12 15:31:23.054  in   seq=150  raw=22043  MsgCsSupportRoomInfo
+12-12 15:31:23.054  out  seq=150  raw=22044  MsgScSupportRoomInfo
+12-12 15:31:23.058  in   seq=151  raw=22057  MsgCsSupportTeams
+12-12 15:31:23.058  out  seq=151  raw=22058  MsgScSupportTeams
+12-12 15:31:23.422  in   seq=152  raw=12467  MsgCsGetSimCafeWarmUpInfo
+12-12 15:31:23.424  out  seq=152  raw=12468  MsgScGetSimCafeWarmUpInfo
+12-12 15:31:23.425  in   seq=153  raw=12467  MsgCsGetSimCafeWarmUpInfo
+12-12 15:31:23.426  out  seq=153  raw=12468  MsgScGetSimCafeWarmUpInfo
+12-12 15:31:23.427  in   seq=154  raw=23250  MsgCsThemeMiniGameInfo
+12-12 15:31:23.428  out  seq=154  raw=23251  MsgScThemeMiniGameInfo
+12-12 15:31:23.429  in   seq=155  raw=23250  MsgCsThemeMiniGameInfo
+12-12 15:31:23.430  out  seq=155  raw=23251  MsgScThemeMiniGameInfo
+12-12 15:31:24.606  in   seq=156  raw=12529  MsgCsActivityBackInfo
+12-12 15:31:24.606  out  seq=156  raw=12530  MsgScActivityBackInfo
+12-12 15:31:24.607  in   seq=157  raw=10320  MsgCsStageRecord
+12-12 15:31:24.607  out  seq=157  raw=10321  MsgScStageRecord
+12-12 15:31:24.608  in   seq=158  raw=12564  MsgCsTreasureData
+12-12 15:31:24.608  out  seq=158  raw=12565  MsgScTreasureData
+12-12 15:31:24.608  in   seq=159  raw=29015  MsgCsLobbyGetBuildInfo
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=20063  MsgScPlayerStatusCounterSync
+12-12 15:31:24.610  out  seq=159  raw=29016  MsgScLobbyGetBuildInfo
+12-12 15:31:24.752  in   seq=160  raw=29189  MsgCsLobbyMessageBoardInfo
+12-12 15:31:24.754  out  seq=160  raw=29190  MsgScLobbyMessageBoardInfo
+12-12 15:31:25.247  in   seq=161  raw=10320  MsgCsStageRecord
+12-12 15:31:25.248  out  seq=161  raw=10321  MsgScStageRecord
+12-12 15:31:25.248  in   seq=162  raw=10320  MsgCsStageRecord
+12-12 15:31:25.248  out  seq=162  raw=10321  MsgScStageRecord
+12-12 15:31:25.249  in   seq=163  raw=10320  MsgCsStageRecord
+12-12 15:31:25.249  out  seq=163  raw=10321  MsgScStageRecord
+12-12 15:31:25.249  in   seq=164  raw=10320  MsgCsStageRecord
+12-12 15:31:25.249  out  seq=164  raw=10321  MsgScStageRecord
+12-12 15:31:25.250  in   seq=165  raw=10320  MsgCsStageRecord
+12-12 15:31:25.250  out  seq=165  raw=10321  MsgScStageRecord
+12-12 15:31:25.250  in   seq=166  raw=10320  MsgCsStageRecord
+12-12 15:31:25.250  out  seq=166  raw=10321  MsgScStageRecord
+12-12 15:31:25.251  in   seq=167  raw=10320  MsgCsStageRecord
+12-12 15:31:25.251  out  seq=167  raw=10321  MsgScStageRecord
+12-12 15:31:25.251  in   seq=168  raw=10320  MsgCsStageRecord
+12-12 15:31:25.251  out  seq=168  raw=10321  MsgScStageRecord
+12-12 15:31:25.251  in   seq=169  raw=10320  MsgCsStageRecord
+12-12 15:31:25.251  out  seq=169  raw=10321  MsgScStageRecord
+12-12 15:31:25.252  in   seq=170  raw=10320  MsgCsStageRecord
+12-12 15:31:25.252  out  seq=170  raw=10321  MsgScStageRecord
+12-12 15:31:25.252  in   seq=171  raw=10320  MsgCsStageRecord
+12-12 15:31:25.252  out  seq=171  raw=10321  MsgScStageRecord
+12-12 15:31:25.252  in   seq=172  raw=10320  MsgCsStageRecord
+12-12 15:31:25.253  out  seq=172  raw=10321  MsgScStageRecord
+12-12 15:31:27.912  in   seq=173  raw=12700  MsgCsGunWeaponModGetContinuouslyPolarization
+12-12 15:31:27.913  out  seq=173  raw=12701  MsgScGunWeaponModGetContinuouslyPolarization
+12-12 15:31:32.990  in   seq=174  raw=10467  MsgCsClientReachCount
+12-12 15:31:32.991  out  seq=174  raw=10468  MsgScClientReachCount
+12-12 15:31:34.532  in   seq=175  raw=29469  MsgCsLobbyShareCodeV2TransformV3
+12-12 15:31:34.533  out  seq=175  raw=29470  MsgScLobbyShareCodeV2TransformV3
+12-12 15:31:34.533  in   seq=176  raw=29469  MsgCsLobbyShareCodeV2TransformV3
+12-12 15:31:34.534  out  seq=176  raw=29470  MsgScLobbyShareCodeV2TransformV3
+12-12 15:31:34.534  in   seq=177  raw=29469  MsgCsLobbyShareCodeV2TransformV3
+12-12 15:31:34.535  out  seq=177  raw=29470  MsgScLobbyShareCodeV2TransformV3
+12-12 15:31:34.535  in   seq=178  raw=29469  MsgCsLobbyShareCodeV2TransformV3
+12-12 15:31:34.536  out  seq=178  raw=29470  MsgScLobbyShareCodeV2TransformV3
+12-12 15:31:34.537  in   seq=179  raw=29300  MsgCsLobbyPartyInfo
+12-12 15:31:34.537  out  seq=179  raw=29301  MsgScLobbyPartyInfo
+12-12 15:31:34.588  in   seq=180  raw=29158  MsgCsLobbyGetSchemeV2
+12-12 15:31:34.588  out  seq=180  raw=29159  MsgScLobbyGetSchemeV2
+12-12 15:31:34.589  in   seq=181  raw=29504  MsgCsLobbyCookingInfo
+12-12 15:31:34.589  out  seq=181  raw=29505  MsgScLobbyCookingInfo
+12-12 15:31:34.590  in   seq=182  raw=29102  MsgCsLobbyBuffInfo
+12-12 15:31:34.590  out  seq=182  raw=29103  MsgScLobbyBuffInfo
+12-12 15:31:34.591  in   seq=184  raw=29518  MsgCsLobbyCustomizeRoomInfo
+12-12 15:31:34.592  out  seq=184  raw=29519  MsgScLobbyCustomizeRoomInfo
+12-12 15:31:34.592  in   seq=185  raw=29444  MsgCsLobbyPlantInfo
+12-12 15:31:34.593  out  seq=185  raw=29445  MsgScLobbyPlantInfo
+12-12 15:31:34.593  in   seq=186  raw=29185  MsgCsLobbyAvatarInfo
+12-12 15:31:34.594  out  seq=186  raw=29186  MsgScLobbyAvatarInfo
+12-12 15:31:34.595  in   seq=187  raw=29162  MsgCsLobbyGetGunSetting
+12-12 15:31:34.598  out  seq=187  raw=29163  MsgScLobbyGetGunSetting
+12-12 15:31:34.599  in   seq=188  raw=29125  MsgCsLobbyGetCafeInfo
+12-12 15:31:34.600  out  seq=188  raw=29126  MsgScLobbyGetCafeInfo
+12-12 15:31:34.600  in   seq=189  raw=21999  MsgCsControlRoomScheme
+12-12 15:31:34.601  out  seq=189  raw=21998  MsgScControlRoomScheme
+12-12 15:31:34.602  in   seq=192  raw=29115  MsgCsLobbyCharacterInfo
+12-12 15:31:34.603  out  seq=192  raw=29116  MsgScLobbyCharacterInfo
+12-12 15:31:34.603  in   seq=193  raw=29181  MsgCsGetLobbyMeilingConfig
+12-12 15:31:34.604  out  seq=193  raw=29182  MsgScGetLobbyMeilingConfig
+12-12 15:31:34.604  in   seq=194  raw=29900  MsgCsRedDotInfo
+12-12 15:31:34.605  out  seq=194  raw=29901  MsgScRedDotInfo
+12-12 15:31:34.606  in   seq=195  raw=29189  MsgCsLobbyMessageBoardInfo
+12-12 15:31:34.606  out  seq=195  raw=29190  MsgScLobbyMessageBoardInfo
+12-12 15:31:34.607  in   seq=196  raw=29144  MsgCsGetLobbyPhotoCut
+12-12 15:31:34.609  out  seq=196  raw=29145  MsgScGetLobbyPhotoCut
+12-12 15:31:34.610  in   seq=197  raw=29144  MsgCsGetLobbyPhotoCut
+12-12 15:31:34.610  out  seq=197  raw=29145  MsgScGetLobbyPhotoCut
+12-12 15:31:34.611  in   seq=198  raw=29196  MsgCsLobbyWelcomeSettingInfo
+12-12 15:31:34.613  out  seq=198  raw=29197  MsgScLobbyWelcomeSettingInfo
+12-12 15:31:45.284  in   seq=199  raw=10415  MsgCsClientDataUpload
+12-12 15:31:45.285  in   seq=200  raw=29013  MsgCsLobbyCancelEvent
+12-12 15:31:45.286  out  seq=200  raw=29014  MsgScLobbyCancelEvent
+12-12 15:31:45.287  in   seq=201  raw=29006  MsgCsLobbyTriggerEvent
+12-12 15:31:45.289  out  seq=201  raw=29007  MsgScLobbyTriggerEvent
+12-12 15:31:45.290  in   seq=202  raw=29006  MsgCsLobbyTriggerEvent
+12-12 15:31:45.290  out  seq=202  raw=29007  MsgScLobbyTriggerEvent
+12-12 15:31:45.291  in   seq=203  raw=29006  MsgCsLobbyTriggerEvent
+12-12 15:31:45.292  out  seq=203  raw=29007  MsgScLobbyTriggerEvent
+12-12 15:31:46.379  in   seq=  0  raw=10105  MsgCsSync
+12-12 15:31:46.379  out  seq=  0  raw=10106  MsgScSync
+12-12 15:32:03.421  in   seq=204  raw=22000  MsgCsControlRoomInfo
+12-12 15:32:03.422  out  seq=204  raw=22001  MsgScControlRoomInfo
+12-12 15:32:16.377  in   seq=  0  raw=10105  MsgCsSync
+12-12 15:32:16.377  out  seq=  0  raw=10106  MsgScSync

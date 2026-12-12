@@ -1,0 +1,13 @@
+collected : 2026-12-12 14:29:57 +08:00
+tag       : 活动层角色列表点击卡死-LobbyFinishEvent未实现
+host      : IKUN-PC / Windows_NT
+git       : ai/issue-0004-dorm-counters @ 9b8d4e8 (clean)
+last      : 9b8d4e8 2026-12-12 docs(evidence): ISSUE-0008 control group - current phase 23 is enterable, spark-of-sin is phase 12
+dll       : NTRSimulator.GameServer.dll  2026-12-12 00:37  332 KB
+dll       : NTRSimulator.Common.dll  2026-12-11 23:57  158 KB
+dll       : NTRSimulator.SDKServer.dll  2026-12-11 19:36  68 KB
+listening :
+  TCP    127.0.0.1:443          0.0.0.0:0              LISTENING       8424
+  TCP    127.0.0.1:7001         0.0.0.0:0              LISTENING       8424
+  TCP    127.0.0.1:55432        0.0.0.0:0              LISTENING       5936
+postgres  : 127.0.0.1:55432 - accepting connections
