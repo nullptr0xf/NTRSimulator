@@ -1,0 +1,118 @@
+---
+id: ISSUE-0009
+title: 点击后 UI 卡死（漏回包）需在分发层统一兜底，不要逐个 handler 打补丁
+status: open
+severity: critical
+area: framework
+created: 2026-12-12
+updated: 2026-12-12
+evidence: evidence/2026-12-12-1429
+branch:
+---
+
+## 现象
+
+1. 14:23:55 点活动层角色列表后「没反应，不能点其他按钮，页面还是可以转动移动」（用户 14:28 补充）。
+2. 不是掉线、不是进程崩溃：`SC_Sync` 每 30 秒正常往返直到 14:29 采证结束。
+3. 这是同一类问题的**第二次**：ISSUE-0006 是 `CS_StageRecord type=61` 无 default 不回包导致退出后界面点不动，
+   当时只给 `StageHandler` 补了 default；这次是 `CS_LobbyFinishEvent` 未实现不回包。
+
+## 共性机制
+
+客户端按「请求 → 回包」配对驱动 UI；任何 `CS_*` 没收到配对 `SC_*`，就停在等待态、按钮全锁，
+但渲染线程还活着（能转能移动）。逐个 handler 加 default / 补实现只会不断复发，
+**根因在分发层没有「本次请求必须有一个回包」的保证**。
+
+## 已确认的证据
+
+证据原件 `evidence/2026-12-12-1429/`（诊断脚本全量产物 + `summary.md` + 全量盘点表）。
+
+- 14:23:55.989 / 14:24:18.688 两条 `MsgCsLobbyFinishEvent`（`eventId` 2000008 / 2000009，raw 29008），
+  均只有 `in` + `evt=unimpl`，**无 `out`**；相邻的 `MsgCsLobbyTriggerEvent` 都有 `MsgScLobbyTriggerEvent` 回包。
+- `applog.txt` 两处 `WRN Handler LobbyHandler.HandleLobbyFinishEvent was called for MsgCsLobbyFinishEvent but is not implemented`，
+  无异常堆栈；`error` 事件全轨迹 0。
+- **全轨迹（6505 行，12-11 19:43:59 ~ 12-12 14:29:19）按 `(conn,seq)` 配对，有 in 无 out 共 10 种 / 108 次**：
+  `MsgCsSupportChip` 32、`MsgCsGetGuildSupplyList` 16、`MsgCsNrtPvpInfo` 16、
+  `MsgCsStageRecord` 14（type=61，已修）、`MsgCsPlan` 11、`MsgCsGuildApplyList` 11、
+  `MsgCsGetGuildBattleMissionInfo` 10、`MsgCsClientDataUpload` 4、
+  **`MsgCsLobbyFinishEvent` 2（本次）**、`MsgCsLoveVow` 1、`MsgCsGetGuildScoreRank` 1。
+- `unimpl` 事件仅 2 种：`MsgCsLobbyFinishEvent`(2)、`MsgCsLoveVow`(1)。
+- 静态扫描 `switch (request.Type)`：`Handlers/ActivityHandler.cs:11` **无 default**（4 case），
+  `Handlers/StageHandler.cs:15` 已有 default（19 case，ISSUE-0006 补的）。
+
+## 三类漏回包与统一落点
+
+| 类 | 位置 | 现状 |
+|---|---|---|
+| 未实现 handler | `NTRSimulator.Common.Proto/tcp/GF2DeobfuscatedTcp.cs` 生成基类抛 `NotImplementedException`；`NTRSimulator.Common/Packets/PacketDispatcher.cs:61,72` 捕获 | 只记 `RpcTrace.Unimplemented` + WRN，**不回包** |
+| switch 无 default | `Handlers/ActivityHandler.cs:11` | 未知 type 走完不 Send |
+| 分发层其它路径 | `PacketDispatcher.cs:29` 未解析包 drop、`:37` 无 handler drop、`:83` 其它异常只记 `RpcTrace.Failure` | 均不回包；handler 正常返回但自己没 Send 也无保护 |
+
+可用基础设施：`PacketHandlerRegistry.HandlerEntry` 带 `ReplyMsgId`（`PacketHandlerAttribute.RespMsgId`，默认 `MsgNone`）；
+`MsgId` 枚举中 `MsgCsLobbyFinishEvent` / `MsgScLobbyFinishEvent` 成对相邻；`MsgIdResolver` 可做 raw id / MsgId 转换；
+`Connection.Send` 系列负责实际发送（`sendSequence` 在 `Connection.cs:63` 由 `mainMessage.SequenceId` 赋值）。
+
+## 边界（重要）
+
+- **无条件回包 ≠ 伪造回包**：PROTOCOL.md §5 要求「所有 `CS_*` 必须无条件回包，巨型 switch 必须有 default」；
+  补的是**对应 SC 类型的空消息**，不填业务数据、不假装成功、不改状态。
+  PROTOCOL.md:120 禁止的是「为让界面看起来对而伪造业务回包」（例如无条件发解锁包导致动画重复播放），两者不冲突。
+- `RpcTrace` 的 `unimpl` / `error` 记录必须保留，兜底不能把诊断信息吞掉；兜底本身建议在 trace 里可辨认（例如新增 `evt=fallback`）。
+- 不为通过验收而把 `ActiveIds` 塞满、不改 ISSUE-0008 的活动开放集合、不动 ISSUE-0010 的配置设计。
+
+## 验收标准
+
+- [ ] 全轨迹「有 in 无 out 的 `CS_*`」归零（采集员用 `rpc-trace.jsonl` 按 `(conn,seq)` 配对复核）
+- [ ] 点活动层角色列表（或任何未实现入口）后：不卡死、其它按钮仍可点、页面不再停在等待态
+- [ ] `applog.txt` 仍如实记录未实现 / 异常，`unimpl`/`error` 诊断不丢失；新增兜底可辨认
+- [ ] 现有 13 个默认活动、`CS_StageRecord` 全 type 回包、登录/整备室/休息室链路不回退
+- [ ] `dotnet build NTRSimulator.sln -c Release` 0 error；`error` 事件不新增
+- [ ] 顺手给 `ActivityHandler.HandlePlanActivity` 补 `default`（ISSUE-0008 Kickoff 已列为候选点），
+      但**不要**写成 0009 的根因
+
+## Kickoff 提示词（可直接贴给编码 AI）
+
+> 仓库 `https://github.com/nullptr0xf/NTRSimulator`（.NET 8 + PostgreSQL 游戏私服）。
+> 先读 `AGENTS.md`、`docs/ai-handoff/README.md`、`PROTOCOL.md`、`STATUS.md`、`DOMAIN-NOTES.md`，
+> 再做 `docs/ai-handoff/issues/ISSUE-0009-activity-layer-hang-unified-reply.md`，
+> 并读它引用的 `evidence/2026-12-12-1429/summary.md`（含全量漏回包盘点表）。
+>
+> 基线：从 `ai/issue-0004-dorm-counters` 切，别从 main 切。
+>
+> 背景（采集员 14:23–14:29 真机实测 + 全轨迹盘点，不要重复验证）：
+> 1. 用户点活动层角色列表后「没反应、不能点其他按钮、页面还能转动移动」。`SC_Sync` 正常往返，
+>    不是掉线也不是客户端崩溃，是 UI 在等一个永远不来的回包。
+> 2. 直接触发者：`MsgCsLobbyFinishEvent`（raw 29008，`eventId` 2000008/2000009）两条只有 `in` + `evt=unimpl`、
+>    无 `out`；相邻的 `MsgCsLobbyTriggerEvent` 都有回包。`applog.txt` 有两条
+>    `Handler LobbyHandler.HandleLobbyFinishEvent ... but is not implemented` WRN，无异常堆栈，error 事件 0。
+> 3. 这不是孤例：全轨迹 6505 行按 `(conn,seq)` 配对，有 in 无 out 共 10 种 / 108 次（完整表见证据 summary），
+>    `unimpl` 2 种，`switch(request.Type)` 无 default 的还有 `ActivityHandler.cs:11`。
+>    ISSUE-0006 已经因为 `CS_StageRecord type=61` 给 `StageHandler` 补过 default，属于同类问题的第二次复发。
+>
+> 你要做的（**核心是在分发层统一兜底，不要逐个 handler 打补丁**）：
+> - 落点 `NTRSimulator.Common/Packets/PacketDispatcher.cs`：保证每个已解析、已匹配的 `CS_*` 请求
+>   处理结束后至少有一个配对 `SC_*` 回包。覆盖四类路径：
+>   `NotImplementedException`（:61/:72）、其它异常（:83）、无 handler（:37）、未解析包（:29），
+>   以及 handler 正常返回但自己没有 `Send` 的情况。
+> - 回包用**对应 SC 类型的空消息**：`PacketHandlerRegistry.HandlerEntry.ReplyMsgId` 来自
+>   `PacketHandlerAttribute.RespMsgId`（默认 `MsgNone`，需确认映射来源；`MsgId` 枚举里 CS/SC 成对相邻，
+>   `MsgIdResolver.TryGetRawMsgId` 可反查）。严禁填业务数据、严禁 `ActiveIds` 之类状态被改。
+> - 保留 `RpcTrace.Unimplemented` / `Failure` 记录与 `applog` 的 WRN/ERR；兜底本身建议在 trace 中可辨认。
+> - 顺手给 `Handlers/ActivityHandler.cs:11` 的 switch 补 `default` 无条件回包；`StageHandler` 已有 default，别重复改。
+> - 在 Resolution 里写清：兜底覆盖了哪些路径、CS→SC 映射怎么来的、哪些情况仍可能漏回包（如 `ReplyMsgId=MsgNone` 且无可用映射）。
+>
+> 边界：
+> - PROTOCOL.md §5 要求所有 `CS_*` 无条件回包；PROTOCOL.md:120 禁止的是「为让界面看起来对而伪造业务回包」，
+>   补空回包不违反它。别把兜底写成「返回假数据成功」。
+> - 不改 ISSUE-0008 的活动开放集合、不动 ISSUE-0010 的配置设计、不动 ISSUE-0006 战勋/成就与 0007 皮肤落库。
+> - 不提交 `tcp/`、`bin/`、`obj/`、`Resources/Tables/*.bytes` 与原始日志。
+>
+> 验收：`dotnet build NTRSimulator.sln -c Release` 0 error；push `ai/issue-0009-unified-reply`；
+> 回填本 issue 的 `## Resolution` 与 `STATUS.md`；不要合并 main。运行时验证由采集员做。
+
+## Resolution（编码员填）
+
+- 根因：
+- 改动文件：
+- 我能证明的：
+- 需要实测验证的：

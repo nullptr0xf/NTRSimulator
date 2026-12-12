@@ -1,7 +1,7 @@
 # SESSION-BRIEF · 新会话接手说明
 
 > 用途：对话太长时换新会话，用这份文件在 60 秒内恢复上下文。
-> 最后更新：2026-12-12 14:20（ISSUE-0008 对照组实测完成、主线假设收敛后的真实状态）
+> 最后更新：2026-12-12 14:35（新增 ISSUE-0009 统一兜底 / 0010 活动池自选后的真实状态）
 
 ## 0. 你是谁 / 项目是什么
 
@@ -57,7 +57,9 @@ ASPNETCORE_ENVIRONMENT="Production"
 | ISSUE-0005 | 指挥官等级 0 / 体力 0 | 服务端已修（`User.Exp=41712`、`ResourceEx[0]=240`），登录包已验证 |
 | ISSUE-0006 | 战勋页全 0 + 退出后界面点不动 | 卡死已实测修复（13:13 的 23 条 `CS_StageRecord` 零漏包）；表审计完成（7 tag / 1381 行，tag6 的 5 条 `is_show=1` 解释 1381 vs 1376）；`needs-evidence`，缺用户带动作标注的逐组切换复现 |
 | ISSUE-0007 | 整备室皮肤设置不落库，重登回滚 | open，证据链完整；`CS_GunCostume`/`CS_GunCostumeParts` 只 echo，`SC_LobbyGetGunSetting` 硬编码默认；Kickoff 提示词在 issue 内 |
-| ISSUE-0008 | 主界面「火花之罪」活动入口点击无反应 | open，**客户端零 RPC**（不是漏回包）；`61801`（活动，档期 2025-07-08~09-01 已过期）/ `2201`（入口，`f3=50052`, `f4=500156`, `f11=12`）/ 文本 `12774`；14:14 对照组实测可进入第 23 期 `3601`（`50064`/`500261`/`63401`/文本 `10684`），两次登录下发集合逐条一致、进程与 `activity.json` 未变；`ActivityEntranceData` 的 `f11` 是期数，`type=5` 只下发当前期；`evidence/2026-12-12-1419/` + Kickoff 在 issue 内 |
+| ISSUE-0008 | 主界面「火花之罪」活动入口点击无反应 | open，**客户端零 RPC**（不是漏回包）；`61801` / `2201`（`f3=50052`, `f4=500156`, `f11=12`）/ 文本 `12774`；14:14 对照组实测可进入第 23 期 `3601`，两次登录下发集合逐条一致；`f11` 是期数，`type=5` 只下发当前期；`1419/` + Kickoff 在 issue 内 |
+| ISSUE-0009 | 点击后 UI 卡死（漏回包）需统一兜底 | **优先**，14:23 点活动层角色列表 → `CS_LobbyFinishEvent` 未实现无回包 → 按钮全锁但页面能转；全轨迹 10 种 108 次 in 无 out，`PacketDispatcher.cs` 是统一落点；`evidence/2026-12-12-1429/` + Kickoff 在 issue 内 |
+| ISSUE-0010 | 全量活动池 + 主页自选 | open，`activity.json` 的 `ids` 已支持 602 个活动任意选（热生效），缺 `type=5` 硬编码改配置；清单在 `1429/activity-catalog-full.csv`（602 行带中文名）与 `activity-entrance-list.csv`（52 行推荐位）；依赖 0009，Kickoff 在 issue 内 |
 
 ## 4. 已经踩过、不要重复的坑
 
@@ -93,8 +95,10 @@ ASPNETCORE_ENVIRONMENT="Production"
 1. 环境已在线，无需再起服务；基线 Release 编译已验 0 error。
 2. 让用户按 ISSUE-0006 补「逐组切换战勋页」的动作标注复现（先只打开页，再依次点 7 组，报点了哪组/时间），
    采集员据此建立「分组 → type」映射；这是 ISSUE-0006 从 `needs-evidence` 继续推进的唯一卡点。
-3. ISSUE-0008 对照组已部分完成（14:14「能进入」+ `themeId=3601` 轨迹）；剩余「循迹追演」单独验证，
+3. **优先把 ISSUE-0009 交给编码员**（统一兜底，能一次解决这类「点了没反应、按钮全锁」复发问题）；
+   0010 排在 0009 之后，0007 / 0008 可一并派发。都基于 `ai/issue-0004-dorm-counters`，别从 main 切。
+4. ISSUE-0008 对照组已部分完成（14:14「能进入」+ `themeId=3601` 轨迹）；剩余「循迹追演」单独验证，
    以及让用户决定是否把往期第 12 期（2201 / 50052 / 500156 / 61801）加进开放集合。
-4. ISSUE-0007 / 0008 的 Kickoff 提示词都已写入各自 issue，可交给编码员（都基于 `ai/issue-0004-dorm-counters`，
+5. ISSUE-0007 / 0008 的 Kickoff 提示词都已写入各自 issue，可交给编码员（都基于 `ai/issue-0004-dorm-counters`，
    别从 main 切）；收到推送后 `git fetch` → 审查 diff → `dotnet build -c Release` → 部署 → 让用户重登实测 → 采证回填。
-4. ISSUE-0004 只有在成就体系补齐后再动，别再拿客户端试错。
+6. ISSUE-0004 只有在成就体系补齐后再动，别再拿客户端试错。

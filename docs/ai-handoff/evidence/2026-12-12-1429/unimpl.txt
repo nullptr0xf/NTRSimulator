@@ -1,0 +1,6 @@
+# RPC called by the client but NOT implemented on the server
+
+# msg / times called / first payload
+
+MsgCsLobbyFinishEvent  x2  (raw 29008)
+  first: LobbyHandler.HandleLobbyFinishEvent :: { \u0022eventId\u0022: 2000008 }
