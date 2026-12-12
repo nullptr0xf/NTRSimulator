@@ -1,0 +1,26 @@
+# 12-12 13:13 登录后 CS_StageRecord / SC_StageRecord 对照（rpc-trace.jsonl 摘取）
+# 说明：这 23 条是登录后 13:13:22~31 的批量初始化请求，不是用户逐个点 7 个分组产生的。
+# 列：时刻 | seq | 请求体 | 回包数 | 回包字节数 | 回包 records 条数
+12-12 13:13:22.665 | seq=3 | { "type": 12 } | out=1 | len=351 | records=3
+12-12 13:13:22.690 | seq=4 | { "type": 11 } | out=1 | len=1514 | records=12
+12-12 13:13:23.762 | seq=30 | { "type": 32 } | out=1 | len=3 | records=0
+12-12 13:13:23.763 | seq=31 | { "type": 14 } | out=1 | len=1514 | records=48
+12-12 13:13:23.777 | seq=32 | { "type": 59 } | out=1 | len=48 | records=1
+12-12 13:13:24.603 | seq=54 | { "type": 61 } | out=1 | len=3 | records=0
+12-12 13:13:25.367 | seq=64 | { "type": 50 } | out=1 | len=3 | records=0
+12-12 13:13:25.452 | seq=92 | { "type": 33 } | out=1 | len=3 | records=0
+12-12 13:13:25.457 | seq=95 | { "type": 36 } | out=1 | len=1257 | records=40
+12-12 13:13:25.881 | seq=128 | { "type": 33 } | out=1 | len=3 | records=0
+12-12 13:13:28.770 | seq=157 | { "type": 33 } | out=1 | len=3 | records=0
+12-12 13:13:31.787 | seq=161 | { "type": 54 } | out=1 | len=3 | records=0
+12-12 13:13:31.788 | seq=162 | { "type": 13 } | out=1 | len=120 | records=1
+12-12 13:13:31.789 | seq=163 | { "type": 26 } | out=1 | len=3 | records=0
+12-12 13:13:31.790 | seq=164 | { "type": 33 } | out=1 | len=3 | records=0
+12-12 13:13:31.790 | seq=165 | { "type": 20 } | out=1 | len=3 | records=0
+12-12 13:13:31.791 | seq=166 | { "type": 21 } | out=1 | len=147 | records=1
+12-12 13:13:31.792 | seq=167 | { "type": 31 } | out=1 | len=3 | records=0
+12-12 13:13:31.792 | seq=168 | { "type": 41 } | out=1 | len=3 | records=0
+12-12 13:13:31.793 | seq=169 | { "type": 22 } | out=1 | len=3 | records=0
+12-12 13:13:31.794 | seq=170 | { "type": 64 } | out=1 | len=3 | records=0
+12-12 13:13:31.794 | seq=171 | { "type": 63 } | out=1 | len=3 | records=0
+12-12 13:13:31.795 | seq=172 | { "type": 32 } | out=1 | len=3 | records=0
