@@ -38,7 +38,7 @@ Windows 复现时客户端仍能转动视角，心跳正常，但点角色列表
    `dotnet run --project scripts/tests/ActivityReplyCheck -c Release`。
    后者不启动数据库或访问外网：使用临时本机端口，验证两次回包的事件 ID 和
    请求序号、未知活动类型的空列表、原有推荐位不变。
-2. 按既有本机部署方式更新本次变更的程序集。实机重登后从活动层点角色列表，
+2. 停止本地服务后，从同一次 Release 构建的宿主输出目录一起更新 `NTRSimulator.Common.dll` 和 `NTRSimulator.GameServer.dll`，不要只换 GameServer DLL。先保留旧 DLL 以便回滚，保留现有配置和数据库，再用原启动方式启动。实机重登后从活动层点角色列表，
    确认其它按钮仍可点击。再进一个原本可用的活动，确认无回退。
 3. 从更新后的日志比对同一连接和请求序号的 `MsgCsLobbyFinishEvent` 与
    `MsgScLobbyFinishEvent`；事件 ID 应相同且只有一次回复。仍存在对应的
